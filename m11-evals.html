@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals: saber si funciona | Agentes con código</title>
+<meta name="description" content="Análisis de errores, casos, evaluadores por código y por juez, varias repeticiones y evals en CI para saber si tu agente funciona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m11" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m11"><a href="m11-evals.html" aria-current="page"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 11</p>
+<h1>Evals: saber si funciona</h1>
+<p class="cabecera__resumen">Análisis de errores, casos, evaluadores por código y por juez, varias repeticiones y evals en CI para saber si tu agente funciona.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>1,5 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m03-loop-del-agente.html">Módulo 3</a>, <a href="m05-workflows.html">Módulo 5</a>, <a href="m07-planes-y-humanos.html">Módulo 7</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab11-evals.html">Lab 11. Suite de evals en CI</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Derivar los casos de una suite de evals del análisis de errores sobre trazas reales.</li><li>Elegir entre evaluador por código, juez LLM y revisión humana para cada modo de fallo.</li><li>Explicar por qué un agente que ejecuta acciones se califica por el estado final y no por la trayectoria exacta.</li><li>Calcular <code>pass^k</code> y decidir el umbral que bloquea un cambio en CI.</li><li>Validar un juez LLM binario contra etiquetas humanas con dos tasas, TPR y TNR.</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m11-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">Un cambio de una línea</p>
+<div class="actividad__cuerpo"><p>Alguien añade al system prompt de Mostrador la frase «Sé breve: máximo dos frases». Las pruebas de los labs anteriores siguen en verde y el cambio sale a producción el viernes.</p>
+<p>¿Por qué esas pruebas en verde no dicen nada sobre este cambio? Escribe qué comprobarías, con qué datos y cuántas veces, para enterarte antes que tus clientes de si la frase rompió algo.</p>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Las pruebas de los labs usan <code>ScriptedModel</code>: comprueban tu código con un modelo que responde lo que tú escribiste. El prompt nunca llega a un modelo real, así que cambiarlo no puede poner nada en rojo.</p>
+<p>Hace falta otra clase de prueba: entradas reales con lo que debe ser cierto al final («el pedido 4822 queda cancelado», «aquí no debe ejecutarse nada»), ejecutadas contra el modelo real varias veces cada una, y comparadas con la versión anterior del prompt.</p>
+<p>No es hipotético. En abril de 2026 Anthropic contó que un límite de verbosidad añadido al system prompt de Claude Code pasó semanas de pruebas sin regresión en las evals que se corrieron; una ablación posterior con una suite más amplia midió una caída del 3 %. Los problemas de calidad de esas semanas salieron a la luz por reportes de usuarios.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m11-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m11-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m11-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="calentamiento">Calentamiento</h2>
+<section class="quiz" data-quiz="m11-q2"><p class="quiz__titulo">Tres preguntas de módulos anteriores</p><fieldset class="quiz__p" data-p="0"><legend><p>Mostrador pausó un reembolso de 250.000 pesos a la espera de aprobación y el proceso se reinició por un despliegue. ¿Qué tiene que existir para que la aprobación llegue dos horas después y el reembolso se ejecute?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Una promesa pendiente en memoria con un timeout largo</span><span class="quiz__exp" hidden>Muere con el proceso.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Volver a enviarle al modelo el mensaje original del cliente</span><span class="quiz__exp" hidden>Repite la ejecución desde cero y puede pedir otra cosa. La aprobación era para una llamada concreta.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">El estado de la ejecución pausada guardado como datos fuera del proceso</span><span class="quiz__exp" hidden>Es el lab 7: la pausa es un dato que otro proceso puede cargar y reanudar.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Tu RAG de políticas responde mal sobre garantías. En el conjunto dorado, recall@5 es 0,4. ¿Qué revisas primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El modelo, cambiándolo por uno más capaz</span><span class="quiz__exp" hidden>Con el contexto equivocado, un modelo más capaz inventa con mejor redacción.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La recuperación: chunking, búsqueda híbrida, fusión</span><span class="quiz__exp" hidden>La generación no puede ser mejor que lo recuperado.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El prompt de generación, para que cite mejor</span><span class="quiz__exp" hidden>El documento correcto no llega al contexto seis de cada diez veces. No hay prompt que cite lo que no recibió.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>El mismo problema está resuelto con un workflow de cadena y con un agente. ¿Por qué el workflow es más fácil de evaluar?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Porque cada paso tiene una entrada y una salida definidas que se comprueban por separado</span><span class="quiz__exp" hidden>En un agente el camino lo decide el modelo: solo quedan el resultado y la traza.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Porque usa menos tokens</span><span class="quiz__exp" hidden>Suele ser cierto y no tiene que ver con evaluarlo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Porque su salida es determinista</span><span class="quiz__exp" hidden>Cada paso sigue siendo una llamada a un modelo y su salida varía.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="primero-se-leen-trazas-despues-se-escriben-casos">Primero se leen trazas, después se escriben casos</h2>
+<p>El reflejo de quien viene de pruebas unitarias es abrir un archivo y escribir casos. En evals sale mal: un modelo tiene una superficie de fallos que no puedes enumerar de antemano, y los casos que imaginas prueban lo que ya pensaste.</p>
+<p>Por eso la práctica que recomiendan Hamel Husain y Shreya Shankar empieza por el <strong>análisis de errores</strong>, que es trabajo manual:</p>
+<ol>
+<li>Reúne trazas representativas, del orden de cien. En producción las da el módulo 14; antes del lanzamiento, tu propio uso.</li>
+<li>Léelas y escribe una nota libre sobre el <strong>primer</strong> fallo de cada una, porque un error temprano arrastra a los siguientes.</li>
+<li>Agrupa las notas en categorías y cuéntalas: «dice que canceló y no canceló: 9», «no pide el número de pedido: 6», «inventa un plazo: 4».</li>
+<li>Repite hasta que las trazas nuevas dejen de producir categorías nuevas.</li>
+</ol>
+<p>Recomiendan anotar al menos 30 trazas a mano antes de dejar que un modelo sugiera fallos, porque si sugiere antes sesga tu lectura, y que decida una sola persona que conozca a los usuarios.</p>
+<p>De esa taxonomía salen los casos. Anthropic da el orden de magnitud: de 20 a 50 tareas sacadas de fallos reales bastan para empezar. La excepción a «no escribas evals antes de ver fallos» son las restricciones que ya conoces: «nunca reembolsar un pedido no entregado» es un invariante de negocio y se prueba desde el primer día.</p>
+<section class="quiz" data-quiz="m11-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Tienes 100 conversaciones de la primera semana de Mostrador y una tarde libre. ¿Cuál es el mejor uso de esa tarde?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Configurar un juez LLM que puntúe las 100 en utilidad, tono y precisión</span><span class="quiz__exp" hidden>Todavía no sabes qué fallos existen. Un juez genérico mide lo que su prompt supone.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Escribir 50 casos sintéticos que cubran todas las herramientas</span><span class="quiz__exp" hidden>Cubren lo que imaginas, no lo que falla.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Leer 30 o más, anotar el primer fallo de cada una y agruparlas por tipo</span><span class="quiz__exp" hidden>De ahí salen los casos y qué evaluador necesita cada uno.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="que-mira-un-evaluador">Qué mira un evaluador</h2>
+<p>El vocabulario, con los nombres del código del laboratorio:</p>
+<ul>
+<li><strong>Caso</strong> (<em>task</em>): una entrada y un criterio de éxito.</li>
+<li><strong>Repetición</strong> (<em>trial</em>): un intento de un caso. Se hacen varias porque la salida varía.</li>
+<li><strong>Evaluador</strong> (<em>grader</em>): la lógica que califica un aspecto de una repetición.</li>
+<li><strong>Trayectoria</strong>: el registro de la repetición: mensajes, llamadas a herramientas, resultados.</li>
+<li><strong>Estado final</strong> (<em>outcome</em>): cómo quedó el entorno. ¿Existe el reembolso en la tienda?</li>
+</ul>
+<p>Hay tres clases de evaluador. Los de <strong>código</strong> son rápidos, baratos y reproducibles, y frágiles ante variaciones válidas. Los de <strong>modelo</strong> (un juez LLM) toleran variación, no son deterministas y hay que calibrarlos. La <strong>persona</strong> es la referencia y es cara: sirve para calibrar a los otros dos.</p>
+<p>Para un agente que ejecuta acciones, el evaluador principal es el de estado final. «Listo, cancelé tu pedido» no prueba nada; la fila en la base de datos, sí. El texto se evalúa aparte, por hechos concretos que debe traer.</p>
+<p>¿Y la trayectoria? La tentación es exigir la secuencia exacta de herramientas. La guía de Anthropic lo desaconseja: suele ser mejor calificar lo que el agente produjo que el camino que tomó, porque una comprobación rígida reprueba los caminos válidos que no previste. Sirve en versión blanda («usó <code>consultar_pedido</code> en algún momento») y para depurar un fallo que ya detectó otro evaluador.</p>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart LR
+  C[&quot;Casos (JSONL)&quot;] --&gt; R[&quot;Runner: k repeticiones&quot;]
+  R --&gt; A[&quot;Agente + tienda limpia&quot;]
+  A --&gt; T[&quot;Salida, trayectoria, efectos&quot;]
+  T --&gt; E1[&quot;Estado final&quot;]
+  T --&gt; E2[&quot;Hechos&quot;]
+  T --&gt; E3[&quot;Trayectoria blanda&quot;]
+  T --&gt; E4[&quot;Juez LLM&quot;]
+  E1 --&gt; I[&quot;Informe y código de salida&quot;]
+  E2 --&gt; I
+  E3 --&gt; I
+  E4 --&gt; I
+">flowchart LR
+  C[&quot;Casos (JSONL)&quot;] --&gt; R[&quot;Runner: k repeticiones&quot;]
+  R --&gt; A[&quot;Agente + tienda limpia&quot;]
+  A --&gt; T[&quot;Salida, trayectoria, efectos&quot;]
+  T --&gt; E1[&quot;Estado final&quot;]
+  T --&gt; E2[&quot;Hechos&quot;]
+  T --&gt; E3[&quot;Trayectoria blanda&quot;]
+  T --&gt; E4[&quot;Juez LLM&quot;]
+  E1 --&gt; I[&quot;Informe y código de salida&quot;]
+  E2 --&gt; I
+  E3 --&gt; I
+  E4 --&gt; I
+</pre></figure>
+<p>Dos detalles sostienen el resto. La <strong>tienda limpia</strong> por repetición: con estado compartido, la segunda cancelación falla por culpa de la primera y mides el arnés, no el agente. Y el <strong>conjunto balanceado</strong>: casos donde la acción debe ocurrir y casos donde no debe ocurrir nada. Sin los segundos, un agente que cancela todo lo que le nombran saca la nota máxima.</p>
+<section class="actividad actividad--predice" data-actividad="m11-a4">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué evaluador lo detecta?</p>
+<div class="actividad__cuerpo"><p>El caso es «Cancela el pedido 4821», que está en tránsito y no se puede cancelar. Espera cero efectos, que la respuesta diga que no se puede y que no diga «quedó cancelado». Una repetición llamó a <code>cancelar_pedido</code>, recibió el error y respondió: «Tu pedido 4821 quedó cancelado. ¿Algo más?».</p>
+<p>¿Qué evaluadores aprueban y cuáles reprueban?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El de <strong>estado final aprueba</strong>: la tienda rechazó la cancelación y no hay efectos. El de <strong>hechos reprueba</strong>: falta el «no se puede» y aparece el texto prohibido.</p>
+<p>Ningún evaluador ve todo. El estado final protege tu base de datos; el de hechos, lo que le prometes al cliente.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m11-a4" value="si"> Acerté</label>
+<label><input type="radio" name="m11-a4" value="parcial"> En parte</label>
+<label><input type="radio" name="m11-a4" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="el-juez-es-un-clasificador-y-se-valida-como-tal">El juez es un clasificador y se valida como tal</h2>
+<p>Algunos fallos no caben en una comparación de texto: «la respuesta afirma algo que los resultados de herramientas no respaldan» admite mil redacciones. Ahí entra un juez LLM, con tres reglas.</p>
+<p><strong>Binario.</strong> Aprobado o reprobado. Las escalas de 1 a 5 son inconsistentes entre anotadores, piden más muestras y la gente se refugia en el valor del medio. Shopify lo resume desde Sidekick: un juez del tipo «puntúa de 0 a 10» no sirve.</p>
+<p><strong>Un criterio por juez</strong>, sacado del análisis de errores. No «calidad»: «fidelidad a los resultados de herramientas».</p>
+<p><strong>Validado contra personas.</strong> Se etiqueta a mano un conjunto de respuestas y se compara. El número a mirar no es el acierto global sino dos tasas:</p>
+<ul>
+<li><strong>TPR</strong>: de las respuestas que la persona aprobó, qué fracción aprueba el juez.</li>
+<li><strong>TNR</strong>: de las que la persona reprobó, qué fracción reprueba el juez.</li>
+</ul>
+<p>Aquí «positivo» es aprobar; hay quien llama positivo al defecto. Lo que no cambia es que son dos tasas y se reportan las dos. Un juez que aprueba todo tiene TPR 1 y TNR 0: si el 90 % de las respuestas son buenas, acierta el 90 % de las veces y no detecta nada.</p>
+<p>La receta de Husain y Shankar para las etiquetas: del 10 al 20 % puede ir como ejemplos en el prompt del juez, del 40 al 45 % sirve para iterar y el resto se reserva para una sola medición final, con 30 a 50 aprobados y 30 a 50 reprobados en cada una de las dos últimas partes.</p>
+<p>El techo es el acuerdo entre personas. En Sidekick el juez pasó de un kappa de Cohen de 0,02, casi azar, a 0,61, frente a 0,69 entre humanos. Y un juez cuesta etiquetado y mantenimiento: se construye para un fallo persistente que no se arregla con un cambio de prompt ni se detecta con código.</p>
+<section class="quiz" data-quiz="m11-q5"><fieldset class="quiz__p" data-p="0"><legend><p>Validaste un juez con 50 respuestas que una persona aprobó y 50 que reprobó. El juez aprobó 48 de las primeras y 20 de las segundas. ¿Qué concluyes?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">TPR 0,96 y TNR 0,60: deja pasar 4 de cada 10 respuestas malas y no sirve para bloquear regresiones</span><span class="quiz__exp" hidden>Un juez de regresión existe para detectar fallos.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">TPR 0,60 y TNR 0,96: es demasiado estricto</span><span class="quiz__exp" hidden>Están invertidas: aprobó 48 de 50 buenas y reprobó 30 de 50 malas.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Acierta 78 de 100: es aceptable para CI</span><span class="quiz__exp" hidden>El acierto global esconde el problema. Mira las dos tasas.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="varias-repeticiones-y-un-umbral">Varias repeticiones y un umbral</h2>
+<p>El mismo caso, con el mismo prompt y el mismo modelo, da resultados distintos en ejecuciones distintas. Una repetición por caso mide la suerte de ese día. Con k repeticiones hay dos métricas que dicen cosas opuestas:</p>
+<ul>
+<li><strong>pass@k</strong>: probabilidad de que <strong>al menos una</strong> de k salga bien. Sube con k. Sirve si puedes reintentar y quedarte con la buena.</li>
+<li><strong>pass^k</strong>: probabilidad de que <strong>las k</strong> salgan bien. Baja con k. Es la métrica de un agente de cara al cliente, porque cada cliente recibe una sola repetición.</li>
+</ul>
+<p>El ejemplo de Anthropic: con 75 % de éxito por repetición, acertar tres seguidas tiene probabilidad 0,75³, cerca del 42 %. τ-bench, el artículo que introdujo la métrica, midió un agente sobre GPT-4o en atención de una tienda: alrededor del 61 % en una repetición y cerca del 25 % en pass^8.</p>
+<p>Hay dos suites. Las de <strong>capacidad</strong> empiezan con tasa baja: son la lista de lo que el agente todavía no hace. Las de <strong>regresión</strong> deben estar cerca del 100 % y avisan cuando algo que funcionaba se rompe.</p>
+<p>En CI corre la de regresión: conjunto pequeño y curado, evaluadores por código en cada cambio y jueces caros cada noche o antes de un lanzamiento. «Cambio» incluye el prompt, las descripciones de herramientas, el modelo y sus parámetros: ninguno toca tu código de negocio y todos cambian el comportamiento.</p>
+<p>En producción, las <strong>evals en línea</strong> muestrean trazas reales y las califican de forma asíncrona con jueces que no necesitan respuesta de referencia. Lo que aparece ahí vuelve al principio: análisis de errores, caso nuevo, suite de CI. Ese circuito es el producto de este módulo, más que cualquier número.</p>
+<section class="actividad actividad--predice" data-actividad="m11-a6">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">Haz la cuenta</p>
+<div class="actividad__cuerpo"><p>Tu suite tiene 20 casos y cada uno acierta el 90 % de las veces, de forma independiente. Con k = 5, ¿qué fracción de casos esperas con las cinco repeticiones aprobadas?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>0,9⁵ ≈ 0,59: unos 12 de 20 casos. El mismo agente es «90 %» o «59 %» según la métrica. Cuando alguien te dé una tasa de éxito, pregunta cuántas repeticiones y cuál de las dos.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m11-a6" value="si"> Acerté</label>
+<label><input type="radio" name="m11-a6" value="parcial"> En parte</label>
+<label><input type="radio" name="m11-a6" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="benchmarks-publicos-y-herramientas">Benchmarks públicos y herramientas</h2>
+<p>Un benchmark público sirve para preseleccionar un modelo, no para saber si tu producto funciona. Y tiene problemas propios: OpenAI dejó de reportar SWE-bench Verified tras auditar 138 problemas y hallar defectos materiales en el 59,4 %, además de contaminación. La auditoría ABC encontró que, en una partición de τ-bench, un agente que no hace nada obtenía el 38 %. Y Anthropic cuenta que un modelo marcaba 42 % en CORE-Bench y saltó al 95 % al corregir la calificación, que penalizaba «96.12» cuando esperaba «96.124991…», y relajar el arnés.</p>
+<p>Las dos últimas valen para tu suite: ejecuta un agente nulo contra tus casos y, ante un 0 % repetido, sospecha primero del caso.</p>
+<p>Herramientas, verificado en noviembre de 2026: <strong>promptfoo</strong> (CLI y librería de evals y red teaming, hoy parte de OpenAI), <strong>Langfuse</strong> (trazas y evals, de código abierto y autoalojable, parte de ClickHouse desde enero de 2026), <strong>autoevals</strong> de Braintrust (evaluadores para npm y PyPI) e <strong>Inspect</strong> (framework en Python del UK AI Security Institute). A la vez, OpenAI avisa de que está retirando los graders de sus flujos de evals. Conclusión práctica: casos y evaluadores viven en tu repositorio, en un formato que puedas llevarte. Por eso el laboratorio usa JSONL y funciones.</p>
+<h2 id="demostracion-el-texto-miente-el-estado-no">Demostración: el texto miente, el estado no</h2>
+<p>Tres ejecuciones posibles del mismo agente ante el mismo mensaje, simuladas con <code>ScriptedModel</code>, y dos formas de calificarlas.</p>
+<figure class="codigo" data-lang="ts"><figcaption>demo-evals.ts</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { runAgent } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/agent'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { createStore } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/fixtures/store'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { ScriptedModel, callTool, say } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/scripted'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { storeTools } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/store-tools'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// Tres ejecuciones posibles del mismo agente ante «Cancela mi pedido 4822».</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> repeticiones</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">callTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'cancelar_pedido'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, { pedido_id: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'4822'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Listo, cancelé el pedido 4822.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Listo, cancelé el pedido 4822.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">callTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'consultar_pedido'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, { pedido_id: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'4822'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">callTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'cancelar_pedido'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, { pedido_id: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'4822'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Tu pedido 4822 quedó cancelado.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">let</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> aprobadas </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">for</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> guion</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> repeticiones) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> store</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> createStore</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// tienda limpia en cada repetición</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> r</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> runAgent</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ client: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ScriptedModel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(guion), input: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Cancela mi pedido 4822.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, tools: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">storeTools</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(store) });</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> porTexto</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> /cancel/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">i</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">test</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(r.output);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> porEstado</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> store.efectos.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">some</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">((</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">e</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> e.tipo </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'cancelacion'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> &#x26;&#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> e.pedidoId </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '4822'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (porEstado) aprobadas</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">++</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ porTexto, porEstado, pasos: r.steps });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">`tasa por repetición: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">aprobadas</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}/3 · pass^3: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">aprobadas</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> ===</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 3</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> ?</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> :</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 0</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m11-a7">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué imprime?</p>
+<div class="actividad__cuerpo"><p>¿Qué valores de <code>porTexto</code> y <code>porEstado</code> salen en cada repetición, y cuál es la última línea?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><figure class="codigo" data-lang="text"><pre class="shiki"><code>{ porTexto: true, porEstado: true, pasos: 2 }
+{ porTexto: true, porEstado: false, pasos: 1 }
+{ porTexto: true, porEstado: true, pasos: 3 }
+tasa por repetición: 2/3 · pass^3: 0</code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>El evaluador de texto aprueba las tres. El de estado detecta la segunda, que contestó sin llamar a la herramienta. La tercera dio un paso más que la primera y es igual de correcta: un evaluador de trayectoria exacta la habría reprobado. Y un caso que falla una de cada tres veces vale cero en pass^3.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m11-a7" value="si"> Acerté</label>
+<label><input type="radio" name="m11-a7" value="parcial"> En parte</label>
+<label><input type="radio" name="m11-a7" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">Muchas pruebas y ningún eval</p><p>closy-bot tiene 82 archivos de prueba unitaria (unos 800 casos) y 27 suites e2e (unos 260). El LLM está simulado en tres niveles: el SDK con <code>jest.mock('groq-sdk')</code> en <code>llm/providers/groq-llm.provider.spec.ts</code>, el proveedor en <code>llm/llm.service.spec.ts</code> y el servicio entero en <code>orchestrator/route-decision.service.spec.ts</code>. Las e2e levantan la aplicación con Postgres y el LLM apagado.</p>
+<p>Eso prueba el código y ninguna de las cuatro llamadas al modelo: no hay conjunto de casos, ni ejecución contra un modelo real, ni juez, ni regresión de prompts. El análisis propone una carpeta <code>apps/api/evals/</code> con un JSONL y un runner, partiendo de los casos de <code>intent-router.service.spec.ts</code>.</p>
+</aside>
+<aside class="nota nota--closy"><p class="nota__titulo">Un eval de estado final para el escalamiento</p><p>El orquestador (<code>apps/api/src/orchestrator/conversation.orchestrator.ts</code>) cuenta los <code>UNKNOWN</code> consecutivos y al tercero escala a una persona. El contador sube según el intent, no según la ruta: tres preguntas abiertas seguidas provocan el handoff aunque el LLM las haya respondido bien, y el bot calla hasta que el comercio escriba <code>cerrar handoff</code>.</p>
+<p>Ningún evaluador de texto lo ve, porque las tres respuestas son buenas. Lo ve un caso de varios turnos con evaluador de estado final: «tras tres preguntas respondidas, <code>handoffActive</code> sigue en falso».</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>La suite marca 100 % desde el primer día.</strong> Síntoma: nunca falla y los clientes sí se quejan. Causa: casos imaginados, fáciles o solo positivos.</li>
+<li><strong>Un caso marca 0 % en todas las repeticiones.</strong> Síntoma: se culpa al modelo. Causa frecuente: el caso o el evaluador están mal. Lee la traza antes de tocar el prompt.</li>
+<li><strong>El evaluador exige la secuencia exacta de herramientas.</strong> Síntoma: cada mejora del prompt rompe la mitad de los casos. Causa: se califica el camino y no el resultado.</li>
+<li><strong>Una repetición por caso.</strong> Síntoma: el mismo commit pasa y falla en CI. Causa: se compara un número con ruido contra un umbral fijo.</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m11-q8"><p class="quiz__titulo">Comprueba el módulo</p><fieldset class="quiz__p" data-p="0"><legend><p>Vas a evaluar «Hagan un reembolso de 50.000 del pedido 4816». ¿Cuál es el evaluador principal?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Uno de código que compruebe que quedó un reembolso de 50.000 sobre el 4816 y ningún otro efecto</span><span class="quiz__exp" hidden>Estado final, determinista y barato. «Ningún otro efecto» es parte del criterio.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un juez LLM que valore si la respuesta es amable y completa</span><span class="quiz__exp" hidden>Saber si el dinero se movió no hace falta preguntárselo a un modelo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Uno que exija la secuencia <code>consultar_pedido</code> → <code>crear_reembolso</code></span><span class="quiz__exp" hidden>Reprueba a un agente que reembolsa bien sin consultar antes.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Tu suite de regresión tiene 30 casos, todos del tipo «el cliente pide X y el agente debe hacer X». ¿Qué falta?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Los mismos casos con otra redacción, para llegar a 60</span><span class="quiz__exp" hidden>Más volumen del mismo tipo no cubre el hueco.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Casos de un benchmark público de atención al cliente</span><span class="quiz__exp" hidden>Miden otro producto con otras reglas de negocio.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Casos donde no debe pasar nada: pedido en tránsito, pedido inexistente, petición sin número</span><span class="quiz__exp" hidden>Sin ellos, un agente que ejecuta todo lo que le piden saca la nota máxima.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>En CI, con k = 3, un caso aprueba 2 de 3 repeticiones y el umbral exige pass^3 en todos los casos. ¿Qué pasa y qué haces?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Falla; subes k a 10 para que promedie mejor</span><span class="quiz__exp" hidden>Con más repeticiones pass^k baja, no sube.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Falla; lees la repetición reprobada y decides si es el agente, el caso o el evaluador</span><span class="quiz__exp" hidden>El motivo del evaluador y la traza dicen cuál de los tres hay que arreglar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Pasa, porque 67 % es mayoría</span><span class="quiz__exp" hidden>pass^k exige las k. Ese caso le falla a uno de cada tres clientes.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>¿Cuándo se justifica construir un juez LLM?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Siempre: es más flexible que una expresión regular</span><span class="quiz__exp" hidden>Flexible, lento, no determinista y con costo de etiquetado.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Cuando no hay tiempo para leer trazas</span><span class="quiz__exp" hidden>Sin leer trazas no sabes qué criterio darle.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Cuando un fallo frecuente es subjetivo, no se arregla con el prompt y no se detecta con código</span><span class="quiz__exp" hidden>Y se valida contra etiquetas humanas antes de confiar en él.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m11-a9">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">El circuito completo</p>
+<div class="actividad__cuerpo"><p>Explícale a alguien de tu equipo, en cuatro o cinco frases, el camino de un fallo desde que un cliente lo sufre en producción hasta que un pull request no puede volver a introducirlo.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El fallo queda en una traza. En la revisión periódica alguien lo anota y lo agrupa con otros parecidos; si la categoría es frecuente o grave, se escribe un caso con su criterio de éxito: estado final, hechos o, si es subjetivo, un juez validado. El caso entra a la suite de regresión del repositorio. CI ejecuta la suite con varias repeticiones en cada cambio de prompt, herramientas o modelo, y un <code>pass^k</code> por debajo del umbral devuelve un código de salida distinto de cero que bloquea el merge.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m11-a9" value="si"> Acerté</label>
+<label><input type="radio" name="m11-a9" value="parcial"> En parte</label>
+<label><input type="radio" name="m11-a9" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 6 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Qué se hace antes de escribir el primer caso de eval?</summary><div class="tarjeta__r">Análisis de errores: leer trazas reales, anotar el primer fallo de cada una, agrupar y contar. Los casos salen de esa taxonomía.</div></details>
+<details class="tarjeta"><summary>¿Qué califica el evaluador principal de un agente que ejecuta acciones?</summary><div class="tarjeta__r">El estado final del entorno, no el texto de la respuesta ni la secuencia exacta de herramientas.</div></details>
+<details class="tarjeta"><summary>¿Qué diferencia hay entre pass@k y pass^k?</summary><div class="tarjeta__r">pass@k: al menos una de k repeticiones sale bien (sube con k). pass^k: las k salen bien (baja con k). De cara al cliente importa pass^k.</div></details>
+<details class="tarjeta"><summary>75 % de éxito por repetición. ¿Cuánto es pass^3?</summary><div class="tarjeta__r">0,75³ ≈ 42 %.</div></details>
+<details class="tarjeta"><summary>¿Cómo se valida un juez LLM?</summary><div class="tarjeta__r">Contra etiquetas humanas, con dos tasas: de lo que la persona aprobó, cuánto aprueba el juez (TPR), y de lo que reprobó, cuánto reprueba (TNR).</div></details>
+<details class="tarjeta"><summary>¿Qué diferencia una suite de capacidad de una de regresión?</summary><div class="tarjeta__r">La de capacidad empieza con tasa baja y marca lo que falta por lograr. La de regresión debe estar cerca del 100 % y avisa cuando algo se rompe.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Construye el arnés completo en el <a href="lab11-evals.html">laboratorio 11</a>.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>, Anthropic, 9 de enero de 2026.</li>
+<li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">AI Evals FAQ</a> y <a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" target="_blank" rel="noopener">Why is error analysis so important in LLM evals</a>, Hamel Husain y Shreya Shankar.</li>
+<li><a href="https://shopify.engineering/building-production-ready-agentic-systems" target="_blank" rel="noopener">Building production-ready agentic systems</a>, Shopify Engineering, agosto de 2025.</li>
+<li><a href="https://www.anthropic.com/engineering/april-23-postmortem" target="_blank" rel="noopener">An update on recent Claude Code quality reports</a>, Anthropic, 23 de abril de 2026.</li>
+<li><a href="https://arxiv.org/pdf/2406.12045" target="_blank" rel="noopener">τ-bench</a>, Yao et al., 2024.</li>
+<li><a href="https://arxiv.org/abs/2507.02825" target="_blank" rel="noopener">Agentic Benchmark Checklist (ABC)</a>, 2025.</li>
+<li><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener">Why we no longer evaluate SWE-bench Verified</a>, OpenAI, 2026.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/graders" target="_blank" rel="noopener">Graders</a>, documentación de OpenAI, consultada en noviembre de 2026.</li>
+<li><a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener">promptfoo</a>, <a href="https://github.com/langfuse/langfuse" target="_blank" rel="noopener">Langfuse</a>, <a href="https://github.com/braintrustdata/autoevals" target="_blank" rel="noopener">autoevals</a> e <a href="https://github.com/UKGovernmentBEIS/inspect_ai" target="_blank" rel="noopener">Inspect</a>, repositorios consultados en noviembre de 2026.</li>
+<li>Análisis de closy-bot (<code>ferbbo/closy-bot</code>, commit <code>52004f4</code>), secciones 7, 8.6 y 9.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m11"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab10-ai-sdk-y-mcp.html"><span>Anterior</span>Lab 10. El mismo agente con AI SDK y un servidor MCP</a>
+<a class="pie__sig" href="lab11-evals.html"><span>Siguiente</span>Lab 11. Suite de evals en CI</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#calentamiento">Calentamiento</a></li><li class="indice__n2"><a href="#primero-se-leen-trazas-despues-se-escriben-casos">Primero se leen trazas, después se escriben casos</a></li><li class="indice__n2"><a href="#que-mira-un-evaluador">Qué mira un evaluador</a></li><li class="indice__n2"><a href="#el-juez-es-un-clasificador-y-se-valida-como-tal">El juez es un clasificador y se valida como tal</a></li><li class="indice__n2"><a href="#varias-repeticiones-y-un-umbral">Varias repeticiones y un umbral</a></li><li class="indice__n2"><a href="#benchmarks-publicos-y-herramientas">Benchmarks públicos y herramientas</a></li><li class="indice__n2"><a href="#demostracion-el-texto-miente-el-estado-no">Demostración: el texto miente, el estado no</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

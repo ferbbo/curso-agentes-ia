@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>closy-bot: router y flujos deterministas | Agentes con código</title>
+<meta name="description" content="Lectura guiada de closy-bot, un workflow de routing con flujos deterministas. Qué decide el código, qué decide el modelo y qué le falta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="caso-closy" data-tipo="caso" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso es-actual" data-pagina="caso-closy"><a href="caso-closy-bot.html" aria-current="page"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--caso"><header class="cabecera cabecera--caso">
+<p class="cabecera__rotulo">Caso de estudio</p>
+<h1>closy-bot: router y flujos deterministas</h1>
+<p class="cabecera__resumen">Lectura guiada de closy-bot, un workflow de routing con flujos deterministas. Qué decide el código, qué decide el modelo y qué le falta.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>3 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m05-workflows.html">Módulo 5</a>, <a href="m15-despliegue.html">Módulo 15</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Clasificar closy-bot con el vocabulario del curso y justificarlo con archivos y líneas</li><li>Trazar un mensaje desde el webhook de WhatsApp hasta la respuesta enviada</li><li>Separar las decisiones que toma el código de las que toma el modelo</li><li>Priorizar las brechas del repositorio y asociar cada una al módulo y al laboratorio que la cierran</li></ul></section><div class="prosa"><p>Este caso es tu propio repositorio. Todo lo que se afirma aquí se leyó en un commit; ábrelo en él (<code>git checkout 52004f4</code>), porque en <code>main</code> las líneas pueden haberse movido. Las rutas son relativas a <code>apps/api/src/</code> salvo que se indique otra raíz.</p>
+<h2 id="ficha">Ficha</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositorio</td>
+<td><code>ferbbo/closy-bot</code>: comercio conversacional por WhatsApp, multi-tenant</td>
+</tr>
+<tr>
+<td>Commit leído</td>
+<td><code>52004f4c7918bc671d2229141f7d9d15d99461e7</code> (26 de febrero de 2026, rama <code>main</code>)</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>Node 20 o superior, pnpm 10.25.0, TypeScript 5.9.3, NestJS 10.4.22, Prisma 5.22.0, PostgreSQL 16, <code>groq-sdk</code> 0.8.0, Jest 29.7.0 (resueltas en <code>pnpm-lock.yaml</code>; PostgreSQL, en <code>docker-compose.yml</code>)</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td><code>apps/api/src</code>: 18.016 líneas sin pruebas y 17.700 de <code>*.spec.ts</code> (82 archivos, 802 <code>it(</code>); 26 suites e2e con 260 <code>it(</code>. Conteos sobre el código, no ejecuciones</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td>Workflow de routing: router híbrido (reglas y, si dudan, clasificador LLM opcional con lista blanca) que despacha a flujos deterministas. Sin tool calling, loop ni subagentes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="que-es-y-que-no-es">Qué es y qué no es</h2>
+<p>Lo que separa un workflow de un agente (<a href="m01-que-es-un-agente.html">módulo 1</a>) es quién decide el camino. Aquí lo decide el código: <code>ConversationOrchestrator</code> es una clase con <code>if</code> y <code>switch</code>, y ningún modelo elige el paso siguiente, pide una herramienta o itera. Buscar <code>tool_calls</code>, <code>tools:</code> o <code>response_format</code> en <code>apps/api/src</code> no devuelve nada. Tampoco es el orquestador del <a href="m06-multiagente.html">módulo 6</a>: orquesta código, no modelos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Quién la toma</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Escribe el comercio o un cliente?</td>
+<td>Código</td>
+<td><code>orchestrator/conversation.orchestrator.ts</code> L135–L137</td>
+</tr>
+<tr>
+<td>¿Hay un checkout, pago o postventa a medias?</td>
+<td>Código</td>
+<td>L224, L255, L288</td>
+</tr>
+<tr>
+<td>Intent con confianza <code>HIGH</code> o <code>MED</code></td>
+<td>Código (frases con pesos)</td>
+<td><code>orchestrator/intent/intent-router.service.ts</code></td>
+</tr>
+<tr>
+<td>Intent si las reglas dan <code>UNKNOWN</code> o <code>AMBIGUOUS</code></td>
+<td>Modelo (con flag), validado contra lista blanca</td>
+<td><code>orchestrator/route-decision.service.ts</code> L156–L219</td>
+</tr>
+<tr>
+<td>Texto de respuesta en los flujos</td>
+<td>Código (plantillas del playbook)</td>
+<td><code>services/playbook.service.ts</code> L71–L94</td>
+</tr>
+<tr>
+<td>Texto de respuesta para <code>UNKNOWN</code></td>
+<td>Modelo (con flag)</td>
+<td><code>llm/llm.service.ts</code> L92–L148</td>
+</tr>
+<tr>
+<td>Precio, stock, carrito, pedido, pago</td>
+<td>Código y PostgreSQL</td>
+<td><code>services/*.service.ts</code></td>
+</tr>
+<tr>
+<td>Escalar a una persona</td>
+<td>Código (intent <code>HANDOFF</code> o tres <code>UNKNOWN</code> seguidos)</td>
+<td>L351–L386</td>
+</tr>
+</tbody>
+</table></div>
+<p>El modelo se invoca en cuatro puntos, todos con salida determinista si falla:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Para qué</th>
+<th>Llamada</th>
+<th>Si falla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reclasificar el intent</td>
+<td><code>generateSimple</code> en <code>route-decision.service.ts</code> L165–L169</td>
+<td><code>null</code>; el árbol de rutas sigue</td>
+</tr>
+<tr>
+<td>Responder un <code>UNKNOWN</code></td>
+<td><code>generateConversationalResponse</code> en <code>conversation.orchestrator.ts</code> L409–L418</td>
+<td>Plantilla fija (<code>llm.service.ts</code> L309–L327)</td>
+</tr>
+<tr>
+<td>Resumen del handoff</td>
+<td><code>generateSimple</code> en <code>services/handoff.service.ts</code> L312–L317, con <code>Promise.race</code> de 5 s</td>
+<td>Los tres últimos mensajes</td>
+</tr>
+<tr>
+<td>Resumen nocturno</td>
+<td><code>generateConversationalResponse</code> en <code>workers/summarization/conversation-summarization.service.ts</code> L115–L118</td>
+<td><code>'Resumen no disponible'</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="nota nota--clave"><p class="nota__titulo">El modelo clasifica o redacta; no ejecuta</p><p>Ninguna decisión transaccional pasa por el modelo. Es lo más valioso del repositorio; consérvalo cuando le des herramientas.</p>
+</aside>
+<h2 id="ciclo-de-vida-de-un-mensaje">Ciclo de vida de un mensaje</h2>
+<p>Todo ocurre dentro de la petición del webhook, salvo el envío, que hace un cron cada 10 segundos. No hay cola de entrada.</p>
+<figure class="diagrama"><pre class="mermaid" data-fuente="sequenceDiagram
+  participant W as WhatsApp
+  participant C as Webhook
+  participant O as Orchestrator
+  participant R as Router
+  participant F as Flujo o LLM
+  participant X as Outbox
+  participant D as Dispatcher
+  W-&gt;&gt;C: POST /webhooks/whatsapp
+  C-&gt;&gt;C: firma HMAC y dedupe
+  C-&gt;&gt;O: process
+  O-&gt;&gt;O: guardas de estado
+  O-&gt;&gt;R: classifyAndRoute
+  R--&gt;&gt;O: una de tres rutas
+  O-&gt;&gt;F: ejecuta la ruta
+  F--&gt;&gt;O: respuesta
+  C-&gt;&gt;X: fila PENDING
+  C--&gt;&gt;W: 200
+  D-&gt;&gt;X: claimBatch cada 10 s
+  D-&gt;&gt;W: envía el mensaje
+">sequenceDiagram
+  participant W as WhatsApp
+  participant C as Webhook
+  participant O as Orchestrator
+  participant R as Router
+  participant F as Flujo o LLM
+  participant X as Outbox
+  participant D as Dispatcher
+  W-&gt;&gt;C: POST /webhooks/whatsapp
+  C-&gt;&gt;C: firma HMAC y dedupe
+  C-&gt;&gt;O: process
+  O-&gt;&gt;O: guardas de estado
+  O-&gt;&gt;R: classifyAndRoute
+  R--&gt;&gt;O: una de tres rutas
+  O-&gt;&gt;F: ejecuta la ruta
+  F--&gt;&gt;O: respuesta
+  C-&gt;&gt;X: fila PENDING
+  C--&gt;&gt;W: 200
+  D-&gt;&gt;X: claimBatch cada 10 s
+  D-&gt;&gt;W: envía el mensaje
+</pre></figure>
+<p>La traza supone el intent assist activo y un modelo vigente. La línea del modelo es un ejemplo; el resultado del router sale de ejecutar <code>intent-router.service.ts</code> y <code>keyword-configs.ts</code> sin cambios, fuera del repositorio.</p>
+<section class="traza" data-traza><p class="traza__titulo">Un mensaje de punta a punta</p><ol class="traza__pasos"><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>hola quiero comprar una camiseta</p></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>MetaSignatureGuard valida X-Hub-Signature-256 sobre rawBody
+mapper: 1 mensaje de tipo text
+INSERT inbound_messages (message_id único)</code></pre></li><li class="paso paso--codigo" data-pregunta="El saludo suma 5 puntos y la compra 6. ¿Qué intent dan las reglas?" data-pista="&lt;code&gt;AMBIGUOUS&lt;/code&gt; con confianza &lt;code&gt;LOW&lt;/code&gt;: los dos mejores difieren en menos de 2 puntos."><span class="paso__actor">Código</span><pre><code>IntentRouterService.classify → AMBIGUOUS, LOW
+&quot;collision detected: ADD_TO_CART=6, GREETING=5&quot;</code></pre></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>classifyAndRoute: LOW + AMBIGUOUS + llmIntentAssist
+generateSimple(prompt, { maxTokens: 100, temperature: 0.3 })</code></pre></li><li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>intent: ADD_TO_CART</p></li><li class="paso paso--codigo" data-pregunta="¿Puede el modelo elegir cualquier flujo?" data-pista="No. El código extrae el intent con una regex y lo descarta si no está en la lista blanca."><span class="paso__actor">Código</span><pre><code>/intent:\s*(\w+)/i → ADD_TO_CART, está en la lista blanca
+ruta TEMPLATE, confianza MED</code></pre></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>AddToCartFlow.execute(..., productQuery = &quot;hola quiero comprar una camiseta&quot;)
+la respuesta sale de una plantilla del playbook</code></pre></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>outbox_messages: PENDING, dedupeKey = reply:&lt;message_id&gt;
+el webhook responde 200</code></pre></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>cron cada 10 s: claimBatch → API de WhatsApp → SENT → message_logs OUT</code></pre></li></ol></section>
+<p>Con el intent assist apagado, ese mensaje recibe «No entendí, escribe 'ayuda'».</p>
+<h2 id="recorrido-guiado">Recorrido guiado</h2>
+<p>Ocho paradas: abre el archivo, responde por escrito y compara.</p>
+<section class="hito" data-hito="caso-closy-h1"><header class="hito__cab"><h3 id="caso-closy-h1">Hito 1. <code>intent/intent-router.service.ts</code> y <code>route-decision.service.ts</code>: router de dos etapas</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h1"> Hecho</label></header><p>Las reglas suman pesos de frases contenidas en el texto (<code>scoreIntent</code>, L62–L78): <code>HIGH</code> desde 5 puntos, <code>MED</code> desde 2 (L141–L149). El modelo es la segunda etapa.</p>
+<section class="actividad actividad--predice" data-actividad="caso-closy-a2">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Llega al modelo?</p>
+<div class="actividad__cuerpo"><p>«quiero 2 camisas azules» suma 1 punto para <code>ADD_TO_CART</code>. Con todos los flags activos, ¿qué ruta toma?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p><code>GENERIC</code>. Un punto es confianza <code>LOW</code>. El paso del modelo exige <code>UNKNOWN</code> o <code>AMBIGUOUS</code> y el de generación, <code>UNKNOWN</code>: un intent conocido con confianza baja no entra en ninguno.</p>
+<figure class="codigo" data-lang="ts"><figcaption>apps/api/src/orchestrator/route-decision.service.ts (L77, L94–L97, L124)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (decision.confidence </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'HIGH'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> ||</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> decision.confidence </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'MED'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// …</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  (decision.intent </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'UNKNOWN'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> ||</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> decision.intent </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'AMBIGUOUS'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">&#x26;&#x26;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.llmIntentAssist</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// …</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (decision.intent </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'UNKNOWN'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> &#x26;&#x26;</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.llmFallbackEnabled) {</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Es el router híbrido del <a href="m05-workflows.html">módulo 5</a>, con un hueco en el árbol.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a2" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a2" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a2" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-closy-h3"><header class="hito__cab"><h3 id="caso-closy-h3">Hito 2. <code>route-decision.service.ts</code>: la compuerta sobre la salida del modelo</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h3"> Hecho</label></header><section class="actividad actividad--predice" data-actividad="caso-closy-a4">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué flujo se ejecuta?</p>
+<div class="actividad__cuerpo"><p>En <code>llmIntentAssist_retry</code> (L156–L219) el modelo responde <code>intent: CONFIRM_PAYMENT</code>. ¿Qué hace el código?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Devuelve <code>null</code> y el árbol sigue. La regex de L178 extrae el intent y la lista de L187–L198 admite diez valores. Faltan <code>CONFIRM_PAYMENT</code>, <code>ORDER_STATUS</code> y <code>CREATE_TICKET</code>: el modelo no puede rescatar mensajes de postventa.</p>
+<figure class="codigo" data-lang="ts"><figcaption>apps/api/src/orchestrator/route-decision.service.ts (L200–L203)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">!</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">validIntents.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">includes</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(suggestedIntent)) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.logger.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">`LLM intent assist: invalid intent suggested: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">suggestedIntent</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>El modelo propone y el código valida. Mira también L236: el texto del usuario entra al prompt sin delimitar.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a4" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a4" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a4" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-closy-h5"><header class="hito__cab"><h3 id="caso-closy-h5">Hito 3. <code>conversation.orchestrator.ts</code>: cómo se elige el flujo</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h5"> Hecho</label></header><section class="actividad actividad--predice" data-actividad="caso-closy-a6">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Quién responde?</p>
+<div class="actividad__cuerpo"><p>Un cliente está en el paso de dirección del checkout y escribe «ayuda». ¿Qué flujo lo atiende?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p><code>CheckoutFlow</code>. Antes de clasificar, el orchestrator pregunta a tres flujos si tienen estado abierto (L224, L255, L288). Si lo hay, el mensaje no pasa por el router.</p>
+<figure class="codigo" data-lang="ts"><figcaption>apps/api/src/orchestrator/conversation.orchestrator.ts (L222–L225)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// 5. PR-05: Check for active checkout state BEFORE intent routing</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// If user is mid-checkout, all messages go to CheckoutFlow regardless of intent</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> activeCheckoutState</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.checkoutFlow.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">getActiveState</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(conversation.id);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (activeCheckoutState) {</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Sin estado abierto deciden dos <code>switch</code>: por ruta (L392–L431) y por intent (L498–L619).</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a6" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a6" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a6" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-closy-h7"><header class="hito__cab"><h3 id="caso-closy-h7">Hito 4. <code>llm/interfaces/llm-provider.interface.ts</code> y <code>llm/providers/groq-llm.provider.ts</code>: el puerto y sus tiempos</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h7"> Hecho</label></header><p><code>LlmProvider</code> (L6–L13) es un puerto de un solo método. Sigue la opción <code>timeout</code> de <code>generateSimple</code>.</p>
+<section class="actividad actividad--predice" data-actividad="caso-closy-a8">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Cuándo se corta?</p>
+<div class="actividad__cuerpo"><p>El intent assist pide <code>timeout: 2000</code>. Si Groq no responde, ¿cuándo se corta la llamada y cuántas veces se reintenta?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>A los 30 segundos, dentro de la petición del webhook, y sin reintento. <code>generateSimple</code> acepta <code>timeout</code> pero no lo pasa (<code>llm.service.ts</code> L173–L180), y <code>GenerateResponseParams</code> (L15–L28) no tiene ese campo: rige el global de 30.000 ms (<code>groq-llm.provider.ts</code> L34). Los tres intentos, con esperas de 1 y 2 segundos (L43–L44), dependen del texto del error:</p>
+<figure class="codigo" data-lang="ts"><figcaption>apps/api/src/llm/providers/groq-llm.provider.ts (L157, L160–L162)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> error.message.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">toLowerCase</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">();</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// …</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  message.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">includes</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'rate limit'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">||</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  message.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">includes</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'timeout'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">||</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Al abortar, <code>groq-sdk</code> 0.8.0 lanza un error con <code>name</code> <code>'Error'</code> y mensaje <code>Request was aborted.</code> (comprobado fuera del repositorio): la rama <code>AbortError</code> de L143–L145 no se activa y el texto no contiene <code>timeout</code>. Decidir por texto, y no por tipo o código HTTP, es frágil. Elegir proveedor es un <code>switch</code> de un caso (<code>llm.service.ts</code> L281–L289).</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a8" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a8" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-closy-h9"><header class="hito__cab"><h3 id="caso-closy-h9">Hito 5. <code>llm/llm.service.ts</code>: la memoria que se construye y se descarta</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h9"> Hecho</label></header><section class="actividad actividad--explica" data-actividad="caso-closy-a10">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué llega al modelo?</p>
+<div class="actividad__cuerpo"><p><code>buildContextWithMemory</code> (L199–L241) lee los últimos K mensajes, el resumen y los hechos. Sigue <code>conversationMemory</code> hasta el arreglo <code>messages</code> que recibe Groq.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>No llega nada. El historial va vacío:</p>
+<figure class="codigo" data-lang="ts"><figcaption>apps/api/src/llm/llm.service.ts (L121–L125)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> response</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.provider.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">generateResponse</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  systemPrompt,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  userMessage: params.userMessage,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  conversationHistory: [], </span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// History is now in context</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  context: contextWithMemory </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">||</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">buildLlmContext</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(params.conversationContext),</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p><code>buildCurrentContext</code> (<code>llm/prompts/playbook-prompt-builder.ts</code> L93–L120) solo lee <code>currentCart</code> y <code>availableProducts</code>, y <code>makeRequest</code> (<code>groq-llm.provider.ts</code> L84–L96) ignora <code>params.context</code>. El modelo recibe el system prompt y el mensaje actual. La prueba de <code>llm.service.spec.ts</code> L427 verifica que el objeto se construye, no que llegue al prompt (<a href="m04-contexto.html">módulo 4</a>).</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a10" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a10" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a10" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-closy-h11"><header class="hito__cab"><h3 id="caso-closy-h11">Hito 6. <code>channels/whatsapp/whatsapp.service.ts</code> y <code>persistence/repositories/outbox.repository.ts</code>: idempotencia y outbox</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h11"> Hecho</label></header><section class="actividad actividad--explica" data-actividad="caso-closy-a12">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">Dos fallos</p>
+<div class="actividad__cuerpo"><p>Meta reenvía el mismo webhook: ¿qué impide una respuesta doble? El proceso muere tras reclamar una fila del outbox: ¿qué pasa con ella?</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Dos claves únicas: <code>messageId</code> en la entrada (<code>prisma/schema.prisma</code> L33; captura de <code>P2002</code> en <code>whatsapp.service.ts</code> L46–L52) y <code>dedupeKey: reply:&lt;message_id&gt;</code> por comercio en la salida (<code>whatsapp.controller.ts</code> L275, <code>schema.prisma</code> L328).</p>
+<p>La fila reclamada queda en <code>SENDING</code>: <code>claimBatch</code> solo selecciona <code>PENDING</code> o <code>FAILED</code>, y el TTL del lock (L74) no la alcanza.</p>
+<figure class="codigo" data-lang="sql"><figcaption>apps/api/src/persistence/repositories/outbox.repository.ts (L72–L73, L77)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">SELECT</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> id </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">FROM</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> outbox_messages</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">WHERE</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">status</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'PENDING'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">::</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"OutboxMessageStatus"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> OR</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> status</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'FAILED'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">::</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"OutboxMessageStatus"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">-- …</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">FOR</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> UPDATE</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> SKIP</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> LOCKED</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a12" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a12" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a12" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-closy-h13"><header class="hito__cab"><h3 id="caso-closy-h13">Hito 7. <code>channels/whatsapp/guards/meta-signature.guard.ts</code>: la firma HMAC</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h13"> Hecho</label></header><section class="actividad actividad--explica" data-actividad="caso-closy-a14">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">Dos preguntas</p>
+<div class="actividad__cuerpo"><p>¿Por qué <code>main.ts</code> crea la aplicación con <code>rawBody: true</code>? ¿Qué hace el guard si falta <code>WHATSAPP_APP_SECRET</code>?</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El HMAC se calcula sobre los bytes que envió Meta, no sobre el JSON ya parseado. <code>verifyMetaSignature</code> (<code>utils/signature.util.ts</code> L17–L44) compara con <code>crypto.timingSafeEqual</code>. Sin secreto, el guard deja pasar:</p>
+<figure class="codigo" data-lang="ts"><figcaption>apps/api/src/channels/whatsapp/guards/meta-signature.guard.ts (L49–L52)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">!</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.appSecret) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.logger.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">debug</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Skipping signature validation (no secret configured)'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Además, <code>POST /webhooks/whatsapp/inbound</code> (<code>whatsapp.controller.ts</code> L145–L147) no lleva guard.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a14" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a14" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a14" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-closy-h15"><header class="hito__cab"><h3 id="caso-closy-h15">Hito 8. <code>common/config/env.validation.ts</code> y <code>.env.example</code>: el flag que nunca es <code>false</code></h3><label class="hito__hecho"><input type="checkbox" data-check="caso-closy-h15"> Hecho</label></header><section class="actividad actividad--predice" data-actividad="caso-closy-a16">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué valor recibe?</p>
+<div class="actividad__cuerpo"><p>Copias <code>.env.example</code> (raíz del repositorio, L51) a <code>.env</code> sin tocarlo. ¿Qué vale <code>this.llmIntentAssist</code>?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El string <code>&quot;false&quot;</code>, que es truthy. El esquema Joi solo declara <code>LLM_ENABLED</code> (L16), <code>@nestjs/config</code> convierte solo las claves del esquema y el genérico de TypeScript no convierte nada:</p>
+<figure class="codigo" data-lang="ts"><figcaption>apps/api/src/orchestrator/route-decision.service.ts (L42–L43)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.llmIntentAssist </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.configService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">get</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">&#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">>(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'LLM_INTENT_ASSIST'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.llmFallbackEnabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.configService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">get</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">&#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">>(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'LLM_FALLBACK_ENABLED'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Se reprodujo fuera del repositorio con <code>@nestjs/config</code> 3.3.0 y este esquema. Las pruebas simulan <code>ConfigService</code> con booleanos (<code>route-decision.service.spec.ts</code> L29–L39).</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-closy-a16" value="si"> Acerté</label>
+<label><input type="radio" name="caso-closy-a16" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-closy-a16" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<h2 id="lo-que-esta-bien-resuelto">Lo que está bien resuelto</h2>
+<ul>
+<li><strong>Lo transaccional no pasa por el modelo.</strong> <code>executeTemplateFlow</code> lo declara («These flows NEVER generate LLM calls», L487) y el código lo cumple (<a href="m01-que-es-un-agente.html">módulo 1</a>).</li>
+<li><strong>Degradación en cada llamada al modelo</strong> (<a href="m13-costos-y-routing.html">módulo 13</a>) e <strong>idempotencia</strong> en entrada, salida y pago (<code>paymentIntentId @unique</code>, <code>schema.prisma</code> L527; <a href="m14-observabilidad-y-confiabilidad.html">módulo 14</a>).</li>
+<li><strong>Outbox</strong> con <code>FOR UPDATE SKIP LOCKED</code> y backoff exponencial con tope de una hora (<code>outbox.repository.ts</code> L131), y <strong>firma HMAC</strong> de tiempo constante (<a href="m15-despliegue.html">módulo 15</a>).</li>
+<li><strong>Multi-tenant por canal</strong>: <code>@@unique([type, externalId])</code> (<code>schema.prisma</code> L364) y <code>merchantId</code> explícito en cada servicio (<a href="m12-seguridad.html">módulo 12</a>).</li>
+<li><strong>Humano en el circuito</strong>: handoff y <code>pausar bot</code> como interruptor (<a href="m07-planes-y-humanos.html">módulo 7</a>).</li>
+<li><strong>Pruebas</strong>: casi tantas líneas como de producción (<a href="m11-evals.html">módulo 11</a>: qué les falta para ser evals).</li>
+</ul>
+<h2 id="brechas-por-prioridad">Brechas, por prioridad</h2>
+<p>Observadas en el commit leído. Las dos primeras van antes: cambian lo que crees que está ejecutándose.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Brecha</th>
+<th>Evidencia</th>
+<th>Dónde aterriza</th>
+<th>Curso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tres flags de LLM llegan como <code>&quot;false&quot;</code> y lo encienden</td>
+<td>Ausentes de <code>env.validation.ts</code>; <code>.env.example</code> L51, L53, L55; <code>llm.service.ts</code> L66–L73</td>
+<td>Esquema Joi; prueba con el <code>ConfigModule</code> real</td>
+<td><a href="m15-despliegue.html">Módulo 15</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Modelo por defecto retirado: <code>llama-3.1-70b-versatile</code></td>
+<td><code>groq-llm.provider.ts</code> L31; <code>env.validation.ts</code> L23; <code>.env.example</code> L70</td>
+<td>Un solo lugar para el id</td>
+<td><a href="m13-costos-y-routing.html">Módulo 13</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>La memoria no llega al modelo; solo el job nocturno escribe <code>lastIntent</code></td>
+<td>Hito 5; <code>conversation-summarization.service.ts</code> L141–L146</td>
+<td><code>llm.service.ts</code>, prompt builder, proveedor</td>
+<td><a href="m04-contexto.html">Módulo 4</a>, <a href="lab04-contexto.html">lab 4</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Clasificador sin salida estructurada, texto interpolado, lista blanca incompleta</td>
+<td><code>route-decision.service.ts</code> L178, L187–L198, L236</td>
+<td><code>route-decision.service.ts</code>, puerto</td>
+<td><a href="m02-tools-y-salidas-estructuradas.html">Módulo 2</a>, <a href="lab05-workflows.html">lab 5</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Timeout por llamada ignorado, reintentos por texto, un solo modelo</td>
+<td>Hito 4</td>
+<td><code>llm.service.ts</code>, <code>groq-llm.provider.ts</code></td>
+<td><a href="lab13-routing.html">Lab 13</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mensaje perdido si el orchestrator falla; filas en <code>SENDING</code>; contador en memoria</td>
+<td><code>whatsapp.controller.ts</code> L280–L286; <code>markAsProcessed</code> sin llamadores (<code>message.repository.ts</code> L35); <code>conversation.orchestrator.ts</code> L72</td>
+<td>Worker de entrada; <code>outbox.repository.ts</code></td>
+<td><a href="m15-despliegue.html">Módulo 15</a>, <a href="lab15-despliegue.html">lab 15</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>El cliente marca su propio pedido como pagado</td>
+<td><code>flows/payment-fallback.flow.ts</code> L211–L219; <code>services/payment.service.ts</code> L80–L98</td>
+<td>Pago pendiente hasta el comando del comercio</td>
+<td><a href="m07-planes-y-humanos.html">Módulo 7</a>, <a href="lab07-aprobaciones.html">lab 7</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sin evals</td>
+<td>Solo pruebas con el modelo simulado</td>
+<td><code>apps/api/evals/</code>, nueva</td>
+<td><a href="m11-evals.html">Módulo 11</a>, <a href="lab11-evals.html">lab 11</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Seis regex sobre la salida; entrada sin inspección ni límite de longitud; <code>ThrottlerGuard</code> sin registrar</td>
+<td><code>llm/prompts/base-system-prompt.ts</code> L61–L77; <code>channels/whatsapp/dto/inbound-message.dto.ts</code> L23–L25; <code>app.module.ts</code> L25–L30</td>
+<td>Módulo de guardas, nuevo</td>
+<td><a href="m12-seguridad.html">Módulo 12</a>, <a href="lab12-guardas.html">lab 12</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>usage</code> solo en log <code>debug</code>; log del turno sin <code>conversationId</code></td>
+<td><code>groq-llm.provider.ts</code> L124–L126; <code>conversation.orchestrator.ts</code> L331–L339</td>
+<td>Tabla de llamadas; id de traza</td>
+<td><a href="m14-observabilidad-y-confiabilidad.html">Módulo 14</a>, <a href="lab14-trazas.html">lab 14</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sin tool calling ni loop</td>
+<td><code>GenerateResponseParams</code> sin <code>tools</code></td>
+<td>Puerto; módulo de agente, nuevo</td>
+<td><a href="m03-loop-del-agente.html">Módulo 3</a>, <a href="proyecto-final.html">proyecto final</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Brecha 1: con <code>.env.example</code> copiado tal cual, cada <code>UNKNOWN</code> intenta hasta dos llamadas al modelo. Mientras tanto, un flag se apaga no definiendo la variable.</p>
+<p>Brecha 2: según la página de deprecaciones de Groq (verificado en noviembre de 2026), las peticiones a ese id devuelven error desde el 24 de enero de 2025. Como cada llamada degrada bien, el fallo no se ve.</p>
+<aside class="nota nota--aviso"><p class="nota__titulo">Activar el LLM no desactiva el escalado automático</p><p>El contador de <code>UNKNOWN</code> cuenta por intent, no por ruta (L352–L354): tres <code>LLM_FALLBACK</code> seguidos disparan el handoff, y el bot calla hasta que el comercio escriba <code>cerrar handoff</code>.</p>
+</aside>
+<h2 id="el-contraste">El contraste</h2>
+<p>El producto es un workflow; tu proceso para construirlo es multiagente. <code>.github/agents/</code> define cuatro agentes (Architect, Planner, Builder, Reviewer) y cuatro subagentes especialistas, cada uno con sus herramientas y sus <code>handoffs</code> declarados. El Reviewer no tiene herramientas de edición («SOLO revisa, NO implementa») y devuelve arreglos al Builder hasta aprobar. Dos compuertas son humanas: no se programa sin brief aprobado ni se fusiona sin evidencia por criterio de aceptación (<code>AGENTS.md</code> L14–L15, <code>docs/plan/SDD-FLOW.md</code>).</p>
+<p>Son los handoffs del <a href="m06-multiagente.html">módulo 6</a> y el generador con verificador y aprobación humana del <a href="m07-planes-y-humanos.html">módulo 7</a>. Esta lectura cubre lo que esos archivos declaran, no cómo se ejecutan. La decisión es coherente: autonomía donde una persona revisa antes de fusionar, determinismo donde está el dinero de un cliente. El proyecto final mueve esa frontera midiendo.</p>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="caso-closy-q17"><fieldset class="quiz__p" data-p="0"><legend><p>Quieres que el modelo rescate mensajes de postventa que las reglas dejan en <code>UNKNOWN</code>. ¿Qué cambias primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Activar <code>LLM_FALLBACK_ENABLED</code></span><span class="quiz__exp" hidden>Genera texto libre; no consulta el pedido.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Subir <code>maxTokens</code></span><span class="quiz__exp" hidden>La respuesta es una línea.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La lista blanca y el prompt del intent assist</span><span class="quiz__exp" hidden>La compuerta descarta <code>ORDER_STATUS</code> y <code>CREATE_TICKET</code> aunque el modelo acierte.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>El log dice <code>IntentAssist=false</code>, pero se llama al modelo y las pruebas pasan. ¿Por qué?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt"><code>LLM_ENABLED</code> fuerza los tres flags</span><span class="quiz__exp" hidden>Esa sí se valida como booleano.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El proveedor de Groq ignora los flags</span><span class="quiz__exp" hidden>El proveedor no los lee.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">El flag es el string <code>&quot;false&quot;</code> y las pruebas simulan <code>ConfigService</code> con booleanos</span><span class="quiz__exp" hidden>El log imprime igual <code>false</code> y <code>&quot;false&quot;</code>.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>El proceso muere entre <code>claimBatch</code> y <code>markSent</code>. ¿Qué pasa con ese mensaje al reiniciar?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Se reenvía al vencer el TTL del lock</span><span class="quiz__exp" hidden>Esa condición no aplica a filas en <code>SENDING</code>.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Se envía dos veces</span><span class="quiz__exp" hidden>La <code>dedupeKey</code> impide dos filas.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Queda en <code>SENDING</code> y nadie lo reclama</span><span class="quiz__exp" hidden>El <code>SELECT</code> solo considera <code>PENDING</code> y <code>FAILED</code>.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>Vas a añadir un segundo proveedor. Además del adaptador, ¿qué tocas?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Solo <code>LLM_PROVIDER</code></span><span class="quiz__exp" hidden>La validación rechaza otro valor.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: basta implementar <code>LlmProvider</code></span><span class="quiz__exp" hidden>La selección está atada a Groq.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt"><code>llm.service.ts</code>, <code>llm.module.ts</code> y el esquema de entorno</span><span class="quiz__exp" hidden><code>getProvider</code> tiene un caso, la inyección es por clase concreta y Joi solo admite <code>groq</code>.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="4"><legend><p>¿Qué cambio convertiría a closy-bot en un agente?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Llamar herramientas a los flujos</span><span class="quiz__exp" hidden>Sin un modelo que las elija, decide el <code>switch</code>.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un modelo más capaz en el intent assist</span><span class="quiz__exp" hidden>Sigue siendo un clasificador.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Que el modelo decida en un loop qué herramienta llamar y cuándo parar</span><span class="quiz__exp" hidden>El camino lo decidiría el modelo.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 6 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Por qué closy-bot es un workflow y no un agente?</summary><div class="tarjeta__r">El camino lo decide el código. El modelo solo clasifica o redacta, sin herramientas ni loop.</div></details>
+<details class="tarjeta"><summary>¿Qué tres rutas devuelve <code>classifyAndRoute</code> en closy-bot?</summary><div class="tarjeta__r"><code>TEMPLATE</code> (flujo determinista), <code>LLM_FALLBACK</code> (texto generado) y <code>GENERIC</code> (mensaje fijo).</div></details>
+<details class="tarjeta"><summary>¿Qué hace la lista blanca del intent assist de closy-bot?</summary><div class="tarjeta__r">Descarta todo intent del modelo fuera de diez valores: el modelo propone y el código valida.</div></details>
+<details class="tarjeta"><summary>¿Por qué <code>LLM_INTENT_ASSIST=false</code> enciende el LLM en closy-bot?</summary><div class="tarjeta__r">No está en el esquema Joi y llega como el string <code>&quot;false&quot;</code>, que es truthy.</div></details>
+<details class="tarjeta"><summary>¿Qué dos claves hacen idempotente el ciclo de un mensaje en closy-bot?</summary><div class="tarjeta__r"><code>message_id</code> único en la entrada y <code>dedupeKey = reply:&lt;message_id&gt;</code> por comercio en el outbox.</div></details>
+<details class="tarjeta"><summary>¿Dónde se pierde la memoria conversacional de closy-bot?</summary><div class="tarjeta__r"><code>LlmService</code> envía <code>conversationHistory: []</code>, el prompt builder no la renderiza y el proveedor ignora <code>context</code>.</div></details></section>
+<ul class="checklist"><li><label><input type="checkbox" data-check="caso-closy-k18-0"> <span>Respondí los ocho hitos con el repositorio abierto en el commit <code>52004f4</code></span></label></li><li><label><input type="checkbox" data-check="caso-closy-k18-1"> <span>Sé señalar los cuatro puntos de llamada al modelo y su salida si falla</span></label></li><li><label><input type="checkbox" data-check="caso-closy-k18-2"> <span>Reproduje el comportamiento de los flags con el <code>ConfigModule</code> real</span></label></li><li><label><input type="checkbox" data-check="caso-closy-k18-3"> <span>Elegí las tres brechas que cierro primero y qué laboratorio repaso</span></label></li></ul>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://github.com/ferbbo/closy-bot/tree/52004f4c7918bc671d2229141f7d9d15d99461e7" target="_blank" rel="noopener">ferbbo/closy-bot, commit 52004f4</a>, leído el 29 de noviembre de 2026. Rutas fijadas: <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/apps/api/src/orchestrator/conversation.orchestrator.ts" target="_blank" rel="noopener"><code>conversation.orchestrator.ts</code></a>, <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/apps/api/src/orchestrator/route-decision.service.ts" target="_blank" rel="noopener"><code>route-decision.service.ts</code></a>, <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/apps/api/src/llm/llm.service.ts" target="_blank" rel="noopener"><code>llm.service.ts</code></a>, <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/apps/api/src/llm/providers/groq-llm.provider.ts" target="_blank" rel="noopener"><code>groq-llm.provider.ts</code></a>, <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/apps/api/src/common/config/env.validation.ts" target="_blank" rel="noopener"><code>env.validation.ts</code></a>, <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/.env.example" target="_blank" rel="noopener"><code>.env.example</code></a>, <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/apps/api/src/persistence/repositories/outbox.repository.ts" target="_blank" rel="noopener"><code>outbox.repository.ts</code></a>, <a href="https://github.com/ferbbo/closy-bot/blob/52004f4c7918bc671d2229141f7d9d15d99461e7/apps/api/src/channels/whatsapp/guards/meta-signature.guard.ts" target="_blank" rel="noopener"><code>meta-signature.guard.ts</code></a>, <a href="https://github.com/ferbbo/closy-bot/tree/52004f4c7918bc671d2229141f7d9d15d99461e7/.github/agents" target="_blank" rel="noopener"><code>.github/agents/</code></a>.</li>
+<li><a href="https://console.groq.com/docs/deprecations" target="_blank" rel="noopener">Model deprecations</a>, Groq, consultada en noviembre de 2026.</li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic, 19 de diciembre de 2024.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="caso-closy"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab15-despliegue.html"><span>Anterior</span>Lab 15. Webhook, cola y worker</a>
+<a class="pie__sig" href="caso-pi.html"><span>Siguiente</span>Pi: un agente único con herramientas</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#ficha">Ficha</a></li><li class="indice__n2"><a href="#que-es-y-que-no-es">Qué es y qué no es</a></li><li class="indice__n2"><a href="#ciclo-de-vida-de-un-mensaje">Ciclo de vida de un mensaje</a></li><li class="indice__n2"><a href="#recorrido-guiado">Recorrido guiado</a></li><li class="indice__n2"><a href="#lo-que-esta-bien-resuelto">Lo que está bien resuelto</a></li><li class="indice__n2"><a href="#brechas-por-prioridad">Brechas, por prioridad</a></li><li class="indice__n2"><a href="#el-contraste">El contraste</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

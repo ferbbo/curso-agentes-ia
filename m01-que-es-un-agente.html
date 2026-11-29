@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué es un agente y cuándo no usarlo | Agentes con código</title>
+<meta name="description" content="Las piezas de un agente, en qué se diferencia de un workflow, cuándo no conviene y cómo funciona la API de chat sobre la que se construye todo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m01" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m01"><a href="m01-que-es-un-agente.html" aria-current="page"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 1</p>
+<h1>Qué es un agente y cuándo no usarlo</h1>
+<p class="cabecera__resumen">Las piezas de un agente, en qué se diferencia de un workflow, cuándo no conviene y cómo funciona la API de chat sobre la que se construye todo.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>1,5 h</dd></div><div><dt>Dificultad</dt><dd>Fácil</dd></div><div><dt>Antes</dt><dd><a href="m00-preparacion.html">Módulo 0</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab01-primer-contacto.html">Lab 1. Primer contacto con el modelo</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Ubicar en un sistema real las ocho piezas de un agente y decir cuáles son código tuyo</li><li>Decidir si un problema pide una llamada, un workflow o un agente, y justificarlo con costo, latencia y error acumulado</li><li>Explicar por qué la API de chat no guarda estado y qué le hace eso al costo de cada turno</li><li>Calcular el costo de una llamada a partir de <code>usage</code> y la tabla de precios</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m01-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">Tres mensajes, tres decisiones</p>
+<div class="actividad__cuerpo"><p>Café Altura quiere «un agente» para su WhatsApp. Estos tres mensajes llegaron hoy:</p>
+<ol>
+<li>«¿Hacen envíos a Pasto?»</li>
+<li>«¿Dónde va mi pedido 4821?»</li>
+<li>«El molino que me llegó tiene la manija rota. ¿Qué hago?»</li>
+</ol>
+<p>Para cada uno decide qué construirías: <strong>una sola llamada</strong> al modelo, un <strong>workflow</strong> con pasos fijos escritos por ti, o un <strong>agente</strong> que decide sus propios pasos. Anota qué te hizo decidir.</p>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><ol>
+<li><strong>Una llamada.</strong> Con la política de envíos en el prompt, el modelo redacta la respuesta. No hay segundo paso.</li>
+<li><strong>Workflow.</strong> Los pasos se conocen de antemano: extraer el número, consultar el pedido, redactar. Tu código pone el orden.</li>
+<li><strong>Candidato a agente.</strong> Lo que sigue depende de lo que se encuentre: ¿el pedido está entregado?, ¿la garantía cubre el daño?, ¿cambio o reembolso? Aun así tendría límites: un tope de pasos y una persona que aprueba los reembolsos grandes.</li>
+</ol>
+<p>El criterio es <strong>quién decide el siguiente paso</strong>.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m01-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m01-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m01-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="las-piezas-de-un-agente">Las piezas de un agente</h2>
+<p>Un modelo de lenguaje es una función sin memoria: recibe texto y devuelve texto. Anthropic llama <strong>LLM aumentado</strong> al bloque básico: ese modelo más recuperación de datos, herramientas y memoria. Un agente es ese bloque dentro de un loop que escribes tú. Tiene ocho piezas, y cada una falla de una manera distinta:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+<th>En Mostrador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>La función que genera texto</td>
+<td><code>openai/gpt-oss-20b</code> en Groq</td>
+</tr>
+<tr>
+<td>Instrucciones</td>
+<td>El mensaje de sistema: rol, límites, tono</td>
+<td>«Eres Mostrador, el asistente de Café Altura…»</td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td>Funciones tuyas que el modelo puede pedir</td>
+<td><code>consultar_pedido</code></td>
+</tr>
+<tr>
+<td>Loop</td>
+<td>Tu código: llama, ejecuta lo pedido, repite</td>
+<td><code>runAgent</code>, en el módulo 3</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>El registro completo de lo ocurrido, fuera del modelo</td>
+<td>El arreglo de mensajes</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>La parte del estado que entra en <strong>esta</strong> llamada</td>
+<td>Se administra en el módulo 4</td>
+</tr>
+<tr>
+<td>Guardas</td>
+<td>Lo que el sistema impide aunque el modelo lo pida</td>
+<td>Reembolso grande: lo aprueba una persona</td>
+</tr>
+<tr>
+<td>Condición de parada</td>
+<td>Cuándo termina la ejecución</td>
+<td>Respuesta sin herramientas, tope de pasos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Solo la primera fila es el modelo. Las otras siete son código, y se parecen a cosas que ya construyes: las herramientas son adaptadores detrás de un puerto, el loop conduce una máquina de estados y el estado es un registro de solo anexar.</p>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart LR
+  U[&quot;Usuario&quot;] --&gt; L[&quot;Loop: tu código&quot;]
+  L --&gt;|&quot;contexto&quot;| M[&quot;Modelo&quot;]
+  M --&gt;|&quot;texto o petición de herramienta&quot;| L
+  L --&gt; H[&quot;Herramientas&quot;]
+  H --&gt;|&quot;resultado&quot;| L
+  L &lt;--&gt; E[&quot;Estado: historial completo&quot;]
+  L --&gt; G[&quot;Guardas y condición de parada&quot;]
+">flowchart LR
+  U[&quot;Usuario&quot;] --&gt; L[&quot;Loop: tu código&quot;]
+  L --&gt;|&quot;contexto&quot;| M[&quot;Modelo&quot;]
+  M --&gt;|&quot;texto o petición de herramienta&quot;| L
+  L --&gt; H[&quot;Herramientas&quot;]
+  H --&gt;|&quot;resultado&quot;| L
+  L &lt;--&gt; E[&quot;Estado: historial completo&quot;]
+  L --&gt; G[&quot;Guardas y condición de parada&quot;]
+</pre></figure>
+<p>La distinción que más cuesta es <strong>estado frente a contexto</strong>. El estado es la fuente de verdad y puede crecer sin límite. El contexto es la vista que armas para una llamada, con tamaño máximo y precio. En este módulo coinciden, porque envías todo el historial; desde el módulo 4, no.</p>
+<section class="quiz" data-quiz="m01-q2"><fieldset class="quiz__p" data-p="0"><legend><p>Los reembolsos de más de 200.000 pesos necesitan aprobación humana. ¿Dónde vive esa regla para que se cumpla siempre?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">En una guarda escrita en código, alrededor de la herramienta</span><span class="quiz__exp" hidden>Solo el código puede negarse a ejecutar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">En las instrucciones de sistema, en mayúsculas</span><span class="quiz__exp" hidden>Una instrucción orienta al modelo, pero no garantiza nada.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">En una temperatura baja</span><span class="quiz__exp" hidden>La temperatura cambia la variabilidad del texto, no los permisos.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="workflow-o-agente-quien-decide-el-camino">Workflow o agente: quién decide el camino</h2>
+<p>La distinción de referencia es la de Anthropic en «Building effective agents» (diciembre de 2024):</p>
+<ul>
+<li>Un <strong>workflow</strong> es un sistema donde modelos y herramientas se orquestan por <strong>rutas de código predefinidas</strong>.</li>
+<li>Un <strong>agente</strong> es un sistema donde el modelo <strong>dirige de forma dinámica</strong> su propio proceso y su uso de herramientas.</li>
+</ul>
+<p>La prueba práctica: ¿puedes dibujar el diagrama de flujo antes de que llegue la entrada? Si puedes, es un workflow, aunque tenga cinco llamadas al modelo. Si depende de lo que el modelo encuentre, es un agente.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Quién decide el siguiente paso</th>
+<th>Ejemplo en Café Altura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una llamada</td>
+<td>Nadie: no hay siguiente paso</td>
+<td>Responder una duda de envíos con la política en el prompt</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>Tu código</td>
+<td>Extraer el número de pedido, consultarlo, redactar</td>
+</tr>
+<tr>
+<td>Agente acotado</td>
+<td>El modelo, dentro de los límites que fija tu código</td>
+<td>Resolver un reclamo con un tope de pasos y aprobación humana</td>
+</tr>
+</tbody>
+</table></div>
+<p>No es una elección binaria: un workflow puede tener un paso que sea un agente acotado. Lo que importa es saber, en cada punto del sistema, quién tiene el control.</p>
+<section class="quiz" data-quiz="m01-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Un sistema clasifica cada mensaje con un modelo y, según la categoría, ejecuta una de cuatro funciones escritas a mano. ¿Qué es?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un agente, porque usa un modelo para decidir</span><span class="quiz__exp" hidden>Decidir entre ramas fijas no es dirigir el proceso.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un workflow con router</span><span class="quiz__exp" hidden>El modelo elige una rama, pero las ramas y su orden están en el código.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un agente, porque tiene cuatro herramientas</span><span class="quiz__exp" hidden>Son funciones que invoca tu código, no el modelo.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="cuando-no-usar-un-agente">Cuándo no usar un agente</h2>
+<p>La recomendación de Anthropic es buscar la solución más simple posible y subir la complejidad solo cuando haga falta: los sistemas agénticos cambian latencia y costo por desempeño. Tres razones para pensarlo:</p>
+<p><strong>Costo.</strong> Cada paso es una llamada que vuelve a enviar el contexto acumulado. Diez pasos cuestan más que diez veces el primero; la demostración de abajo muestra por qué.</p>
+<p><strong>Latencia.</strong> Los pasos se suman, y quien escribe por chat espera poco.</p>
+<p><strong>Error acumulado.</strong> Un paso que acierta casi siempre, repetido muchas veces, falla seguido.</p>
+<section class="actividad actividad--predice" data-actividad="m01-a4">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Cuánto acierta una cadena de diez pasos?</p>
+<div class="actividad__cuerpo"><p>Supón que cada paso de un agente sale bien el 95 % de las veces y que los pasos son independientes. ¿Qué probabilidad hay de que una tarea de 10 pasos salga bien completa? ¿Y una de 20?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>0,95¹⁰ ≈ 0,60 y 0,95²⁰ ≈ 0,36. Cuatro de cada diez tareas de diez pasos tienen al menos un error. La independencia es una simplificación, pero la dirección es la que importa: la confiabilidad se multiplica, no se promedia. Por eso los agentes necesitan verificación, límites y, donde el daño es grande, una persona.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m01-a4" value="si"> Acerté</label>
+<label><input type="radio" name="m01-a4" value="parcial"> En parte</label>
+<label><input type="radio" name="m01-a4" value="no"> No</label></fieldset></div>
+</section>
+<p>Además, un workflow tiene rutas enumerables que se prueban una por una. Un agente tiene trayectorias, y evaluarlas es un trabajo aparte (módulo 11).</p>
+<aside class="nota nota--clave"><p class="nota__titulo">Empieza por lo más simple que funcione</p><p>Primero una llamada bien diseñada. Si no alcanza, un workflow. Un agente solo cuando no puedas predecir los pasos, y entonces con tope de pasos, tope de costo y aprobación humana para lo irreversible.</p>
+</aside>
+<h2 id="las-cuatro-arquitecturas-que-mas-vas-a-ver">Las cuatro arquitecturas que más vas a ver</h2>
+<p>La parte 2 del curso desarrolla cuatro arquitecturas. No hay una encuesta que mida cuántos equipos usan cada una: la lista es una síntesis de lo que publican quienes operan estos sistemas, empezando por los patrones de «Building effective agents».</p>
+<ol>
+<li><strong>Workflow determinista con pasos de modelo</strong>: cadena y router. Módulo 5.</li>
+<li><strong>Agente único con loop de herramientas</strong> y autonomía acotada. Módulo 3.</li>
+<li><strong>Orquestador con subagentes</strong> de contexto aislado, para trabajo de lectura que se puede repartir. Módulo 6.</li>
+<li><strong>Generador con evaluador</strong> o verificador, como capa de calidad sobre las anteriores. Módulos 5 y 7.</li>
+</ol>
+<p>Las cuatro llevan humano en el circuito y observabilidad.</p>
+<div class="widget" data-widget="selector-patron" data-args=""><noscript>Este componente necesita JavaScript.</noscript></div>
+<p>Pasa por el selector los tres mensajes del reto inicial y compara con tu respuesta.</p>
+<h2 id="la-api-de-chat-mensajes-estado-y-tokens">La API de chat: mensajes, estado y tokens</h2>
+<p>Todo lo anterior se apoya en una operación: enviar una lista de mensajes y recibir uno. En el curso es el puerto <code>ChatClient</code> del kit, con el formato de Chat Completions que implementa Groq.</p>
+<p><strong>Mensajes y roles.</strong> Cada mensaje tiene un rol: <code>system</code> (tus instrucciones), <code>user</code> (la persona), <code>assistant</code> (lo que respondió el modelo) y <code>tool</code> (el resultado de una herramienta; módulo 2).</p>
+<p><strong>Sin estado.</strong> La API no guarda la conversación. Para que el modelo «recuerde» el turno anterior, lo envías otra vez. El historial es tuyo: lo guardas y decides qué parte viaja.</p>
+<p><strong>Tokens y <code>usage</code>.</strong> Se cobra por tokens, con precios distintos para entrada y salida. Cada respuesta trae la cuenta exacta en <code>usage</code>:</p>
+<figure class="codigo" data-lang="json"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">{ </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"prompt_tokens"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">1200</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"completion_tokens"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">300</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"total_tokens"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">1500</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Con los precios de <code>openai/gpt-oss-20b</code> verificados en noviembre de 2026 (0,075 dólares por millón de tokens de entrada y 0,30 por millón de salida), esa llamada cuesta (1.200 × 0,075 + 300 × 0,30) / 1.000.000 = 0,00018 dólares. El modelo capaz del curso, <code>openai/gpt-oss-120b</code>, cuesta el doble en ambas columnas. Los precios cambian: la tabla vive en <code>labs/kit/pricing.ts</code>.</p>
+<p><strong>Temperatura.</strong> Controla cuánto varía el texto generado: baja para extraer y clasificar, más alta para redactar. Bajarla no vuelve determinista al modelo; por eso las pruebas del curso usan uno simulado.</p>
+<p><strong>Streaming.</strong> Con <code>stream: true</code> la respuesta llega por partes. No reduce el tiempo total, pero sí la espera hasta la primera palabra.</p>
+<section class="traza" data-traza><p class="traza__titulo">Dos peticiones sin historial</p><ol class="traza__pasos"><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>Hola, soy Laura y preparo café en V60.</p></li><li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>¡Hola, Laura! ¿En qué te ayudo con tu V60?</p></li><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>¿Cómo me llamo?</p></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>Segunda petición: messages = [system, user(&quot;¿Cómo me llamo?&quot;)]</code></pre></li><li class="paso paso--modelo" data-pregunta="El código no reenvió el primer turno. ¿Qué responde el modelo?" data-pista="Que no lo sabe. En esta petición nadie se ha presentado."><span class="paso__actor">Modelo</span><p>No tengo tu nombre. ¿Me lo dices?</p></li></ol></section>
+<h2 id="demostracion-el-historial-se-paga-en-cada-turno">Demostración: el historial se paga en cada turno</h2>
+<p>Tres turnos con el cliente real del kit, imprimiendo los tokens de cada llamada:</p>
+<figure class="codigo" data-lang="ts"><figcaption>tres turnos, tres peticiones</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { GroqClient } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/groq'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { Message } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/types'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> client</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> GroqClient</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> messages</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> Message</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">[] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  { role: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'system'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, content: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Eres Mostrador, el asistente de Café Altura. Responde en una frase.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">for</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> texto</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Hola, soy Laura.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Qué molienda uso para V60?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Cómo me llamo?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">]) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  messages.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">push</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ role: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'user'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, content: texto });</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> res</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> client.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">chat</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ messages });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  messages.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">push</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(res.message);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">`entrada ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">res</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">usage</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">prompt_tokens</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">} · salida ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">res</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">usage</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">completion_tokens</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m01-a5">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Cómo evolucionan los tokens de entrada?</p>
+<div class="actividad__cuerpo"><p>Los tres mensajes del usuario tienen un largo parecido. ¿Los tokens de entrada se mantienen, crecen o bajan de un turno al siguiente? ¿Y qué respondería el tercer turno si <code>messages</code> se creara de nuevo dentro del <code>for</code>?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Crecen en cada turno, porque cada petición lleva todo lo anterior. Con el modelo simulado del kit, que estima un token por cada cuatro caracteres, la salida es:</p>
+<figure class="codigo" data-lang="text"><pre class="shiki"><code>entrada 30 · salida 9
+entrada 50 · salida 18
+entrada 76 · salida 8</code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Con el modelo real cambian los números, no la forma. Si cada turno añade unos <code>k</code> tokens, el turno <code>n</code> envía cerca de <code>n × k</code>, y la conversación completa suma cerca de <code>k × n × (n + 1) / 2</code>: la entrada crece con el cuadrado del número de turnos. Un agente de diez pasos se comporta igual.</p>
+<p>Con <code>messages</code> creado dentro del <code>for</code>, el tercer turno no sabría el nombre: la petición solo llevaría «¿Cómo me llamo?».</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m01-a5" value="si"> Acerté</label>
+<label><input type="radio" name="m01-a5" value="parcial"> En parte</label>
+<label><input type="radio" name="m01-a5" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">Un workflow con router, no un agente</p><p>La clase central de closy-bot se llama <code>ConversationOrchestrator</code> (<code>apps/api/src/orchestrator/conversation.orchestrator.ts</code>), pero es código con <code>if</code> y <code>switch</code>: ningún modelo decide los pasos. El camino lo elige un router de palabras clave con pesos (<code>apps/api/src/orchestrator/intent/intent-router.service.ts</code>). El modelo interviene en cuatro puntos, todos con respuesta determinista de respaldo: reclasificar una intención dudosa, redactar cuando nada coincide, resumir para la persona que recibe el caso y resumir conversaciones de noche. Precio, existencias, carrito, pedido y pago nunca pasan por el modelo.</p>
+</aside>
+<aside class="nota nota--closy"><p class="nota__titulo">La API no recuerda, y el bot tampoco</p><p><code>LlmService</code> llama al proveedor con <code>conversationHistory: []</code> (<code>apps/api/src/llm/llm.service.ts</code>, líneas 124 y 176): el modelo responde cada turno sin los anteriores. El proveedor devuelve <code>usage</code>, pero solo se escribe en un log de depuración (<code>apps/api/src/llm/providers/groq-llm.provider.ts</code>). Y el modelo por defecto, <code>llama-3.1-70b-versatile</code>, devuelve error en Groq desde el 24 de enero de 2025. En el laboratorio construyes esas dos piezas: historial que sí viaja y la cuenta de cada turno.</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>«El modelo olvidó lo que le dije.»</strong> Síntoma: ignora turnos anteriores. Causa: tu código no reenvió el historial.</li>
+<li><strong>Guardar el mensaje del usuario antes de tener la respuesta.</strong> Síntoma: tras un error de red y un reintento, el mensaje aparece dos veces. Causa: se modificó el estado antes de tiempo.</li>
+<li><strong>Llamar «agente» a todo lo que usa un modelo.</strong> Síntoma: se discuten frameworks para un problema de tres pasos fijos. Causa: nadie preguntó quién decide el siguiente paso.</li>
+<li><strong>Confiar en una instrucción como si fuera un permiso.</strong> Síntoma: el sistema hace algo que el prompt «prohibía». Causa: la regla estaba en el texto y no en una guarda.</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m01-q6"><p class="quiz__titulo">Comprueba lo aprendido</p><fieldset class="quiz__p" data-p="0"><legend><p>Un equipo quiere que su asistente tome el texto de una factura, extraiga cinco campos y los guarde. ¿Por dónde empiezas?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un agente con herramientas de lectura y escritura</span><span class="quiz__exp" hidden>No hay pasos que decidir sobre la marcha.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un orquestador con un subagente por campo</span><span class="quiz__exp" hidden>Multiplica costo y puntos de falla.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Una llamada con salida estructurada y validación en código</span><span class="quiz__exp" hidden>La tarea tiene un solo paso de modelo; lo demás es código.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>En una conversación de 8 turnos de largo parecido, ¿cómo es el costo de entrada del turno 8 frente al del turno 1?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Varias veces mayor</span><span class="quiz__exp" hidden>La petición 8 lleva los siete intercambios previos más el mensaje nuevo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Menor, porque el modelo ya conoce el tema</span><span class="quiz__exp" hidden>El modelo no conserva nada entre llamadas.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Igual: cada turno envía un mensaje</span><span class="quiz__exp" hidden>Cada turno envía todos los anteriores.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p><code>usage</code> informa <code>prompt_tokens: 2000</code> y <code>completion_tokens: 500</code> con <code>openai/gpt-oss-20b</code> (0,075 y 0,30 dólares por millón). ¿Cuánto costó?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">0,00075 dólares</span><span class="quiz__exp" hidden>Se aplicó el precio de salida a todos los tokens.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">0,3 dólares</span><span class="quiz__exp" hidden>Se dividió entre mil: los precios son por millón de tokens.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">0,0003 dólares</span><span class="quiz__exp" hidden>(2.000 × 0,075 + 500 × 0,30) / 1.000.000.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>¿Qué convierte un workflow en un agente?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Usar un modelo más capaz</span><span class="quiz__exp" hidden>El modelo no cambia quién controla el flujo.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Que el modelo decida qué paso sigue y cuándo terminar</span><span class="quiz__exp" hidden>Esa es la diferencia: el control del proceso.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Añadir más llamadas al modelo</span><span class="quiz__exp" hidden>Una cadena de diez llamadas fijas sigue siendo un workflow.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m01-a7">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Por qué la API no guarda estado y qué ganas tú con eso?</p>
+<div class="actividad__cuerpo"><p>Explícaselo a alguien que usa una aplicación de chat y cree que «el modelo se acuerda».</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Cada petición es independiente: el modelo solo ve los mensajes que van en ella. La aplicación de chat parece tener memoria porque su código reenvía la conversación. Que el estado sea tuyo cuesta (lo guardas y pagas por reenviarlo) y da control: decides qué parte viaja, puedes recortarlo o resumirlo, y puedes cambiar de modelo sin perder la conversación.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m01-a7" value="si"> Acerté</label>
+<label><input type="radio" name="m01-a7" value="parcial"> En parte</label>
+<label><input type="radio" name="m01-a7" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 6 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Qué diferencia un workflow de un agente?</summary><div class="tarjeta__r">Quién decide el siguiente paso. En el workflow, tu código por rutas predefinidas; en el agente, el modelo.</div></details>
+<details class="tarjeta"><summary>¿Cuáles son las ocho piezas de un agente?</summary><div class="tarjeta__r">Modelo, instrucciones, herramientas, loop, estado, contexto, guardas y condición de parada.</div></details>
+<details class="tarjeta"><summary>¿En qué se diferencian estado y contexto?</summary><div class="tarjeta__r">El estado es el registro completo y vive fuera del modelo. El contexto es la parte que entra en una llamada concreta.</div></details>
+<details class="tarjeta"><summary>¿Cómo se calcula el costo de una llamada?</summary><div class="tarjeta__r">(tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000, con los tokens que informa <code>usage</code>.</div></details>
+<details class="tarjeta"><summary>¿Por qué el costo de entrada de una conversación crece más rápido que el número de turnos?</summary><div class="tarjeta__r">Porque cada turno reenvía todo el historial: el turno n paga los n − 1 anteriores.</div></details>
+<details class="tarjeta"><summary>Con 95 % de acierto por paso, ¿cuánto acierta una tarea de 10 pasos?</summary><div class="tarjeta__r">Cerca del 60 % (0,95¹⁰). La confiabilidad por paso se multiplica.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Haz el <a href="lab01-primer-contacto.html">Lab 1. Primer contacto con el modelo</a>: una llamada, una conversación con historial y la cuenta de cada turno.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic, 19 de diciembre de 2024.</li>
+<li><a href="https://www.anthropic.com/engineering/managed-agents" target="_blank" rel="noopener">Scaling Managed Agents</a>, Anthropic, 8 de abril de 2026.</li>
+<li><a href="https://console.groq.com/docs/models" target="_blank" rel="noopener">Supported models</a> y fichas de <a href="https://console.groq.com/docs/model/openai/gpt-oss-20b" target="_blank" rel="noopener">GPT OSS 20B</a> y <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b" target="_blank" rel="noopener">GPT OSS 120B</a>, GroqCloud, consultadas el 29 de noviembre de 2026.</li>
+<li><a href="https://console.groq.com/docs/openai" target="_blank" rel="noopener">OpenAI compatibility</a> y <a href="https://console.groq.com/docs/deprecations" target="_blank" rel="noopener">Model deprecations</a>, GroqCloud, consultadas el 29 de noviembre de 2026.</li>
+<li><a href="https://github.com/ferbbo/closy-bot" target="_blank" rel="noopener">ferbbo/closy-bot</a>, commit <code>52004f4</code> del 26 de febrero de 2026.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m01"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="metodologia.html"><span>Anterior</span>Por qué el curso es así</a>
+<a class="pie__sig" href="lab01-primer-contacto.html"><span>Siguiente</span>Lab 1. Primer contacto con el modelo</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#las-piezas-de-un-agente">Las piezas de un agente</a></li><li class="indice__n2"><a href="#workflow-o-agente-quien-decide-el-camino">Workflow o agente: quién decide el camino</a></li><li class="indice__n2"><a href="#cuando-no-usar-un-agente">Cuándo no usar un agente</a></li><li class="indice__n2"><a href="#las-cuatro-arquitecturas-que-mas-vas-a-ver">Las cuatro arquitecturas que más vas a ver</a></li><li class="indice__n2"><a href="#la-api-de-chat-mensajes-estado-y-tokens">La API de chat: mensajes, estado y tokens</a></li><li class="indice__n2"><a href="#demostracion-el-historial-se-paga-en-cada-turno">Demostración: el historial se paga en cada turno</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

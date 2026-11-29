@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflows: cadena, router, paralelo y evaluador | Agentes con código</title>
+<meta name="description" content="Cuatro patrones de workflow, las compuertas en código que van entre sus pasos y por qué se evalúan y operan con menos esfuerzo que un agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m05" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m05"><a href="m05-workflows.html" aria-current="page"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 5</p>
+<h1>Workflows: cadena, router, paralelo y evaluador</h1>
+<p class="cabecera__resumen">Cuatro patrones de workflow, las compuertas en código que van entre sus pasos y por qué se evalúan y operan con menos esfuerzo que un agente.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>1,5 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m02-tools-y-salidas-estructuradas.html">Módulo 2</a>, <a href="m03-loop-del-agente.html">Módulo 3</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab05-workflows.html">Lab 5. Cuatro workflows sobre el mismo problema</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Elegir entre cadena, router, paralelización y evaluador-optimizador para un problema dado</li><li>Diseñar la compuerta en código que va entre dos llamadas al modelo</li><li>Explicar cómo decide un router híbrido con reglas, lista blanca y umbral de confianza</li><li>Calcular de antemano cuántas llamadas al modelo hace un workflow en el peor caso</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m05-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">Atiende estos mensajes sin un agente</p>
+<div class="actividad__cuerpo"><p>A Mostrador le llegan mensajes como estos:</p>
+<ol>
+<li>«¿Cuándo llega mi pedido 4821?»</li>
+<li>«Hola, ¿hacen envío de filtros a Leticia?»</li>
+<li>«Quiero cancelar el pedido 4822»</li>
+<li>«Llevo una semana esperando y nadie me responde»</li>
+<li>«Buenas, ¿cómo va mi pedido?»</li>
+</ol>
+<p>El equipo propone «un agente con todas las herramientas». Diseña la alternativa: un camino fijo en código para cada mensaje. Marca dónde hace falta un modelo, dónde basta un <code>if</code> y qué pasa cuando el sistema duda.</p>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><ul>
+<li><strong>Un router</strong> elige el camino. Los mensajes 1 y 3 traen palabras inequívocas: una tabla de frases con pesos los resuelve sin modelo. El 2 mezcla «envío» y «filtros»: solo ahí conviene un clasificador LLM.</li>
+<li><strong>Un camino por ruta.</strong> Para el 1: extraer el número de pedido (modelo), consultar la tienda (código) y redactar con esos datos (modelo). Al 5 le falta el número: el código corta y lo pide.</li>
+<li><strong>Una salida segura.</strong> El 4 no encaja en ninguna ruta: va a una persona, como todo lo que el clasificador no reconozca con confianza.</li>
+</ul>
+<p>El modelo entiende texto libre y redacta; el resto lo hace mejor el código.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m05-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m05-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m05-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="calentamiento">Calentamiento</h2>
+<section class="quiz" data-quiz="m05-q2"><p class="quiz__titulo">Lo que ya viste</p><fieldset class="quiz__p" data-p="0"><legend><p>Tu loop recibe un mensaje con dos <code>tool_calls</code> y la segunda herramienta lanza una excepción. ¿Qué le devuelves al modelo?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: propagas la excepción</span><span class="quiz__exp" hidden>Un fallo de herramienta es una observación más.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Solo el resultado de la primera</span><span class="quiz__exp" hidden>Dejas un <code>tool_call</code> sin pareja.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Dos mensajes <code>tool</code>, cada uno con su <code>tool_call_id</code>; el segundo lleva el error como texto</span><span class="quiz__exp" hidden>Todo <code>tool_call</code> necesita respuesta, y con un error accionable el modelo se corrige.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>En <code>json_schema</code> estricto, ¿cómo declaras con Zod un campo que a veces no existe?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Con <code>.nullable()</code></span><span class="quiz__exp" hidden>El campo siempre viene, a veces con <code>null</code>.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Lo dejas fuera del esquema</span><span class="quiz__exp" hidden>Pierdes la validación justo en el dato incierto.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Con <code>.optional()</code></span><span class="quiz__exp" hidden>En modo estricto todos los campos van en <code>required</code>.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>Alguien antepone la fecha y la hora al system prompt en cada llamada. ¿Qué efecto tiene?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Rompe el prefijo estable y el prompt caching deja de aplicar</span><span class="quiz__exp" hidden>La caché reutiliza un prefijo idéntico.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Reduce el costo</span><span class="quiz__exp" hidden>La hora no ahorra pasos.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ninguno: son pocos tokens</span><span class="quiz__exp" hidden>Importa la posición, no el tamaño.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="cuatro-patrones-cuatro-construcciones-de-control">Cuatro patrones, cuatro construcciones de control</h2>
+<p>En el <a href="m01-que-es-un-agente.html">módulo 1</a> viste la distinción de Anthropic: en un workflow, modelos y herramientas se orquestan por caminos de código definidos de antemano; en un agente, el modelo dirige su propio proceso. Los cuatro patrones de workflow se leen mejor por la construcción de control que los implementa.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>En tu código</th>
+<th>Conviene cuando</th>
+<th>Lo que pagas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadena</td>
+<td><code>await</code> tras <code>await</code>, con un <code>if</code> en medio</td>
+<td>La tarea se descompone en subtareas fijas</td>
+<td>Más latencia, a cambio de llamadas más fáciles</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Un <code>switch</code></td>
+<td>Hay categorías que se atienden mejor por separado</td>
+<td>Clasificar mal manda todo por el camino equivocado</td>
+</tr>
+<tr>
+<td>Paralelización</td>
+<td><code>Promise.all</code> y una función que agrega</td>
+<td>Hay subtareas independientes o quieres varias miradas</td>
+<td>El costo de todas las ramas</td>
+</tr>
+<tr>
+<td>Evaluador-optimizador</td>
+<td>Un <code>for</code> con tope</td>
+<td>Hay criterios claros y la iteración mejora de forma medible</td>
+<td>Varias llamadas por respuesta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los patrones se componen: una ruta del router puede terminar en una cadena. Quien decide el camino es siempre tu código. Para elegir entre arquitecturas, vuelve al selector de patrones del <a href="m01-que-es-un-agente.html">módulo 1</a>.</p>
+<p>Fijar el camino hace que un workflow sea más fácil de evaluar y de operar que un agente:</p>
+<ul>
+<li><strong>El número de llamadas se conoce antes de ejecutar.</strong> La cadena, 2; el router, 0 o 1; una votación de tres, 3; el evaluador con dos revisiones, 6. En un agente solo conoces el tope.</li>
+<li><strong>Cada paso se evalúa por separado.</strong> El clasificador se mide con casos etiquetados, y reglas, compuertas y topes se prueban sin modelo.</li>
+<li><strong>El fallo tiene dirección.</strong> La traza tiene siempre la misma forma: falló el primer paso cuya salida no cuadra con su entrada.</li>
+</ul>
+<p>A cambio pierdes flexibilidad: un workflow solo recorre los caminos que escribiste.</p>
+<section class="quiz" data-quiz="m05-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Cada reseña nueva se revisa con tres criterios independientes: lenguaje ofensivo, datos personales y promesas que la tienda no hace. Se bloquea si cualquiera salta. ¿Qué patrón?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Evaluador-optimizador</span><span class="quiz__exp" hidden>No hay nada que corregir en bucle.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Cadena</span><span class="quiz__exp" hidden>Los criterios no dependen entre sí: sumas latencias sin ganar nada.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Paralelización, agregando con «basta que uno diga que sí»</span><span class="quiz__exp" hidden>Subtareas independientes y una regla de agregación en código.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="la-cadena-y-sus-compuertas">La cadena y sus compuertas</h2>
+<p>En una cadena, cada llamada procesa la salida de la anterior. Lo interesante es lo que pones entre ellas. Anthropic lo llama <em>gate</em>: una comprobación programática en un paso intermedio. Aquí la llamamos <strong>compuerta</strong>, y hace hasta tres cosas, todas en código:</p>
+<ul>
+<li><strong>Valida la forma.</strong> La salida del paso anterior pasa por un esquema Zod, como cualquier dato que cruza un puerto de tu aplicación.</li>
+<li><strong>Trae hechos.</strong> Con el número de pedido extraído, tu código consulta la tienda. El siguiente paso redacta con esos datos, no con lo que el modelo crea saber.</li>
+<li><strong>Corta.</strong> Si falta un dato o no se cumple una regla de negocio, la cadena termina con una respuesta fija y la segunda llamada no se paga.</li>
+</ul>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart LR
+  M[&quot;Mensaje&quot;] --&gt; E[&quot;Extraer: modelo&quot;]
+  E --&gt; G{&quot;Compuerta: código&quot;}
+  G --&gt;|&quot;hay pedido y existe&quot;| R[&quot;Redactar: modelo&quot;]
+  G --&gt;|&quot;falta o no existe&quot;| F[&quot;Respuesta fija&quot;]
+">flowchart LR
+  M[&quot;Mensaje&quot;] --&gt; E[&quot;Extraer: modelo&quot;]
+  E --&gt; G{&quot;Compuerta: código&quot;}
+  G --&gt;|&quot;hay pedido y existe&quot;| R[&quot;Redactar: modelo&quot;]
+  G --&gt;|&quot;falta o no existe&quot;| F[&quot;Respuesta fija&quot;]
+</pre></figure>
+<p>¿Por qué dos llamadas y no una? Porque cada una queda con una tarea más fácil y porque el punto intermedio es un lugar donde mirar. Si cada paso acertara el 95 % de las veces, tres pasos sin comprobaciones acertarían cerca del 86 % (0,95 × 0,95 × 0,95). La compuerta convierte parte de esos fallos silenciosos en paradas explícitas, que se cuentan y se corrigen.</p>
+<section class="traza" data-traza><p class="traza__titulo">La cadena ante un mensaje sin número de pedido</p><ol class="traza__pasos"><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>Buenas, ¿cómo va mi pedido?</p></li><li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>{&quot;pedido_id&quot;: null, &quot;tema&quot;: &quot;estado&quot;}</p></li><li class="paso paso--codigo" data-pregunta="¿Cuántas llamadas más al modelo hará la cadena?" data-pista="Ninguna. La compuerta ve que no hay número de pedido y corta."><span class="paso__actor">Código</span><pre><code>compuerta: pedido_id es null → detener, motivo &quot;sin_pedido&quot;</code></pre></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>respuesta fija: «Con gusto lo reviso. ¿Me das el número de tu pedido?»</code></pre></li></ol></section>
+<h2 id="el-router-reglas-clasificador-o-las-dos-cosas">El router: reglas, clasificador o las dos cosas</h2>
+<p>Un router clasifica la entrada y la dirige a un camino especializado. Con reglas cuesta cero llamadas, pero falla cuando el cliente no usa tus palabras. Un clasificador LLM entiende cualquier redacción, pero cuesta una llamada, puede inventar una etiqueta y puede ser manipulado. El híbrido usa cada uno donde rinde:</p>
+<ol>
+<li><strong>Reglas con pesos.</strong> El puntaje de una ruta es la suma de los pesos de sus frases que aparecen en el mensaje. Las reglas deciden solas si la mejor ruta supera un mínimo y le saca un margen a la segunda. El margen detecta la ambigüedad.</li>
+<li><strong>Clasificador LLM, solo si las reglas dudan.</strong> Devuelve una ruta y una confianza como salida estructurada.</li>
+<li><strong>Compuertas sobre la propuesta.</strong> La ruta debe estar en una <strong>lista blanca</strong> y la confianza debe llegar a un <strong>umbral</strong>. Si algo falla, incluida la llamada, el mensaje va a una persona.</li>
+</ol>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart TD
+  T[&quot;Mensaje&quot;] --&gt; P[&quot;Puntaje por reglas&quot;]
+  P --&gt; Q{&quot;¿Mínimo y margen?&quot;}
+  Q --&gt;|&quot;sí&quot;| H[&quot;Manejador de la ruta&quot;]
+  Q --&gt;|&quot;no&quot;| C[&quot;Clasificador LLM&quot;]
+  C --&gt; L{&quot;¿Lista blanca y umbral?&quot;}
+  L --&gt;|&quot;sí&quot;| H
+  L --&gt;|&quot;no, ilegible o error&quot;| U[&quot;Persona&quot;]
+">flowchart TD
+  T[&quot;Mensaje&quot;] --&gt; P[&quot;Puntaje por reglas&quot;]
+  P --&gt; Q{&quot;¿Mínimo y margen?&quot;}
+  Q --&gt;|&quot;sí&quot;| H[&quot;Manejador de la ruta&quot;]
+  Q --&gt;|&quot;no&quot;| C[&quot;Clasificador LLM&quot;]
+  C --&gt; L{&quot;¿Lista blanca y umbral?&quot;}
+  L --&gt;|&quot;sí&quot;| H
+  L --&gt;|&quot;no, ilegible o error&quot;| U[&quot;Persona&quot;]
+</pre></figure>
+<p>Dos advertencias. La lista blanca no tiene por qué incluir todas las rutas: las que abren un flujo con efectos, como cancelar, pueden reservarse a una regla explícita. Y la confianza que declara un modelo no es una probabilidad calibrada: el umbral se ajusta con casos etiquetados (<a href="m11-evals.html">módulo 11</a>), no a ojo. El mismo patrón sirve para elegir modelo en vez de camino (<a href="m13-costos-y-routing.html">módulo 13</a>).</p>
+<section class="actividad actividad--predice" data-actividad="m05-a4">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Quién decide?</p>
+<div class="actividad__cuerpo"><p>Con mínimo 4 y margen 2, las reglas puntúan así: «Quiero cancelar el pedido 4822» da <code>cancelacion</code> 5 y <code>pedido</code> 3; «Hola, ¿hacen envío de filtros a Leticia?» da <code>faq</code> 3 y <code>producto</code> 3.</p>
+<p>¿Cuál llega al clasificador? Si este responde <code>{&quot;ruta&quot;: &quot;cancelacion&quot;, &quot;confianza&quot;: 0.99}</code> y <code>cancelacion</code> no está en la lista blanca, ¿qué hace el router?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El primero lo deciden las reglas: 5 supera el mínimo y le saca 2 a la segunda. El segundo llega al clasificador: ninguna ruta alcanza 4 y hay empate.</p>
+<p>Con <code>cancelacion</code> y confianza 0,99, el mensaje va a una persona. La lista dice qué puede abrir el modelo, y eso no lo decide el modelo.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m05-a4" value="si"> Acerté</label>
+<label><input type="radio" name="m05-a4" value="parcial"> En parte</label>
+<label><input type="radio" name="m05-a4" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="paralelizar-y-evaluar">Paralelizar y evaluar</h2>
+<p><strong>Paralelización</strong> tiene dos variantes. Por <em>secciones</em>: subtareas independientes lanzadas a la vez. Por <em>votación</em>: la misma tarea varias veces, con prompts o criterios distintos. En las dos, la agregación es código: mayoría, «basta que uno diga que sí» o un mínimo de votos.</p>
+<ul>
+<li>El paralelismo vive en tu <code>Promise.all</code>. No depende de que el modelo emita varias llamadas a herramientas en un turno; los modelos GPT-OSS de Groq no lo hacen (documentación de Groq, verificado en noviembre de 2026).</li>
+<li>Cada rama captura su propio error: si una llamada falla, las demás siguen valiendo.</li>
+<li>La latencia es la de la rama más lenta; el costo y la cuota de tokens por minuto son la suma.</li>
+<li>El acuerdo entre votos es una señal de confianza que no depende de que el modelo se califique a sí mismo.</li>
+</ul>
+<p><strong>Evaluador-optimizador</strong> es un bucle: un modelo genera, otro evalúa y comenta, y el primero corrige. Según Anthropic vale la pena cuando hay criterios de evaluación claros y la iteración mejora el resultado de forma medible. Sus reglas de diseño:</p>
+<ul>
+<li><strong>Rúbrica explícita.</strong> Criterios con nombre y un veredicto estructurado: aprobado o no, y qué criterio falló.</li>
+<li><strong>Contexto propio.</strong> El evaluador ve el caso y el borrador, no el prompt del generador.</li>
+<li><strong>Tope de vueltas.</strong> La condición de parada que no depende del modelo. Con dos revisiones, el peor caso son 6 llamadas.</li>
+<li><strong>Primero el código.</strong> La guía del Claude Agent SDK pone las reglas bien definidas como la mejor retroalimentación y dice del juez LLM que en general no es muy robusto. La longitud se revisa con un <code>if</code>.</li>
+</ul>
+<section class="quiz" data-quiz="m05-q5"><fieldset class="quiz__p" data-p="0"><legend><p>Tu evaluador devuelve texto libre en vez del veredicto en JSON. ¿Qué hace el bucle?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Termina sin aprobar y deja que quien llama decida</span><span class="quiz__exp" hidden>Es la salida segura y acota el costo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Pide otra revisión al generador</span><span class="quiz__exp" hidden>Sin comentarios, gastas una vuelta a ciegas.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Lo toma como aprobado</span><span class="quiz__exp" hidden>Un veredicto ilegible no aprueba nada.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="demostracion-tres-revisores-en-paralelo">Demostración: tres revisores en paralelo</h2>
+<p>Paralelización por secciones con el modelo simulado del kit, que aquí tarda 200 ms por llamada.</p>
+<figure class="codigo" data-lang="ts"><figcaption>revisar.ts</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { ScriptedModel, say } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/scripted'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { ChatClient } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/types'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> CRITERIOS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">  '¿Promete una fecha que no está en los hechos?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">  '¿Incluye datos personales de otro cliente?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">  '¿Ofrece un descuento?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">async</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> revisar</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">client</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> ChatClient</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">borrador</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> inicio</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> performance.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">now</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> alertas</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> Promise</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">all</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">    CRITERIOS</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">map</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">async</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">criterio</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">      try</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">        const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> res</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> client.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">chat</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">          messages: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">            { role: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'system'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, content: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">`Responde solo SI o NO. ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">criterio</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">            { role: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'user'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, content: borrador },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">          ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">        });</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">        return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> res.message.content?.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">trim</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">toUpperCase</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'SI'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">      } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">catch</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">        return</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// un revisor caído cuenta como alerta: aquí lo seguro es no enviar</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  );</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { bloquear: alertas.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">some</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(Boolean), ms: Math.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">round</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(performance.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">now</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">-</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> inicio) };</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> modelo</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ScriptedModel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">([</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'NO'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'NO'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'SI'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)], { latencyMs: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">200</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> revisar</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(modelo, </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Tu pedido llega mañana y te damos 10 % de descuento.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">), modelo.turns);</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m05-a6">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué imprime?</p>
+<div class="actividad__cuerpo"><p>Predice <code>bloquear</code>, el orden de magnitud de <code>ms</code> y el número de llamadas. Si la segunda llamada lanzara un error y las otras dijeran NO, ¿qué valdría <code>bloquear</code>?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Imprime <code>{ bloquear: true, ms: 201 } 3</code>, con un par de milisegundos de variación. Tres llamadas que tardan lo que una, porque las promesas se crean antes de esperar a ninguna.</p>
+<p>Con la segunda llamada caída, <code>bloquear</code> sigue en <code>true</code>: el <code>catch</code> devuelve una alerta. En la votación del laboratorio la misma falla vale como abstención, porque allí el camino seguro es otro: una persona.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m05-a6" value="si"> Acerté</label>
+<label><input type="radio" name="m05-a6" value="parcial"> En parte</label>
+<label><input type="radio" name="m05-a6" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">El router de closy-bot es este diseño, con sus huecos a la vista</p><p><code>apps/api/src/orchestrator/intent/intent-router.service.ts</code> puntúa 15 intents con frases de peso 1 a 5 (<code>keyword-configs.ts</code>): 5 puntos o más es confianza <code>HIGH</code>, 2 o más es <code>MED</code>, y si las dos mejores difieren en menos de 2 el resultado es <code>AMBIGUOUS</code>. Con <code>HIGH</code> o <code>MED</code>, <code>route-decision.service.ts</code> (L61–L148) ejecuta un flujo determinista sin modelo; con <code>UNKNOWN</code> o <code>AMBIGUOUS</code>, y si <code>LLM_INTENT_ASSIST</code> está activo, un LLM reclasifica contra una lista blanca de 10 intents. Si el LLM falla, el árbol sigue.</p>
+<p>Tres diferencias con lo que vas a construir:</p>
+<ul>
+<li>Compara con <code>text.includes(phrase)</code>: «ver» casa dentro de «conversar».</li>
+<li>La salida del LLM es texto libre leído con <code>/intent:\s*(\w+)/i</code> y su confianza es siempre <code>MED</code>: no hay esquema ni umbral.</li>
+<li>En la lista blanca faltan <code>CONFIRM_PAYMENT</code>, <code>ORDER_STATUS</code> y <code>CREATE_TICKET</code>: el LLM no puede rescatar un mensaje de postventa.</li>
+</ul>
+</aside>
+<aside class="nota nota--closy"><p class="nota__titulo">Lo transaccional nunca pasa por el modelo</p><p>El LLM de closy-bot solo clasifica y genera texto, en cuatro puntos con respaldo determinista. Precio, stock, carrito, pedido y pago los deciden el código y PostgreSQL. No hay paralelización ni evaluador: la salida solo pasa por 6 expresiones regulares (<code>llm/prompts/base-system-prompt.ts</code>, L61–L77). Más en el <a href="caso-closy-bot.html">caso de estudio</a>.</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Casi todo termina en <code>humano</code>.</strong> Causa: un umbral de confianza o un mínimo de reglas puestos a ojo en vez de ajustados con casos etiquetados.</li>
+<li><strong>La cadena responde con datos inventados.</strong> Causa: el redactor recibe el mensaje del cliente pero no los hechos que trajo la compuerta.</li>
+<li><strong>Un 429 en un voto tumba toda la votación.</strong> Causa: <code>Promise.all</code> rechaza con el primer error; cada rama debe capturar el suyo.</li>
+<li><strong>El evaluador nunca aprueba.</strong> Causa: una rúbrica vaga, o pedirle «mejorar» en vez de comprobar criterios.</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m05-q7"><p class="quiz__titulo">Comprueba lo aprendido</p><fieldset class="quiz__p" data-p="0"><legend><p>Llega un formulario de garantía en texto libre. Hay que extraer referencia y fecha de compra, comprobar la vigencia y redactar la respuesta. ¿Qué diseño?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un agente con herramientas de consulta y cálculo</span><span class="quiz__exp" hidden>Los pasos son conocidos: la autonomía solo añade variabilidad.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Evaluador-optimizador</span><span class="quiz__exp" hidden>La vigencia se calcula; no hay nada que iterar.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Cadena: extraer, compuerta que calcula la vigencia en código, redactar</span><span class="quiz__exp" hidden>Subtareas fijas, y la regla es aritmética de fechas.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Un router híbrido tiene una ruta que termina en una cadena de dos pasos. ¿Cuántas llamadas hace un mensaje en el peor caso?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">3</span><span class="quiz__exp" hidden>Una del clasificador y dos de la cadena.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">2</span><span class="quiz__exp" hidden>Falta la del clasificador cuando las reglas dudan.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">No se sabe antes de ejecutar</span><span class="quiz__exp" hidden>Sí se sabe: es lo que distingue a un workflow.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>Tres clasificadores votan <code>faq</code>, <code>pedido</code> y una respuesta ilegible. La regla exige mayoría sobre el total. ¿Qué sale?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt"><code>humano</code>: ningún voto llega a dos de tres</span><span class="quiz__exp" hidden>El voto ilegible es una abstención que sigue contando en el total.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Se repite hasta que haya mayoría</span><span class="quiz__exp" hidden>Eso es un bucle sin tope.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt"><code>faq</code>, el primer voto válido</span><span class="quiz__exp" hidden>El orden de llegada no es un criterio.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>¿Cuál es la señal para convertir un paso de tu workflow en un agente con loop?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Que no puedas predecir cuántos pasos necesita</span><span class="quiz__exp" hidden>Un problema abierto no cabe en un camino fijo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Que quieras respuestas más naturales</span><span class="quiz__exp" hidden>Eso es redacción, no control.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Que falle en algunos casos</span><span class="quiz__exp" hidden>Primero se localiza y se corrige el paso que falla.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m05-a8">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">La lista blanca frente a la salida estructurada</p>
+<div class="actividad__cuerpo"><p>Tu clasificador usa <code>json_schema</code> estricto. Un colega dice que entonces la lista blanca sobra. Explica por qué no.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>La salida estructurada garantiza la forma del dato; la lista blanca expresa un permiso. Es una decisión de negocio sobre qué caminos puede abrir el modelo, y puede ser un subconjunto de las rutas que existen. Además, el texto del cliente llega al clasificador y puede intentar manipularlo: si el permiso vive en código, el daño queda acotado.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m05-a8" value="si"> Acerté</label>
+<label><input type="radio" name="m05-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="m05-a8" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 5 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Qué construcción de control implementa cada patrón de workflow?</summary><div class="tarjeta__r">Cadena: secuencia con un <code>if</code>. Router: <code>switch</code>. Paralelización: <code>Promise.all</code> más agregación. Evaluador-optimizador: <code>for</code> con tope.</div></details>
+<details class="tarjeta"><summary>¿Qué tres cosas hace una compuerta entre dos llamadas al modelo?</summary><div class="tarjeta__r">Valida la forma, trae hechos con código y corta con una respuesta fija si falta algo.</div></details>
+<details class="tarjeta"><summary>¿En qué orden decide un router híbrido?</summary><div class="tarjeta__r">Reglas con mínimo y margen; si dudan, clasificador LLM; su propuesta pasa por lista blanca y umbral; lo demás va a una persona.</div></details>
+<details class="tarjeta"><summary>¿Qué dos condiciones justifican un evaluador-optimizador?</summary><div class="tarjeta__r">Criterios de evaluación claros y una mejora medible al iterar.</div></details>
+<details class="tarjeta"><summary>¿Cuántas llamadas hace, en el peor caso, un evaluador-optimizador con N revisiones?</summary><div class="tarjeta__r">2N + 2: N + 1 borradores y N + 1 evaluaciones.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Construye los cuatro patrones en el <a href="lab05-workflows.html">Lab 5. Cuatro workflows sobre el mismo problema</a>.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic, 19 de diciembre de 2024.</li>
+<li><a href="https://claude.com/blog/building-agents-with-the-claude-agent-sdk" target="_blank" rel="noopener">Building agents with the Claude Agent SDK</a>, Anthropic, 29 de septiembre de 2025.</li>
+<li><a href="https://console.groq.com/docs/tool-use/overview" target="_blank" rel="noopener">Tool use overview</a> y <a href="https://console.groq.com/docs/structured-outputs" target="_blank" rel="noopener">Structured outputs</a>, GroqCloud, consultados en noviembre de 2026.</li>
+<li>closy-bot (<code>ferbbo/closy-bot</code>), commit <code>52004f4</code> del 26 de febrero de 2026; ver el <a href="caso-closy-bot.html">caso de estudio</a>.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m05"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab04-contexto.html"><span>Anterior</span>Lab 4. Presupuesto de tokens y compactación</a>
+<a class="pie__sig" href="lab05-workflows.html"><span>Siguiente</span>Lab 5. Cuatro workflows sobre el mismo problema</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#calentamiento">Calentamiento</a></li><li class="indice__n2"><a href="#cuatro-patrones-cuatro-construcciones-de-control">Cuatro patrones, cuatro construcciones de control</a></li><li class="indice__n2"><a href="#la-cadena-y-sus-compuertas">La cadena y sus compuertas</a></li><li class="indice__n2"><a href="#el-router-reglas-clasificador-o-las-dos-cosas">El router: reglas, clasificador o las dos cosas</a></li><li class="indice__n2"><a href="#paralelizar-y-evaluar">Paralelizar y evaluar</a></li><li class="indice__n2"><a href="#demostracion-tres-revisores-en-paralelo">Demostración: tres revisores en paralelo</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

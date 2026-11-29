@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despliegue y operación | Agentes con código</title>
+<meta name="description" content="Cómo exponer un agente al mundo sin perder ni duplicar mensajes, y cómo cambiarlo y operarlo cuando ya tiene usuarios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m15" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m15"><a href="m15-despliegue.html" aria-current="page"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 15</p>
+<h1>Despliegue y operación</h1>
+<p class="cabecera__resumen">Cómo exponer un agente al mundo sin perder ni duplicar mensajes, y cómo cambiarlo y operarlo cuando ya tiene usuarios.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>2 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m11-evals.html">Módulo 11</a>, <a href="m14-observabilidad-y-confiabilidad.html">Módulo 14</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab15-despliegue.html">Lab 15. Webhook, cola y worker</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Elegir entre petición y respuesta, streaming, y webhook con cola y worker según el canal y la duración del turno.</li><li>Diseñar la ruta de un webhook que verifica, guarda, responde 200 y procesa después, con deduplicación y una ejecución por conversación.</li><li>Explicar qué resuelve un outbox y qué estados necesita.</li><li>Tratar prompts, herramientas y modelo como código con versiones, evals como compuerta, canary y rollback.</li><li>Preparar la operación con secretos, retención de datos y un procedimiento de incidentes que termina en el conjunto de evals.</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m15-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">El webhook que espera al agente</p>
+<div class="actividad__cuerpo"><p>Conectas a Mostrador con WhatsApp. El manejador hace lo obvio: recibe el POST, ejecuta el agente, envía la respuesta al cliente y devuelve 200. Un turno tarda 6 segundos de mediana y 25 en el peor caso.</p>
+<p>Antes de leer: ¿qué va a salir mal en producción? Busca al menos cuatro fallos distintos y la pieza que resuelve cada uno.</p>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><ol>
+<li><strong>No cumples el contrato del canal.</strong> Meta espera una mediana de 250 ms o menos y reintenta las entregas que fallan. Pieza: responder 200 antes de procesar.</li>
+<li><strong>El mismo mensaje llega dos veces</strong> y el agente corre dos veces. Pieza: deduplicar por id de mensaje.</li>
+<li><strong>El cliente escribe dos mensajes seguidos</strong> y dos turnos leen y escriben el mismo historial a la vez. Pieza: una ejecución por conversación.</li>
+<li><strong>Un despliegue mata el proceso a mitad del turno</strong> y el mensaje se pierde, porque no quedó guardado. Pieza: guardar antes de responder y apagar de forma ordenada.</li>
+<li><strong>La API del canal falla al enviar la respuesta</strong> y el trabajo del agente se pierde. Pieza: un outbox con reintentos.</li>
+</ol>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m15-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m15-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m15-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="calentamiento">Calentamiento</h2>
+<section class="quiz" data-quiz="m15-q2"><p class="quiz__titulo">De los módulos 5, 7 y 14</p><fieldset class="quiz__p" data-p="0"><legend><p>Una herramienta de riesgo encuentra su clave de idempotencia «en curso». ¿Qué hace?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">La ejecuta: el intento anterior seguramente falló</span><span class="quiz__exp" hidden>Si te equivocas, el efecto ocurre dos veces.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Devuelve éxito sin ejecutar</span><span class="quiz__exp" hidden>Si te equivocas, el cliente cree que tiene un reembolso que no existe.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">No la ejecuta y devuelve un error que pide escalar a una persona</span><span class="quiz__exp" hidden>No hay forma local de saber si el efecto ocurrió.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Un reembolso de 320.000 pesos necesita aprobación y la persona que aprueba responde dos horas después. ¿Qué debe cumplir el estado en pausa?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Guardar solo el id del pedido y empezar de nuevo al aprobar</span><span class="quiz__exp" hidden>Rehaces el turno y el modelo puede decidir otra cosa.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Ser serializable y vivir fuera del proceso</span><span class="quiz__exp" hidden>En dos horas el proceso puede reiniciarse; el estado <code>paused</code> tiene que sobrevivir.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Mantenerse en memoria con un temporizador</span><span class="quiz__exp" hidden>Un despliegue lo borra.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>Un router híbrido clasifica un mensaje con el modelo y obtiene una etiqueta que no está en la lista blanca. ¿Qué hace el código?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Reintenta hasta que salga una válida</span><span class="quiz__exp" hidden>Pagas varias llamadas por el mismo problema.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Usa la etiqueta: el modelo entendió algo nuevo</span><span class="quiz__exp" hidden>Una etiqueta desconocida no tiene flujo que la atienda.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La descarta y sigue por la ruta de respaldo</span><span class="quiz__exp" hidden>La compuerta en código decide; el modelo solo propone.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="tres-formas-de-exponer-un-agente">Tres formas de exponer un agente</h2>
+<p>La forma del despliegue la decide quién espera la respuesta y cuánto tarda el turno.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Quién espera</th>
+<th>Sirve cuando</th>
+<th>El riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petición y respuesta</td>
+<td>Tu propio frontend, con la conexión abierta</td>
+<td>El turno dura pocos segundos</td>
+<td>Un turno largo choca con los límites del proxy o de la función</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td>Una persona mirando la pantalla</td>
+<td>Importa la latencia percibida (módulo 13)</td>
+<td>Necesitas reanudar o cancelar si la conexión se cae</td>
+</tr>
+<tr>
+<td>Webhook, cola y worker</td>
+<td>Nadie: el canal entrega y se va</td>
+<td>WhatsApp, Slack, correo, eventos</td>
+<td>Duplicados, desorden y entregas concurrentes</td>
+</tr>
+</tbody>
+</table></div>
+<p>El resto del módulo trata la tercera, la de un bot de mensajería.</p>
+<p>¿Dónde corre el worker? Una función serverless sirve para recibir el webhook y para turnos cortos: en Vercel, por ejemplo, una función dura 300 segundos por defecto y hasta 800 en los planes de pago (verificado en noviembre de 2026). No sirve para un turno que espera horas a una persona ni para guardar estado en memoria. Para un turno de segundos, un contenedor de larga vida con su base de datos es lo más simple.</p>
+<p>Los <strong>runtimes gestionados de agentes</strong> (Amazon Bedrock AgentCore, Claude Managed Agents y similares) alojan el loop y un entorno aislado por sesión. En AgentCore cada sesión corre en una microVM propia que termina tras 15 minutos de inactividad o a las 8 horas. Compensan cuando el agente ejecuta código o trabaja durante minutos u horas. Para un turno transaccional corto como el de Mostrador añaden acoplamiento a un proveedor sin resolver nada que no resuelva un worker.</p>
+<section class="quiz" data-quiz="m15-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Tu agente genera un informe en 12 minutos y pide aprobación humana antes de enviarlo. ¿Qué despliegue descartas primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Una función serverless que mantiene la petición abierta hasta terminar</span><span class="quiz__exp" hidden>Doce minutos más una espera humana superan su límite de duración.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un runtime gestionado con sesiones largas</span><span class="quiz__exp" hidden>Es justo el caso para el que existen.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un worker en un contenedor con checkpoints en Postgres</span><span class="quiz__exp" hidden>Es el diseño del módulo 14: la pausa es un checkpoint.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="el-webhook-verificar-guardar-responder">El webhook: verificar, guardar, responder</h2>
+<p>Un webhook de mensajería tiene un contrato. Este es el de WhatsApp, el canal de closy-bot:</p>
+<ul>
+<li>Meta mide un estándar de latencia: mediana de 250 ms o menos y menos del 1 % de las respuestas por encima de un segundo. Cualquier estado distinto de 200, incluidos 202 y 204, cuenta como fallo.</li>
+<li>Ante un fallo, reintenta con frecuencia decreciente durante hasta 7 días. Por eso llegan duplicados.</li>
+<li>El orden de entrega no está garantizado. Ordena por el <code>timestamp</code> del mensaje, no por llegada.</li>
+<li>No hay API de historial: si pierdes un mensaje, no puedes volver a pedirlo.</li>
+</ul>
+<p>De ahí sale la ruta, en este orden:</p>
+<figure class="diagrama"><pre class="mermaid" data-fuente="sequenceDiagram
+  participant M as Canal
+  participant W as Webhook
+  participant B as Bandeja
+  participant K as Worker
+  M-&gt;&gt;W: POST con firma
+  W-&gt;&gt;W: verificar HMAC del cuerpo crudo
+  W-&gt;&gt;B: guardar si el id es nuevo
+  W--&gt;&gt;M: 200
+  W-&gt;&gt;K: encolar
+  K-&gt;&gt;K: ejecutar el agente
+">sequenceDiagram
+  participant M as Canal
+  participant W as Webhook
+  participant B as Bandeja
+  participant K as Worker
+  M-&gt;&gt;W: POST con firma
+  W-&gt;&gt;W: verificar HMAC del cuerpo crudo
+  W-&gt;&gt;B: guardar si el id es nuevo
+  W--&gt;&gt;M: 200
+  W-&gt;&gt;K: encolar
+  K-&gt;&gt;K: ejecutar el agente
+</pre></figure>
+<p><strong>Verificar.</strong> La firma es un HMAC SHA-256 del cuerpo con un secreto compartido. Se comprueba sobre los bytes recibidos, antes de interpretar el JSON, con una comparación en tiempo constante. Si falta el secreto, el servicio no arranca: un webhook que acepta todo cuando no está configurado es una puerta abierta.</p>
+<p><strong>Guardar y deduplicar</strong> son la misma operación: insertar el mensaje en una tabla con índice único sobre el id que asigna el canal. Si la inserción choca, es un duplicado y se responde 200 igual. Las claves se conservan al menos los 7 días que duran los reintentos.</p>
+<p><strong>Responder 200</strong> apenas el mensaje esté guardado. Desde ese momento es tuyo: el canal no lo volverá a enviar.</p>
+<section class="parsons" data-parsons="m15-p4"><p class="parsons__titulo">Ordena el manejador del webhook</p><ol class="parsons__lista"><li data-linea="if (esNuevo) worker.enqueue(mensaje);"><code>if (esNuevo) worker.enqueue(mensaje);</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const raw = await c.req.text();"><code>const raw = await c.req.text();</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="if (!verifySignature(raw, firma, secret)) return c.json({ error: 'firma inválida' }, 401);"><code>if (!verifySignature(raw, firma, secret)) return c.json({ error: 'firma inválida' }, 401);</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const esNuevo = await inbox.add(mensaje);"><code>const esNuevo = await inbox.add(mensaje);</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="return c.json({ ok: true }, 200);"><code>return c.json({ ok: true }, 200);</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li></ol><button type="button" class="boton parsons__comprobar">Comprobar orden</button><p class="parsons__nota" aria-live="polite" data-orden="[&quot;const raw = await c.req.text();&quot;,&quot;if (!verifySignature(raw, firma, secret)) return c.json({ error: 'firma inválida' }, 401);&quot;,&quot;const esNuevo = await inbox.add(mensaje);&quot;,&quot;if (esNuevo) worker.enqueue(mensaje);&quot;,&quot;return c.json({ ok: true }, 200);&quot;]"></p></section>
+<h2 id="una-conversacion-a-la-vez-y-un-outbox-para-responder">Una conversación a la vez y un outbox para responder</h2>
+<p>Las personas escriben en ráfagas: «hola», «quiero un V60», «y filtros». Si cada mensaje lanza un turno en paralelo, los tres leen el mismo historial y cada uno escribe encima del anterior. El problema se llama <em>double texting</em> y tiene cuatro salidas conocidas: encolar el mensaje nuevo detrás del turno activo, rechazarlo, interrumpir el turno o deshacerlo. Encolar es la opción por defecto en la plataforma de LangChain; interrumpir puede dejar herramientas a medias.</p>
+<p>La regla es <strong>una ejecución por conversación, muchas conversaciones a la vez</strong>. En un solo proceso basta una cadena de promesas por conversación. Con varias instancias el candado tiene que vivir en la base de datos: un bloqueo por <code>conversation_id</code> o una cola que reparta por conversación.</p>
+<p>La respuesta tampoco se envía directo. Se escribe en un <strong>outbox</strong>: una tabla de mensajes salientes con estado (<code>pending</code>, <code>sending</code>, <code>sent</code>, <code>dead</code>), número de intentos y fecha del próximo intento. Un despachador reserva las filas vencidas, llama a la API del canal y anota el resultado. Si el canal falla, reintenta con espera creciente; si se agotan los intentos, la fila queda <code>dead</code> y alguien debe enterarse. La clave única de cada fila sale del mensaje entrante (<code>reply:&lt;id&gt;</code>), así que reprocesar un mensaje no produce una segunda respuesta. Ahí se respetan también los límites del canal: WhatsApp permite un mensaje cada 6 segundos al mismo usuario, y texto libre solo dentro de las 24 horas siguientes al último mensaje del cliente.</p>
+<p>Queda el final del proceso. En un despliegue, la plataforma envía <code>SIGTERM</code> y, tras un periodo de gracia, mata el proceso. Un <strong>apagado ordenado</strong> deja de aceptar entradas (el health pasa a 503 para que el balanceador retire la instancia), termina los turnos en curso, intenta entregar lo pendiente y sale. Lo que no alcance a terminar debe estar guardado para que la instancia nueva lo retome.</p>
+<section class="actividad actividad--predice" data-actividad="m15-a5">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Cuántas veces corre el agente?</p>
+<div class="actividad__cuerpo"><p>El canal entrega el mensaje <code>wamid.7</code>. Tu servicio lo guarda, responde 200 y el proceso muere antes de ejecutar el agente. El canal recibió su 200 y no reintenta. Al arrancar, la instancia nueva reencola los mensajes guardados sin procesar. ¿Cuántas veces corre el agente para <code>wamid.7</code>? ¿Y si el proceso hubiera muerto después de ejecutar el agente pero antes de marcar el mensaje como procesado?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>En el primer caso, una vez, gracias a la recuperación al arrancar. Sin ella, el mensaje queda guardado y nadie lo atiende.</p>
+<p>En el segundo, dos veces: el procesamiento es «al menos una vez». Por eso las herramientas de riesgo son idempotentes (módulo 14) y la respuesta lleva una clave única en el outbox: el segundo turno no duplica ni el reembolso ni el mensaje al cliente.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m15-a5" value="si"> Acerté</label>
+<label><input type="radio" name="m15-a5" value="parcial"> En parte</label>
+<label><input type="radio" name="m15-a5" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="prompts-y-herramientas-como-codigo">Prompts y herramientas como código</h2>
+<p>En un agente, un «cambio» no es solo código. Lo son el prompt, las descripciones y esquemas de las herramientas, el modelo y su versión, los parámetros, la lógica de compactación y la versión del SDK. Todos cambian el comportamiento y ninguno rompe una prueba unitaria.</p>
+<p>El postmortem que Anthropic publicó el 23 de abril de 2026 lo muestra. Tres cambios en la capa de producto, no en el modelo, degradaron Claude Code: el valor por defecto del esfuerzo de razonamiento, un bug que borraba razonamiento anterior en cada turno y un límite de verbosidad en el system prompt. El bug pasó revisión de código, pruebas automáticas y uso interno. El cambio de prompt pasó semanas de pruebas sin regresión, y solo una suite de evals más amplia midió después su efecto: un 3 % menos. Entre los compromisos que siguieron están una suite amplia de evals por cada cambio de system prompt, periodos de observación y despliegues graduales.</p>
+<p>Para un equipo pequeño, eso se traduce en cuatro prácticas:</p>
+<ol>
+<li><strong>Todo en Git, desplegado con el código.</strong> El prompt y las definiciones de herramientas se versionan, se revisan en un pull request y salen en el mismo artefacto que el código que los usa.</li>
+<li><strong>Evals como compuerta.</strong> La suite del módulo 11 corre en CI en cada cambio. El pull request trae la diferencia de aciertos, costo y latencia, no solo el diff del texto.</li>
+<li><strong>Versiones inmutables y canary.</strong> Cada configuración tiene un identificador. Un <em>feature flag</em> guarda el identificador, no el texto, y envía un porcentaje pequeño del tráfico a la candidata. Las trazas llevan la versión, para comparar.</li>
+<li><strong>Rollback como cambio de configuración.</strong> Volver atrás es mover el flag, sin compilar ni desplegar.</li>
+</ol>
+<p>Un detalle propio de los agentes: durante el despliegue hay turnos a medias. Anthropic usa por eso despliegues graduales (los llama <em>rainbow deployments</em>), y conviene que el checkpoint guarde con qué versión empezó cada ejecución.</p>
+<section class="quiz" data-quiz="m15-q6"><fieldset class="quiz__p" data-p="0"><legend><p>Cambias una frase de la descripción de <code>crear_reembolso</code>. Las pruebas unitarias pasan. ¿Qué más exige el proceso antes de llegar a todos los usuarios?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La suite de evals en el pull request y una salida gradual con la versión en las trazas</span><span class="quiz__exp" hidden>Es un cambio de comportamiento, y solo se ve midiendo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Una prueba manual en el chat</span><span class="quiz__exp" hidden>Un caso a mano no detecta una regresión del 3 %.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: no cambió código</span><span class="quiz__exp" hidden>La descripción de una herramienta es prompt: cambia cuándo y cómo el modelo la llama.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="operar-secretos-datos-personales-e-incidentes">Operar: secretos, datos personales e incidentes</h2>
+<p><strong>Secretos.</strong> La clave del proveedor, el secreto del webhook y las credenciales del canal llegan por variables de entorno que inyecta la plataforma. No van en el repositorio ni en la imagen del contenedor, y tampoco en el prompt ni en las trazas: lo que entra al contexto del modelo puede salir en una respuesta (módulo 12).</p>
+<p><strong>Datos personales.</strong> Un bot de mensajería guarda más de lo que parece: el mensaje crudo, el historial, las trazas, la memoria por cliente del módulo 9 y los checkpoints. Cada almacén necesita un plazo de retención y un borrado por cliente que los recorra todos. Revisa también lo que queda fuera de tu sistema: Groq declara que por defecto no retiene los datos de inferencia, salvo registros temporales de hasta 30 días por fiabilidad y abuso, y ofrece retención cero como opción (verificado en noviembre de 2026). Y si atiendes a personas en la Unión Europea, desde agosto de 2026 un sistema que conversa con ellas debe informar que es una IA, salvo que sea obvio por el contexto.</p>
+<p><strong>Incidentes.</strong> Tarde o temprano el agente hará algo que no debía. El procedimiento se escribe antes:</p>
+<ol>
+<li>Un interruptor, global y por cliente, que cambia el agente por una respuesta fija y el paso a una persona.</li>
+<li>Congelar la versión de prompt y modelo.</li>
+<li>Extraer las trazas afectadas por ventana de tiempo y por versión.</li>
+<li>Análisis de errores sobre esas trazas, como en el módulo 11.</li>
+<li>Añadir los casos al conjunto de regresión <strong>antes</strong> de cerrar el incidente.</li>
+</ol>
+<p>El quinto paso cierra el ciclo: lo que falla en producción se convierte en un caso de eval, y la compuerta de CI impide que vuelva.</p>
+<section class="quiz" data-quiz="m15-q7"><fieldset class="quiz__p" data-p="0"><legend><p>Un cliente recibe una respuesta con los datos de otro. Ya activaste el interruptor. ¿Qué haces antes de volver a encender el agente?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Corregir el prompt y desplegar</span><span class="quiz__exp" hidden>Sin un caso de eval, nada impide que el fallo vuelva con el siguiente cambio.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Borrar las trazas afectadas por privacidad</span><span class="quiz__exp" hidden>Son la evidencia. Se restringe el acceso; no se destruyen antes de entender qué pasó.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Reproducir el fallo con las trazas, convertirlo en un caso de regresión y comprobar que la corrección lo pasa</span><span class="quiz__exp" hidden>El incidente no está cerrado hasta que la suite lo cubre.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="demostracion">Demostración</h2>
+<p>Dos mensajes seguidos de la misma persona, atendidos a la vez sobre un historial compartido. El primer turno es más lento que el segundo:</p>
+<figure class="codigo" data-lang="ts"><figcaption>demo-double-texting.ts</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { runAgent } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/agent'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { ScriptedModel, say } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/scripted'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { ChatClient, Message } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/types'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> historial</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> Message</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">[] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">async</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> atender</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">texto</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">client</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> ChatClient</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> previo</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">...</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">historial]; </span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// lee</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> r</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> runAgent</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ client, input: [</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">...</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">previo, { role: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'user'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, content: texto }] });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  historial.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">splice</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, historial.</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">length</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">...</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">r.messages); </span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// escribe</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> lento</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ScriptedModel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">([</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Sí, el V60 cerámico cuesta 98.000.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)], { latencyMs: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">50</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> });</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> rapido</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ScriptedModel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">([</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Filtros para qué método?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)], { latencyMs: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">10</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// El cliente escribe dos mensajes seguidos y el servicio los atiende a la vez.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">await</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> Promise</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">all</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">([</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">atender</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Tienen V60?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, lento), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">atender</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Y los filtros?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, rapido)]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(rapido.last.messages.</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">length</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(historial.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">map</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">((</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">m</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> `${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">m</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">role</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">m</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">content</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">));</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m15-a8">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué imprime?</p>
+<div class="actividad__cuerpo"><p>Escribe las dos salidas: cuántos mensajes vio el modelo que respondió «¿Y los filtros?» y qué quedó en el historial.</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><figure class="codigo" data-lang="text"><pre class="shiki"><code>1
+[ 'user: ¿Tienen V60?', 'assistant: Sí, el V60 cerámico cuesta 98.000.' ]</code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>El segundo turno vio un solo mensaje: respondió «¿Y los filtros?» sin saber que se hablaba de un V60. Después el turno lento terminó y escribió su versión del historial encima: la pregunta por los filtros desapareció, aunque el cliente sí recibió las dos respuestas.</p>
+<p>Con una ejecución por conversación, el segundo turno empieza cuando el primero ya guardó: ve tres mensajes y responde con contexto.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m15-a8" value="si"> Acerté</label>
+<label><input type="radio" name="m15-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="m15-a8" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">Buen borde, sin cola de entrada</p><p>closy-bot verifica la firma de Meta con HMAC SHA-256 sobre el cuerpo crudo y comparación en tiempo constante (<code>apps/api/src/channels/whatsapp/utils/signature.util.ts</code>), y deduplica con <code>messageId</code> único en <code>inbound_messages</code> (<code>apps/api/src/channels/whatsapp/whatsapp.service.ts</code>, líneas 24 a 57). Dos diferencias con este módulo:</p>
+<ul>
+<li>Si falta <code>WHATSAPP_APP_SECRET</code>, el guard deja pasar la petición (<code>guards/meta-signature.guard.ts</code>, líneas 49 a 52).</li>
+<li>Todo el procesamiento ocurre dentro de la petición del webhook, incluidas las llamadas al modelo cuando están activas. Si el orchestrator lanza un error después de la deduplicación, el controller lo registra y responde 200 (<code>whatsapp.controller.ts</code>, líneas 280 a 286). Como <code>markAsProcessed()</code> no tiene ningún llamador, ese mensaje no se reprocesa, y un reintento de Meta se descartaría por duplicado: procesamiento «como mucho una vez».</li>
+</ul>
+</aside>
+<aside class="nota nota--closy"><p class="nota__titulo">Un outbox real, con una fila que puede quedarse atascada</p><p>Las respuestas sí salen por un outbox en Postgres: estados <code>PENDING → SENDING → SENT | FAILED</code>, clave <code>reply:&lt;message_id&gt;</code> y un cron cada 10 segundos que reserva filas con <code>FOR UPDATE SKIP LOCKED</code> (<code>apps/api/src/persistence/repositories/outbox.repository.ts</code>, líneas 64 a 80), seguro con varias instancias. La espera entre intentos es <code>min(60 s × 2^(n−1), 3600 s)</code>, con un máximo de 5.</p>
+<p>El defecto: la consulta solo considera filas <code>PENDING</code> o <code>FAILED</code>. Una fila que quedó en <code>SENDING</code> porque el proceso murió entre la reserva y el envío no se vuelve a reclamar. Tampoco hay aviso cuando se agotan los intentos, <code>GET /health</code> no informa el atraso del outbox, y el repositorio no tiene <code>Dockerfile</code> ni CI.</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Responder 202 «porque es asíncrono».</strong> Síntoma: el canal reintenta todo. Causa: para Meta, cualquier estado distinto de 200 es un fallo.</li>
+<li><strong>Verificar la firma sobre <code>JSON.stringify(body)</code>.</strong> Síntoma: firmas inválidas intermitentes, sobre todo con tildes o emojis. Causa: volver a serializar cambia los bytes.</li>
+<li><strong>Deduplicar en memoria.</strong> Síntoma: duplicados después de cada despliegue o con dos instancias. Causa: el conjunto de ids vivía en el proceso.</li>
+<li><strong>Cambiar el prompt en un panel, fuera de Git.</strong> Síntoma: nadie sabe qué versión respondió ayer. Causa: el prompt no viaja con el código ni pasa por las evals.</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m15-q9"><fieldset class="quiz__p" data-p="0"><legend><p>El canal entrega tres veces el mismo mensaje en diez minutos. ¿Qué código de estado devuelves a la segunda y a la tercera entrega?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">200</span><span class="quiz__exp" hidden>Ya lo tienes. Confirmar la entrega es lo que detiene los reintentos.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">409, para avisar que es un duplicado</span><span class="quiz__exp" hidden>Para el canal es un fallo: seguirá reintentando.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">204, porque no hay nada que procesar</span><span class="quiz__exp" hidden>Meta cuenta como fallo todo lo que no sea 200.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Tienes dos instancias del servicio y la serialización por conversación es una cadena de promesas en memoria. ¿Qué puede pasar?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: cada instancia serializa lo suyo</span><span class="quiz__exp" hidden>Cada una ve solo su mitad de la conversación.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El balanceador lo evita enviando cada conversación a la misma instancia</span><span class="quiz__exp" hidden>Solo si lo configuras, y deja de cumplirse cuando una instancia sale.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Dos mensajes de la misma conversación caen en instancias distintas y se procesan a la vez</span><span class="quiz__exp" hidden>El candado tiene que vivir donde lo vean las dos: en la base de datos o en la cola.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>La API del canal está caída 20 minutos. ¿Qué ve el cliente con un outbox bien hecho?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Sus respuestas con retraso, una vez cada una y en orden</span><span class="quiz__exp" hidden>El despachador reintenta con espera creciente hasta entregar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Cada respuesta varias veces cuando vuelve el canal</span><span class="quiz__exp" hidden>Cada fila se marca como enviada una sola vez.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: las respuestas se perdieron</span><span class="quiz__exp" hidden>Están guardadas con estado <code>pending</code>.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>El canary de un prompt nuevo muestra más turnos que terminan por tope de pasos. ¿Cuál es el rollback?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Revertir el commit y desplegar</span><span class="quiz__exp" hidden>Funciona, pero tarda lo que tarde tu pipeline.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Subir <code>maxSteps</code> en producción</span><span class="quiz__exp" hidden>Tapas el síntoma y pagas más por turno.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Mover el flag a la versión anterior</span><span class="quiz__exp" hidden>Las versiones son inmutables y el flag guarda un identificador: volver es un cambio de configuración.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m15-a10">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">Por qué el 200 va antes que el agente</p>
+<div class="actividad__cuerpo"><p>Explícale a alguien del equipo de producto por qué el cliente no recibe la respuesta «en la misma llamada» y por qué eso no hace más lento al bot.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El canal no espera una respuesta de chat: solo quiere saber que recibimos el mensaje, y mide que lo confirmemos en bastante menos de un segundo. Si fallamos, vuelve a enviarlo y terminamos atendiendo dos veces lo mismo. Por eso confirmamos de inmediato, guardamos el mensaje y lo atendemos enseguida en segundo plano.</p>
+<p>El cliente no nota la diferencia: su respuesta sale en cuanto el agente termina, por otra llamada a la API del canal. Lo que gana es que, si algo falla a mitad de camino, el mensaje sigue guardado y la respuesta se reintenta.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m15-a10" value="si"> Acerté</label>
+<label><input type="radio" name="m15-a10" value="parcial"> En parte</label>
+<label><input type="radio" name="m15-a10" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 6 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Cuáles son los cuatro pasos del webhook, en orden?</summary><div class="tarjeta__r">Verificar la firma sobre el cuerpo crudo, guardar si el id es nuevo, responder 200 y encolar para el worker.</div></details>
+<details class="tarjeta"><summary>¿Qué es <em>double texting</em> y cuál es la salida por defecto?</summary><div class="tarjeta__r">Un mensaje nuevo mientras hay un turno activo en la misma conversación. Encolarlo detrás: una ejecución por conversación.</div></details>
+<details class="tarjeta"><summary>¿Qué guarda una fila del outbox?</summary><div class="tarjeta__r">Destinatario, texto, una clave única derivada del mensaje entrante, estado, intentos y fecha del próximo intento.</div></details>
+<details class="tarjeta"><summary>¿Qué cuenta como «cambio» en un agente?</summary><div class="tarjeta__r">Prompt, descripciones y esquemas de herramientas, modelo y versión, parámetros, lógica de compactación y versión del SDK.</div></details>
+<details class="tarjeta"><summary>¿Cómo es un rollback de prompt en segundos?</summary><div class="tarjeta__r">Versiones inmutables con identificador y un flag que guarda el identificador. Volver atrás es mover el flag.</div></details>
+<details class="tarjeta"><summary>¿Cuándo se cierra un incidente de un agente?</summary><div class="tarjeta__r">Cuando el fallo es un caso del conjunto de regresión y la corrección lo pasa.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Construye el servicio completo en <a href="lab15-despliegue.html">el laboratorio 15</a>.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview" target="_blank" rel="noopener">Webhooks de WhatsApp</a> y <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener">precios y ventana de servicio</a>, documentación de Meta, consultada en noviembre de 2026.</li>
+<li><a href="https://hookdeck.com/webhooks/whatsapp/guide-duplicates-ordering-retries-timeouts" target="_blank" rel="noopener">Guía de webhooks de WhatsApp: duplicados, orden, reintentos y timeouts</a>, Hookdeck (estándar de latencia, estados distintos de 200, deduplicación y límite por usuario).</li>
+<li><a href="https://vercel.com/docs/functions/configuring-functions/duration" target="_blank" rel="noopener">Duración de las funciones</a>, documentación de Vercel.</li>
+<li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html" target="_blank" rel="noopener">Sesiones de AgentCore Runtime</a>, documentación de AWS, y <a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener">Claude Managed Agents</a>, documentación de Anthropic.</li>
+<li><a href="https://docs.langchain.com/langsmith/double-texting" target="_blank" rel="noopener">Double texting</a>, documentación de LangChain.</li>
+<li><a href="https://www.anthropic.com/engineering/april-23-postmortem" target="_blank" rel="noopener">Postmortem del 23 de abril de 2026</a>, Anthropic.</li>
+<li><a href="https://www.anthropic.com/engineering/built-multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a>, Anthropic (despliegues graduales con ejecuciones en curso).</li>
+<li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Preguntas frecuentes sobre evals</a>, Hamel Husain (prompts en Git y ciclo de producción a evals).</li>
+<li><a href="https://tianpan.co/blog/2026-04-16-prompt-canary-deployments" target="_blank" rel="noopener">Canary de prompts</a>, Tian Pan, 16 de abril de 2026, y <a href="https://www.arthur.ai/column/version-rollback-prompts-llm-agents" target="_blank" rel="noopener">versionado y rollback de prompts</a>, Arthur (blogs de terceros).</li>
+<li><a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Your Data in GroqCloud</a>, documentación de Groq, consultada en noviembre de 2026.</li>
+<li><a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force" target="_blank" rel="noopener">Obligaciones de transparencia del reglamento europeo de IA</a>, Goodwin, agosto de 2026.</li>
+<li><a href="https://github.com/ferbbo/closy-bot" target="_blank" rel="noopener">closy-bot</a>, commit <code>52004f4</code> del 26 de febrero de 2026, leído para este curso.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m15"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab14-trazas.html"><span>Anterior</span>Lab 14. Trazas, reintentos e idempotencia</a>
+<a class="pie__sig" href="lab15-despliegue.html"><span>Siguiente</span>Lab 15. Webhook, cola y worker</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#calentamiento">Calentamiento</a></li><li class="indice__n2"><a href="#tres-formas-de-exponer-un-agente">Tres formas de exponer un agente</a></li><li class="indice__n2"><a href="#el-webhook-verificar-guardar-responder">El webhook: verificar, guardar, responder</a></li><li class="indice__n2"><a href="#una-conversacion-a-la-vez-y-un-outbox-para-responder">Una conversación a la vez y un outbox para responder</a></li><li class="indice__n2"><a href="#prompts-y-herramientas-como-codigo">Prompts y herramientas como código</a></li><li class="indice__n2"><a href="#operar-secretos-datos-personales-e-incidentes">Operar: secretos, datos personales e incidentes</a></li><li class="indice__n2"><a href="#demostracion">Demostración</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG de punta a punta | Agentes con código</title>
+<meta name="description" content="Cuándo hace falta RAG, cómo se arma una recuperación híbrida en PostgreSQL con pgvector y cómo se evalúa antes de tocar el prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m08" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m08"><a href="m08-rag.html" aria-current="page"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 8</p>
+<h1>RAG de punta a punta</h1>
+<p class="cabecera__resumen">Cuándo hace falta RAG, cómo se arma una recuperación híbrida en PostgreSQL con pgvector y cómo se evalúa antes de tocar el prompt.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>2 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m02-tools-y-salidas-estructuradas.html">Módulo 2</a>, <a href="m04-contexto.html">Módulo 4</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab08-rag.html">Lab 8. RAG híbrido en Postgres</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Decidir si un corpus necesita RAG o cabe entero en el contexto.</li><li>Elegir una estrategia de chunking y justificarla con evidencia y con una métrica propia.</li><li>Explicar por qué la búsqueda híbrida con RRF recupera lo que la vectorial y la de texto pierden por separado.</li><li>Evaluar un RAG en dos capas, recuperación con recall@k y MRR, y generación con citas y abstención.</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m08-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">Te piden «un RAG con base vectorial»</p>
+<div class="actividad__cuerpo"><p>Mostrador tiene que responder preguntas sobre las políticas de Café Altura. Son cinco documentos Markdown que suman unas 830 palabras. Producto pide «montar un RAG con una base vectorial».</p>
+<ol>
+<li>¿Qué construirías esta semana?</li>
+<li>¿Qué cambia si el mes entrante llegan 4.000 páginas de manuales de proveedores?</li>
+<li>¿Y si cada comercio de la plataforma tuviera sus propias políticas?</li>
+</ol>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><ol>
+<li>Nada de RAG. 830 palabras son poco más de mil tokens: van enteras en el system prompt, como prefijo estable (módulo 4). No hay recuperación que pueda fallar.</li>
+<li>Ahí el corpus ya no cabe, o cada pregunta pagaría cientos de miles de tokens. Toca recuperar: búsqueda híbrida en el PostgreSQL que ya tienes, medida con un conjunto de preguntas antes de añadir más piezas.</li>
+<li>El comercio pasa a ser una columna de la tabla y un <code>WHERE</code> obligatorio que pone tu servidor. Nunca una instrucción en el prompt.</li>
+</ol>
+<p>La pregunta de diseño no es «qué base vectorial», sino «qué es lo más simple que hace llegar el texto correcto al modelo».</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m08-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m08-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m08-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="calentamiento">Calentamiento</h2>
+<section class="quiz" data-quiz="m08-q2"><p class="quiz__titulo">Repaso de módulos anteriores</p><fieldset class="quiz__p" data-p="0"><legend><p>Tu agente lleva 30 turnos y el contexto va por el 80 % de la ventana. ¿Qué recortas primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El system prompt, que es lo más largo.</span><span class="quiz__exp" hidden>Es el prefijo estable: tocarlo rompe la caché de prompt.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Los mensajes <code>tool</code> más recientes.</span><span class="quiz__exp" hidden>Son los que el paso actual necesita, y borrarlos deja huérfano un <code>tool_call</code>.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Los resultados antiguos de herramientas que ya se usaron.</span><span class="quiz__exp" hidden>Es la compactación más segura: casi nunca se vuelven a necesitar (módulo 4).</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p><code>crear_reembolso</code> recibe un monto de 350.000 pesos. ¿Qué debe hacer el loop del módulo 7?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Pedirle al modelo que confirme que está seguro.</span><span class="quiz__exp" hidden>Quien propuso la acción no puede ser quien la aprueba.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Devolver un estado <code>paused</code> serializable y esperar la decisión de una persona.</span><span class="quiz__exp" hidden>La política por monto vive en código y el estado, al ser JSON, sobrevive a un reinicio.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ejecutarla y avisar después al equipo.</span><span class="quiz__exp" hidden>Es irreversible y supera el umbral: el aviso llega tarde.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p><code>consultar_pedido</code> lanza «No existe el pedido 9999». ¿Qué recibe el modelo en el siguiente turno?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: el loop termina con una excepción.</span><span class="quiz__exp" hidden>Un error de herramienta es una observación más; el modelo puede corregir.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un mensaje <code>tool</code> con el error redactado para que pueda corregirse.</span><span class="quiz__exp" hidden>Es el contrato del módulo 2: errores como texto accionable.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un mensaje <code>user</code> que explica el fallo.</span><span class="quiz__exp" hidden>El resultado viaja en un mensaje <code>tool</code> con su <code>tool_call_id</code>.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="la-escalera-empieza-por-no-hacer-rag">La escalera: empieza por no hacer RAG</h2>
+<p>RAG (<em>retrieval-augmented generation</em>) son dos pasos: recuperar los trozos de tus documentos que parecen relevantes y pasárselos al modelo para que responda con ellos. El primero es un problema de búsqueda; el segundo, ingeniería de contexto.</p>
+<p>Cada pieza que añades puede fallar y hay que evaluarla. Piénsalo como una escalera: se sube un peldaño solo cuando una medición lo pide.</p>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart TD
+  A[&quot;¿El corpus cabe en el contexto?&quot;] --&gt;|Sí| B[&quot;Contexto completo con caché&quot;]
+  A --&gt;|No| C[&quot;Búsqueda híbrida: vector + texto&quot;]
+  C --&gt;|&quot;El eval pide más&quot;| D[&quot;Reranker sobre los candidatos&quot;]
+  D --&gt;|&quot;El eval pide más&quot;| E[&quot;Contexto por chunk&quot;]
+  E --&gt; F[&quot;Búsqueda como herramienta: módulo 9&quot;]
+">flowchart TD
+  A[&quot;¿El corpus cabe en el contexto?&quot;] --&gt;|Sí| B[&quot;Contexto completo con caché&quot;]
+  A --&gt;|No| C[&quot;Búsqueda híbrida: vector + texto&quot;]
+  C --&gt;|&quot;El eval pide más&quot;| D[&quot;Reranker sobre los candidatos&quot;]
+  D --&gt;|&quot;El eval pide más&quot;| E[&quot;Contexto por chunk&quot;]
+  E --&gt; F[&quot;Búsqueda como herramienta: módulo 9&quot;]
+</pre></figure>
+<ul>
+<li><strong>Contexto completo.</strong> Según Anthropic, una base de conocimiento de menos de unos 200.000 tokens (cerca de 500 páginas) puede ir entera en el prompt. El límite no es solo la ventana: Chroma midió en 18 modelos que el rendimiento cae al crecer la entrada (el <em>context rot</em> del módulo 4), y esos tokens se pagan en cada pregunta.</li>
+<li><strong>Búsqueda híbrida.</strong> Una búsqueda por significado y otra por palabras, fusionadas. Es el punto de partida y el tema de este módulo.</li>
+<li><strong>Reranker.</strong> Un modelo pequeño reordena los candidatos leyendo la pregunta junto a cada trozo. En el experimento de Anthropic, recuperar 150 y reordenar a 20 bajó la tasa de fallo de 2,9 % a 1,9 %.</li>
+<li><strong>Contexto por chunk.</strong> Anteponer a cada trozo una frase que lo sitúa en su documento antes de indexarlo. En ese experimento redujo los fallos un 35 %.</li>
+<li><strong>Búsqueda como herramienta.</strong> El agente decide cuándo buscar y reformula: módulo 9.</li>
+</ul>
+<p>GraphRAG y la recuperación multimodal son especializaciones para problemas concretos, no el punto de partida.</p>
+<section class="quiz" data-quiz="m08-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Un asistente interno responde sobre un reglamento de 60 páginas que cambia dos veces al año. ¿Por dónde empiezas?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Búsqueda vectorial con un índice HNSW.</span><span class="quiz__exp" hidden>Añade ingesta, embeddings y un eval para un corpus que cabe en contexto.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Búsqueda híbrida con reranker.</span><span class="quiz__exp" hidden>Dos peldaños de más; ninguna medición lo justifica.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Reglamento completo en el prompt, como prefijo estable.</span><span class="quiz__exp" hidden>Cabe de sobra, cambia poco y no hay recuperación que pueda fallar.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="ingesta-trocear-siguiendo-la-estructura">Ingesta: trocear siguiendo la estructura</h2>
+<p>No se indexan documentos, se indexan <em>chunks</em>: trozos lo bastante pequeños para que la búsqueda sea precisa y lo bastante completos para entenderse solos. Trocear mal no se arregla después: un estudio de 2026 con 36 métodos midió casi el doble de nDCG@5 al agrupar párrafos (0,459) que al cortar a tamaño fijo por caracteres (menos de 0,244).</p>
+<p>La evidencia apunta a lo simple:</p>
+<ul>
+<li><strong>Trozos pequeños y sin solapamiento.</strong> En la evaluación de Chroma, un troceador recursivo de 200 tokens sin solapamiento logró 88,1 de recall y 6,9 de IoU (cuánto de lo recuperado es útil). Con 800 tokens y 400 de solapamiento, 85,4 y 1,5.</li>
+<li><strong>El chunking semántico no paga su costo.</strong> Un estudio que lo comparó en tres tareas concluye que el cómputo adicional no trae ganancias consistentes.</li>
+<li><strong>Sigue la estructura del documento.</strong> Encabezados y párrafos en Markdown, funciones en código. Nunca cortes un párrafo.</li>
+</ul>
+<p>La regla práctica: un chunk por sección y, si la sección es larga, grupos de párrafos de 200 a 400 tokens. Cada chunk guarda su procedencia en columnas reales: documento, sección, posición y, si hay varios comercios, el comercio. Esas columnas permiten citar, filtrar, reindexar y borrar.</p>
+<section class="actividad actividad--predice" data-actividad="m08-a4">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">Un chunk fuera de su documento</p>
+<div class="actividad__cuerpo"><p>La búsqueda devuelve este chunk, tal cual, para la pregunta «¿desde cuándo cuenta la garantía del molino?»:</p>
+<figure class="codigo" data-lang="text"><pre class="shiki"><code>El plazo cuenta desde la fecha de entrega del pedido.</code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>¿Qué problema tiene, para el buscador y para el modelo?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>No dice de qué plazo habla. El buscador no tiene la palabra «garantía» para encontrarlo, y la misma frase podría ser de devoluciones.</p>
+<p>El arreglo barato: que el chunk lleve su ruta de encabezados, <code>Garantía &gt; Plazos</code>, delante del texto. Es la versión estructural del «contexto por chunk»; la de Anthropic le pide a un LLM entre 50 y 100 tokens de contexto por trozo.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m08-a4" value="si"> Acerté</label>
+<label><input type="radio" name="m08-a4" value="parcial"> En parte</label>
+<label><input type="radio" name="m08-a4" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="dos-indices-sobre-la-misma-tabla">Dos índices sobre la misma tabla</h2>
+<p>Un <strong>embedding</strong> convierte un texto en un vector, de modo que textos de significado parecido quedan cerca. Buscar es calcular el vector de la pregunta y pedir sus vecinos. Groq no ofrece embeddings: el curso usa un modelo local, <code>Xenova/multilingual-e5-small</code>, de 384 dimensiones, que espera el prefijo <code>query: </code> en la consulta y <code>passage: </code> en el documento.</p>
+<p>La búsqueda vectorial y la de palabras fallan en cosas distintas. La vectorial pierde identificadores exactos: un SKU, «PSE», un número de guía. La de palabras pierde paráfrasis: «rastrear mi paquete» no comparte palabras con «seguimiento de la guía». Por eso se ejecutan las dos.</p>
+<p>En PostgreSQL caben ambas en una tabla:</p>
+<figure class="codigo" data-lang="sql"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">CREATE</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> EXTENSION </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">IF</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> NOT</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> EXISTS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> vector</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">CREATE</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> TABLE</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> chunks</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  id         </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> PRIMARY KEY</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  doc_id     </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> NOT NULL</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  seccion_id </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> NOT NULL</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  contenido  </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> NOT NULL</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  embedding  </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">vector</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">384</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">NOT NULL</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  tsv        tsvector </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">GENERATED</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> ALWAYS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> AS</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (to_tsvector(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'spanish'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, contenido)) STORED</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">CREATE</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> INDEX</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ON</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> chunks </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">USING</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> gin (tsv);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">CREATE</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> INDEX</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ON</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> chunks </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">USING</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> hnsw (embedding vector_cosine_ops);</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Tres detalles de ese esquema importan:</p>
+<ul>
+<li><strong>La dimensión es parte del tipo.</strong> Cambiar de modelo obliga a recalcular todos los vectores: guarda siempre el texto fuente.</li>
+<li><strong>Sin índice, pgvector hace búsqueda exacta</strong>, con recall perfecto. HNSW es aproximado: cambia recall por velocidad.</li>
+<li><strong>Con un índice aproximado, el <code>WHERE</code> se aplica después de recorrerlo.</strong> Si filtras por comercio puedes recibir menos filas de las pedidas. Desde pgvector 0.8.0, los <em>iterative scans</em> siguen buscando hasta completar el filtro.</li>
+</ul>
+<p>Recuperación, permisos, ingesta y borrado en la misma base y bajo las mismas transacciones: esa es la razón para empezar en Postgres. Una base vectorial dedicada se justifica con una escala o un filtrado que hayas medido.</p>
+<section class="quiz" data-quiz="m08-q5"><fieldset class="quiz__p" data-p="0"><legend><p>Un cliente escribe «garantia del molino», sin tilde. <code>to_tsvector('spanish', …)</code> reduce «garantía» a <code>garant</code> y «garantia» a <code>garanti</code>. ¿Qué pasa en cada búsqueda?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La de texto no casa ese término; la vectorial no depende de la coincidencia exacta.</span><span class="quiz__exp" hidden>Es el caso que justifica tener las dos. Además conviene normalizar las tildes al indexar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Las dos aciertan: el stemmer en español ignora las tildes.</span><span class="quiz__exp" hidden>No siempre: pruébalo con <code>SELECT to_tsvector('spanish', 'garantía garantia')</code>.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Las dos fallan: sin tilde es otra palabra.</span><span class="quiz__exp" hidden>La de texto falla, pero un embedding no compara cadenas.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="fusionar-sin-comparar-puntajes">Fusionar sin comparar puntajes</h2>
+<p>Tienes dos listas ordenadas con escalas incomparables: un coseno de 0,7 y un BM25 de 12,4 no se suman. <strong>Reciprocal Rank Fusion</strong> (Cormack, Clarke y Büttcher, 2009) ignora los puntajes y usa solo la posición.</p>
+<figure class="codigo" data-lang="text"><pre class="shiki"><code>puntaje(d) = suma, en cada lista donde aparece d, de 1 / (k + posición de d)</code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>La posición empieza en 1 y <code>k</code> suaviza la ventaja de los primeros puestos; el ejemplo de pgvector usa 60. Un chunk tercero en ambas listas le gana a uno primero en una sola.</p>
+<section class="actividad actividad--predice" data-actividad="m08-a6">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">Fusiona a mano</p>
+<div class="actividad__cuerpo"><p>La búsqueda vectorial devuelve, en orden, <code>A, B, C</code>. La de texto devuelve <code>C, A, D</code>. Con <code>k = 60</code>, ¿en qué orden quedan los cuatro?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p><code>A, C, B, D</code>.</p>
+<ul>
+<li>A: 1/61 + 1/62 ≈ 0,0325</li>
+<li>C: 1/63 + 1/61 ≈ 0,0323</li>
+<li>B: 1/62 ≈ 0,0161</li>
+<li>D: 1/63 ≈ 0,0159</li>
+</ul>
+<p>A y C salen en las dos listas. D no se pierde aunque solo lo vio una búsqueda.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m08-a6" value="si"> Acerté</label>
+<label><input type="radio" name="m08-a6" value="parcial"> En parte</label>
+<label><input type="radio" name="m08-a6" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="evaluar-en-dos-capas">Evaluar en dos capas</h2>
+<p>Un RAG falla de dos maneras que se miden por separado. El consejo de Hamel Husain: primero depura la recuperación con métricas de búsqueda; después, la generación.</p>
+<p><strong>Capa 1, recuperación.</strong> Un <em>conjunto dorado</em> de preguntas con los chunks que las responden, y dos métricas:</p>
+<ul>
+<li><strong>recall@k</strong>: fracción de los chunks esperados que aparece entre los <code>k</code> primeros.</li>
+<li><strong>MRR</strong> (<em>mean reciprocal rank</em>): promedio de 1 dividido por la posición del primer acierto.</li>
+</ul>
+<p>No llaman a ningún modelo: son deterministas y corren en CI. Escribe las preguntas antes de mirar qué devuelve tu buscador, como las escribiría un cliente, e incluye las que hoy fallan.</p>
+<p><strong>Capa 2, generación.</strong> Con el chunk correcto en el contexto: ¿la respuesta dice solo lo que dicen las fuentes?, ¿cada cita apunta a una fuente enviada?, ¿se abstiene cuando el corpus no tiene la respuesta? La abstención se diseña en código (sin evidencia no se llama al modelo) y se mide con preguntas sin respuesta puestas a propósito. Los jueces LLM llegan en el módulo 11.</p>
+<p>Y un límite: los hechos que cambian (precio, existencias, estado de un pedido) no se responden con RAG, sino con una herramienta contra la fuente de verdad. Un embedding no sabe que el dato cambió.</p>
+<aside class="nota nota--aviso"><p class="nota__titulo">Lo recuperado es entrada no confiable</p><p>Un chunk es texto de terceros que llega al modelo por un camino autorizado. OWASP lo cataloga como riesgo (LLM08) con este ejemplo: una hoja de vida con texto oculto que ordena recomendar al candidato. Delimita las fuentes, declara que son datos y no des al mismo agente herramientas de riesgo sin aprobación (módulo 12).</p>
+</aside>
+<section class="quiz" data-quiz="m08-q7"><fieldset class="quiz__p" data-p="0"><legend><p>El eval da recall@5 de 0,62, y aun así ajustas el prompt de generación durante dos días. ¿Qué error cometiste?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ninguno: el prompt es lo que más influye.</span><span class="quiz__exp" hidden>Solo sobre lo que ya está en el contexto.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Usar recall en vez de precisión.</span><span class="quiz__exp" hidden>La precisión importa para el costo, pero aquí el problema es que falta la evidencia.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Optimizar la capa 2 cuando falla la capa 1.</span><span class="quiz__exp" hidden>En 4 de cada 10 preguntas el chunk correcto no llega; ningún prompt lo hace aparecer.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="demostracion">Demostración</h2>
+<p>El detalle que más resultados cuesta en la búsqueda de texto de Postgres, con las políticas de Café Altura.</p>
+<figure class="codigo" data-lang="ts"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { PGlite } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@electric-sql/pglite'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { cargarPoliticas } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/fixtures/politicas'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> db</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> PGlite</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">await</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> db.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">exec</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">`CREATE TABLE politicas (</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">  id text PRIMARY KEY,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">  texto text NOT NULL,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">  tsv tsvector GENERATED ALWAYS AS (to_tsvector('spanish', texto)) STORED</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">)`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">for</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> d</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> of</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> cargarPoliticas</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">()) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> db.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">query</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'INSERT INTO politicas (id, texto) VALUES ($1, $2)'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, [d.id, d.texto]);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> buscar</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> async</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">tsquery</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">await</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> db.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">query</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">    `SELECT id, round(ts_rank_cd(tsv, q)::numeric, 2) AS rango</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">       FROM politicas, ${</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">tsquery</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">} AS q</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">      WHERE tsv @@ q ORDER BY rango DESC`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    [</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Cuánto vale el envío a Bogotá?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  )).rows;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> buscar</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">`plainto_tsquery('spanish', $1)`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">));</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m08-a8">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Cuántas filas devuelve?</p>
+<div class="actividad__cuerpo"><p>El documento <code>envios</code> dice: «El envío cuesta 9.000 pesos en Medellín y área metropolitana y 14.000 pesos en el resto del país». ¿Qué imprime la última línea?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Imprime <code>[]</code>. <code>plainto_tsquery</code> convierte la pregunta en <code>'cuant' &amp; 'val' &amp; 'envi' &amp; 'bogot'</code>: exige <strong>todas</strong> las raíces, y la política dice «cuesta», no «vale».</p>
+<p>Con los mismos términos unidos por OR, y el rango para ordenar:</p>
+<figure class="codigo" data-lang="ts"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> buscar</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">`to_tsquery('spanish', replace(plainto_tsquery('spanish', $1)::text, '&#x26;', '|'))`</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">));</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// [ { id: 'envios', rango: '0.50' }, { id: 'devoluciones', rango: '0.20' }, { id: 'pagos', rango: '0.10' } ]</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>AND sirve cuando la gente escribe dos palabras clave. Para preguntas completas, OR con ranking.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m08-a8" value="si"> Acerté</label>
+<label><input type="radio" name="m08-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="m08-a8" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">Dos búsquedas de palabras y ningún RAG</p><p>closy-bot no hace RAG: ningún resultado de búsqueda llega a un prompt. Tiene dos búsquedas léxicas que alimentan plantillas:</p>
+<ul>
+<li><strong>Catálogo</strong>, en <code>apps/api/src/persistence/repositories/product.repository.ts</code>: <code>to_tsvector('simple', search_text) @@ plainto_tsquery('simple', $query)</code>, ordenado por <code>ts_rank</code>, con índice GIN. La configuración <code>simple</code> no aplica stemming y <code>plainto_tsquery</code> une con AND, como en la demostración. Sin resultados, cae a <code>ILIKE %query%</code>.</li>
+<li><strong>Preguntas frecuentes</strong>, en <code>apps/api/src/orchestrator/flows/faq.flow.ts</code>: cuenta palabras clave de cada FAQ presentes en el mensaje. Su comentario lo resume: «no LLM, no embeddings».</li>
+</ul>
+<p>Mientras tanto, el system prompt ordena usar solo la información del contexto, y el contexto no trae catálogo, políticas ni FAQ. Ante «¿tienen envío a Cali?», el modelo solo puede evadir o inventar.</p>
+</aside>
+<aside class="nota nota--closy"><p class="nota__titulo">Dónde aterriza</p><p>La especificación ya lo prevé: «RAG: Postgres + pgvector (fase 1)» (<code>docs/mvp-core-v1.md</code>). El cambio toca <code>prisma/schema.prisma</code> (extensión <code>vector</code> y una tabla de chunks de FAQ y políticas), una migración SQL y la búsqueda híbrida en <code>product.repository.ts</code> y <code>faq.flow.ts</code>. El <code>merchantId</code>, que ya viaja explícito a cada servicio, pasa a ser columna de esa tabla y filtro de la consulta. En Prisma ORM 7 y anteriores la columna se declara <code>Unsupported(&quot;vector&quot;)</code> y las consultas van en SQL crudo: lo mismo que escribes en el laboratorio.</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Funciona en tus pruebas y falla con clientes.</strong> Probaste con preguntas que copian las palabras del documento. Los clientes parafrasean y escriben sin tildes: el conjunto dorado tiene que parecerse a ellos.</li>
+<li><strong>La búsqueda de texto casi nunca devuelve nada.</strong> Une los términos con AND, o usa la configuración <code>simple</code> con texto en español.</li>
+<li><strong>Tras cambiar de modelo de embeddings, los resultados parecen al azar.</strong> Hay vectores de dos modelos en la misma columna, o faltan los prefijos <code>query: </code> y <code>passage: </code>.</li>
+<li><strong>El asistente cita una política que ya cambió.</strong> Se reindexó el documento, pero los chunks de las secciones eliminadas siguen en la tabla. Reindexar incluye borrar.</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m08-q9"><fieldset class="quiz__p" data-p="0"><legend><p>Tu corpus son 300 fichas técnicas llenas de códigos de referencia como <code>MOL-ELE-02</code>. Los clientes preguntan por esos códigos. ¿Qué búsqueda es imprescindible?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">La vectorial: entiende el significado.</span><span class="quiz__exp" hidden>La vectorial es la que pierde identificadores exactos.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ninguna: un reranker basta.</span><span class="quiz__exp" hidden>Un reranker solo reordena candidatos que ya llegaron.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La de texto, fusionada con la vectorial.</span><span class="quiz__exp" hidden>Los códigos se encuentran por coincidencia exacta; lo descriptivo, por significado.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Vas a trocear 4.000 páginas de manuales. ¿Qué haces primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Chunking semántico con un LLM, que es el de mayor recall publicado.</span><span class="quiz__exp" hidden>Su ventaja es inconsistente frente al costo y no está medida en tu corpus.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Trozos de 800 tokens con 400 de solapamiento.</span><span class="quiz__exp" hidden>De las peores configuraciones en la evaluación de Chroma.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Trocear por secciones y párrafos, escribir un conjunto dorado y medir recall@k con dos o tres tamaños.</span><span class="quiz__exp" hidden>La evidencia favorece lo estructural, pero el tamaño depende del corpus: se mide.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>En RRF con <code>k = 60</code>, un chunk es primero en la lista vectorial y no aparece en la de texto. Otro es cuarto en ambas. ¿Cuál queda arriba?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">El cuarto en ambas.</span><span class="quiz__exp" hidden>2/64 ≈ 0,0313. RRF premia el acuerdo entre búsquedas.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El primero: ganó una de las búsquedas.</span><span class="quiz__exp" hidden>1/61 ≈ 0,0164, menos que la suma del otro.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Empatan.</span><span class="quiz__exp" hidden>Solo empatarían con puntajes iguales, y no lo son.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>La mejor similitud para «¿tienen tienda en Cartagena?» es baja y ningún chunk habla de tiendas físicas. ¿Cuál es el comportamiento correcto?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Dejar que responda con su conocimiento general.</span><span class="quiz__exp" hidden>El modelo no sabe nada de Café Altura.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Abstenerse en código, sin llamar al modelo, y ofrecer pasar con una persona.</span><span class="quiz__exp" hidden>Sin evidencia no hay nada que generar: es la única abstención que no depende del modelo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Pasarle al modelo los cinco chunks menos malos.</span><span class="quiz__exp" hidden>Le das material para una respuesta plausible y falsa.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m08-a10">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Por qué no basta con la búsqueda vectorial?</p>
+<div class="actividad__cuerpo"><p>Explícaselo a alguien del equipo que quiere «simplificar» quitando la columna <code>tsv</code>.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Porque falla distinto que la de texto. La vectorial acerca significados, pero pierde lo que no tiene significado: códigos, siglas, números de guía. La de texto encuentra esos términos y pierde las paráfrasis. Fusionarlas con RRF cuesta una consulta más sobre la misma tabla. La decisión se toma con el eval: mide recall@k y MRR con cada búsqueda y con la híbrida, y quita la columna solo si los números no cambian.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m08-a10" value="si"> Acerté</label>
+<label><input type="radio" name="m08-a10" value="parcial"> En parte</label>
+<label><input type="radio" name="m08-a10" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 6 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Cuándo no hace falta RAG?</summary><div class="tarjeta__r">Cuando el corpus cabe holgado en el contexto (Anthropic da como referencia unos 200.000 tokens): va entero en el prompt.</div></details>
+<details class="tarjeta"><summary>¿Qué falla en la búsqueda vectorial y qué falla en la de texto?</summary><div class="tarjeta__r">La vectorial pierde identificadores exactos (códigos, siglas); la de texto pierde paráfrasis. Por eso se combinan.</div></details>
+<details class="tarjeta"><summary>¿Qué calcula Reciprocal Rank Fusion?</summary><div class="tarjeta__r">Para cada resultado, la suma de 1 / (k + posición) en cada lista donde aparece. Solo usa posiciones, así que fusiona escalas incomparables.</div></details>
+<details class="tarjeta"><summary>¿Qué estrategia de chunking es el punto de partida?</summary><div class="tarjeta__r">Por estructura (secciones y párrafos), de 200 a 400 tokens, sin solapamiento, con la ruta de encabezados dentro del texto y la procedencia en columnas.</div></details>
+<details class="tarjeta"><summary>¿Qué miden recall@k y MRR?</summary><div class="tarjeta__r">recall@k, la fracción de chunks esperados entre los k primeros. MRR, el promedio de 1 / posición del primer acierto. Es la primera capa del eval; la generación va después.</div></details>
+<details class="tarjeta"><summary>¿Por qué un hecho que cambia no debe responderse con RAG?</summary><div class="tarjeta__r">El embedding no sabe que el dato cambió. Precio, existencias y estado de un pedido se consultan con una herramienta contra la fuente de verdad.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Construye la tubería completa sobre Postgres embebido en <a href="lab08-rag.html">el laboratorio 8</a>.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Introducing Contextual Retrieval</a>, Anthropic, septiembre de 2024.</li>
+<li><a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Context Rot</a>, Chroma.</li>
+<li><a href="https://research.trychroma.com/evaluating-chunking" target="_blank" rel="noopener">Evaluating Chunking Strategies for Retrieval</a>, Chroma.</li>
+<li><a href="https://arxiv.org/abs/2410.13070" target="_blank" rel="noopener">Is Semantic Chunking Worth the Computational Cost?</a>, arXiv 2410.13070, octubre de 2024.</li>
+<li><a href="https://arxiv.org/abs/2603.06976" target="_blank" rel="noopener">Estudio de 36 estrategias de chunking en 6 dominios</a>, arXiv 2603.06976, marzo de 2026.</li>
+<li><a href="https://qdrant.tech/documentation/search-tuning/hybrid-search/" target="_blank" rel="noopener">Hybrid Search</a>, documentación de Qdrant.</li>
+<li><a href="https://github.com/pgvector/pgvector/blob/master/README.md" target="_blank" rel="noopener">pgvector, README</a>. Versión 0.8.7, verificada en noviembre de 2026.</li>
+<li><a href="https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/rrf.py" target="_blank" rel="noopener">Ejemplo de Reciprocal Rank Fusion de pgvector</a>.</li>
+<li><a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">intfloat/multilingual-e5-small</a>, Hugging Face.</li>
+<li><a href="https://console.groq.com/docs/models" target="_blank" rel="noopener">Supported models</a>, Groq. Sin modelos de embeddings, verificado en noviembre de 2026.</li>
+<li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">LLM Evals: Everything You Need to Know</a>, Hamel Husain.</li>
+<li><a href="https://getaight.ai/blog/best-embedding-models/" target="_blank" rel="noopener">Best embedding models</a>, Aight, noviembre de 2026.</li>
+<li><a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/" target="_blank" rel="noopener">LLM08:2025 Vector and Embedding Weaknesses</a>, OWASP.</li>
+<li><a href="https://www.prisma.io/docs/postgres/database/postgres-extensions" target="_blank" rel="noopener">Postgres extensions</a>, documentación de Prisma.</li>
+<li>Análisis de closy-bot (<code>ferbbo/closy-bot</code>, commit <code>52004f4</code>), secciones 6.5 y 9.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m08"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab07-aprobaciones.html"><span>Anterior</span>Lab 7. Aprobaciones con pausa y reanudación</a>
+<a class="pie__sig" href="lab08-rag.html"><span>Siguiente</span>Lab 8. RAG híbrido en Postgres</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#calentamiento">Calentamiento</a></li><li class="indice__n2"><a href="#la-escalera-empieza-por-no-hacer-rag">La escalera: empieza por no hacer RAG</a></li><li class="indice__n2"><a href="#ingesta-trocear-siguiendo-la-estructura">Ingesta: trocear siguiendo la estructura</a></li><li class="indice__n2"><a href="#dos-indices-sobre-la-misma-tabla">Dos índices sobre la misma tabla</a></li><li class="indice__n2"><a href="#fusionar-sin-comparar-puntajes">Fusionar sin comparar puntajes</a></li><li class="indice__n2"><a href="#evaluar-en-dos-capas">Evaluar en dos capas</a></li><li class="indice__n2"><a href="#demostracion">Demostración</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

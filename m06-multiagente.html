@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orquestador, subagentes y handoffs | Agentes con código</title>
+<meta name="description" content="Cuándo conviene repartir el trabajo entre varios agentes, cómo se delega con contexto aislado y en qué se diferencia de transferir el control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m06" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m06"><a href="m06-multiagente.html" aria-current="page"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 6</p>
+<h1>Orquestador, subagentes y handoffs</h1>
+<p class="cabecera__resumen">Cuándo conviene repartir el trabajo entre varios agentes, cómo se delega con contexto aislado y en qué se diferencia de transferir el control.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>2 h</dd></div><div><dt>Dificultad</dt><dd>Difícil</dd></div><div><dt>Antes</dt><dd><a href="m03-loop-del-agente.html">Módulo 3</a>, <a href="m04-contexto.html">Módulo 4</a>, <a href="m05-workflows.html">Módulo 5</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab06-orquestador.html">Lab 6. Orquestador con subagentes</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Distinguir un subagente usado como herramienta de un handoff por lo que pasa con el contexto y con el control</li><li>Decidir si una tarea justifica varios agentes a partir de la evidencia y de su costo en tokens</li><li>Redactar un encargo para un subagente con objetivo, formato de salida, herramientas y límites</li><li>Leer el ejemplo de handoffs de <code>openai-agents-js</code> y ubicar dónde se decide quién atiende</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m06-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">Una pregunta, tres consultas</p>
+<div class="actividad__cuerpo"><p>Laura escribe: «¿Cuándo llega mi pedido 4821, qué filtros le sirven a mi dripper V60 y cuántos días tengo para devolver un producto?».</p>
+<p>Tu agente del módulo 3 lo resuelve con tres herramientas, una tras otra, y en cada paso reenvía todo lo acumulado, incluida la política de devoluciones completa. Alguien propone «tres agentes especialistas que conversen entre sí». Antes de leer, decide: ¿partes el trabajo?, ¿qué ve cada parte?, ¿quién redacta la respuesta?, ¿en qué caso no lo partirías?</p>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Las tres consultas son de lectura y no dependen entre sí: se pueden encargar a la vez a tres subagentes, cada uno con una sola herramienta y sin el historial de la conversación. Cada uno devuelve dos líneas, no el documento que leyó. Uno solo, el orquestador, redacta la respuesta. Los especialistas no necesitan conversar entre sí.</p>
+<p>Pagas más tokens en total y ganas latencia y un contexto principal pequeño. No lo partirías si los pasos dependieran unos de otros o si escribieran: «cancela este pedido y reembolsa el otro» es trabajo para un solo agente que lo ve todo.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m06-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m06-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m06-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="calentamiento">Calentamiento</h2>
+<section class="quiz" data-quiz="m06-q2"><p class="quiz__titulo">Lo que ya viste</p><fieldset class="quiz__p" data-p="0"><legend><p>Las reglas de tu router dan <code>faq</code> 3 y <code>producto</code> 3, con un mínimo de 4. ¿Qué sigue?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Va directo a una persona</span><span class="quiz__exp" hidden>Eso ocurre solo si el clasificador tampoco decide.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">El clasificador LLM propone y su ruta pasa por lista blanca y umbral</span><span class="quiz__exp" hidden>Las reglas dudan: no hay mínimo ni margen.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Gana la primera ruta de la tabla</span><span class="quiz__exp" hidden>Un empate es ambigüedad, no una decisión.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Al compactar turnos viejos, ¿qué no puede pasarle a un par <code>tool_call</code>/<code>tool</code>?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Quedar a medias: la llamada sin su resultado, o al revés</span><span class="quiz__exp" hidden>Se resumen juntos o se conservan juntos.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Salir del prefijo estable</span><span class="quiz__exp" hidden>El prefijo son las instrucciones y los esquemas, no el historial.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ser resumido</span><span class="quiz__exp" hidden>Puede resumirse, si el par va completo.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>Tu agente llama la misma herramienta una y otra vez. ¿Qué lo detiene sin depender del modelo?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Una instrucción más firme en el system prompt</span><span class="quiz__exp" hidden>Ayuda, pero no garantiza nada.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Bajar la temperatura</span><span class="quiz__exp" hidden>No es una condición de parada.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">El tope de pasos o el presupuesto de tokens</span><span class="quiz__exp" hidden>Son condiciones de parada escritas en código.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="dos-formas-de-repartir-delegar-y-transferir">Dos formas de repartir: delegar y transferir</h2>
+<p>Hay dos maneras de poner a trabajar más de un agente, y se distinguen por lo que pasa con el control y con el contexto.</p>
+<p>En la primera, un agente <strong>orquestador</strong> llama a otros como si fueran herramientas: les pasa un encargo, espera el resultado y sigue. Nunca suelta la conversación. Los llamados son <strong>subagentes</strong>. En la segunda, el agente activo <strong>transfiere el control</strong> (<em>handoff</em>): otro agente toma la conversación y responde él. El primero deja de participar, salvo que le devuelvan el control.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Subagente como herramienta</th>
+<th>Handoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién responde al usuario</td>
+<td>El orquestador</td>
+<td>El último agente activo</td>
+</tr>
+<tr>
+<td>Qué ve quien recibe</td>
+<td>Solo el encargo</td>
+<td>La conversación</td>
+</tr>
+<tr>
+<td>Vuelve el control</td>
+<td>Siempre</td>
+<td>Solo con otra transferencia</td>
+</tr>
+<tr>
+<td>Sirve para</td>
+<td>Leer en paralelo y aislar contexto</td>
+<td>Conversaciones con etapas o dominios distintos</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagrama"><pre class="mermaid" data-fuente="sequenceDiagram
+  participant U as Usuario
+  participant O as Orquestador
+  participant A as Subagente de pedidos
+  participant B as Subagente de políticas
+  U-&gt;&gt;O: pregunta con dos partes
+  par a la vez
+    O-&gt;&gt;A: encargo 1
+    A--&gt;&gt;O: resumen
+  and
+    O-&gt;&gt;B: encargo 2
+    B--&gt;&gt;O: resumen
+  end
+  O-&gt;&gt;U: respuesta sintetizada
+">sequenceDiagram
+  participant U as Usuario
+  participant O as Orquestador
+  participant A as Subagente de pedidos
+  participant B as Subagente de políticas
+  U-&gt;&gt;O: pregunta con dos partes
+  par a la vez
+    O-&gt;&gt;A: encargo 1
+    A--&gt;&gt;O: resumen
+  and
+    O-&gt;&gt;B: encargo 2
+    B--&gt;&gt;O: resumen
+  end
+  O-&gt;&gt;U: respuesta sintetizada
+</pre></figure>
+<p>Las <strong>jerarquías</strong>, en las que un subagente orquesta a otros, repiten el primer patrón por niveles. Cada nivel añade un resumen intermedio, y lo que un resumen omite no llega arriba.</p>
+<section class="quiz" data-quiz="m06-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Una clienta empieza preguntando por un molino y termina tramitando una garantía, en una conversación de veinte mensajes. ¿Qué encaja mejor para la parte de garantías?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un handoff a un especialista en garantías</span><span class="quiz__exp" hidden>Necesita la conversación y va a responder varios turnos seguidos: debe quedarse con el control.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Tres subagentes en paralelo</span><span class="quiz__exp" hidden>No hay consultas independientes que repartir.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un subagente de garantías con un encargo</span><span class="quiz__exp" hidden>Tendrías que meter veinte mensajes en el encargo y repetirlo en cada turno.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="para-que-sirve-de-verdad-un-subagente">Para qué sirve de verdad un subagente</h2>
+<p>La guía del Claude Agent SDK da dos razones, y ninguna es «tener un equipo». La primera es paralelizar. La segunda es gestionar el contexto: cada subagente usa su propia ventana aislada y devuelve al orquestador solo la información relevante. Es el aislamiento que quedó anunciado en el <a href="m04-contexto.html">módulo 4</a>.</p>
+<p>La analogía para quien programa: un subagente es una llamada a función cuyo cuerpo es un loop. Tiene variables locales (su contexto), recibe argumentos (el encargo) y devuelve un valor (el resumen). Lo que ocurre dentro no contamina a quien llama.</p>
+<p>De ahí salen dos reglas de diseño:</p>
+<ul>
+<li><strong>Herramientas restringidas.</strong> Cada tipo de subagente recibe solo las que necesita. Uno de pedidos no cancela pedidos porque esa herramienta no está en su lista, no porque el prompt se lo pida.</li>
+<li><strong>Muchos leen, uno escribe.</strong> Leer en paralelo es seguro; escribir en paralelo no. En un experimento de Anthropic, con varios agentes escribiendo una misma página compartida sobrevivieron 41 de 57 datos, porque se sobrescribían. Con una página por agente sobrevivieron los 57.</li>
+</ul>
+<p>El mecanismo completo cabe en una herramienta cuyo <code>execute</code> corre otro loop:</p>
+<figure class="codigo" data-lang="ts"><figcaption>subagente.ts</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { z } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'zod'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { runAgent } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/agent'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { ScriptedModel, callTool, say } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/scripted'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { defineTool } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/tools'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { cargarPoliticas } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/fixtures/politicas'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> leerPolitica</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> defineTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  name: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'leer_politica'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  description: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Devuelve el texto completo de una política.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  input: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">object</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ tema: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">string</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">() }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  execute</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: ({ </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">tema</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> cargarPoliticas</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">find</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">((</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">d</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> d.id </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> tema)?.texto </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">??</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'No existe.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// El subagente: un loop completo, con su modelo, su prompt y una sola herramienta.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> lector</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ScriptedModel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  callTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'leer_politica'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, { tema: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'devoluciones'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Retracto: 10 días calendario desde la entrega.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// Para el agente principal, el subagente es una herramienta más.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> preguntarPolitica</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> defineTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  name: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'preguntar_politica'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  description: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Delega una pregunta sobre políticas a un subagente lector.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  input: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">object</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ pregunta: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">string</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">() }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  execute</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">async</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> ({ </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">pregunta</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> sub</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> runAgent</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ client: lector, system: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Lees políticas y respondes en una frase.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, input: pregunta, tools: [leerPolitica] });</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> sub.output;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> principal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ScriptedModel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  callTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'preguntar_politica'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, { pregunta: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Cuál es el plazo de retracto?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Tienes 10 días calendario desde la entrega.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">]);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> r</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> runAgent</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ client: principal, input: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Soy Laura. ¿Hasta cuándo puedo devolver el molino?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, tools: [preguntarPolitica] });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> contextoPrincipal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> JSON</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">stringify</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(r.messages);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> contextoLector</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> JSON</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">stringify</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(lector.calls.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">at</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">-</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">!</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.messages);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(r.messages.</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">length</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, contextoPrincipal.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">includes</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Derecho de retracto'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">), contextoLector.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">includes</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Derecho de retracto'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">));</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(contextoLector.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">includes</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Laura'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">));</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m06-a4">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué imprime?</p>
+<div class="actividad__cuerpo"><p>«Derecho de retracto» es un título que aparece en el texto de la política de devoluciones. Predice los cuatro valores.</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Imprime <code>4 false true</code> y luego <code>false</code>.</p>
+<p>El agente principal termina con 4 mensajes: la pregunta, su llamada a la herramienta, el resultado (una frase) y la respuesta. El texto de la política solo existió en el contexto del lector. Y el lector nunca supo que hablaba Laura: recibió la pregunta que le redactó el agente principal y nada más. Si el encargo no trae un dato, el subagente no lo tiene.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m06-a4" value="si"> Acerté</label>
+<label><input type="radio" name="m06-a4" value="parcial"> En parte</label>
+<label><input type="radio" name="m06-a4" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="cuando-ayuda-y-cuando-perjudica">Cuándo ayuda y cuándo perjudica</h2>
+<p><strong>A favor.</strong> En el sistema Research de Anthropic, un agente líder con Claude Opus 4 y subagentes con Claude Sonnet 4 superó en 90,2 % a un solo agente con Opus 4 en su evaluación interna de investigación, y paralelizar redujo el tiempo hasta en 90 % en consultas complejas. Sus autores dicen dónde rinde: tareas valiosas con mucha paralelización, información que no cabe en una ventana y muchas herramientas complejas.</p>
+<p><strong>En contra.</strong></p>
+<ul>
+<li><strong>Costo.</strong> En los datos de Anthropic, un agente usa unas 4 veces más tokens que un chat y un sistema multiagente unas 15 veces más. El uso de tokens explicó por sí solo el 80 % de la varianza del rendimiento en la evaluación BrowseComp, lo que sugiere que parte de la ventaja es gastar más.</li>
+<li><strong>Dependencias.</strong> El mismo artículo descarta los dominios donde todos los agentes necesitan el mismo contexto o dependen unos de otros, y pone de ejemplo la mayoría de las tareas de programación.</li>
+<li><strong>Decisiones en conflicto.</strong> Cognition, en «Don't build multi-agents» (junio de 2025), defiende compartir el contexto completo, trazas incluidas, y recuerda que cada acción lleva decisiones implícitas: agentes que deciden por separado producen piezas incompatibles. En 2026 matizó que sí funciona una clase más estrecha: varios agentes aportan y uno solo escribe.</li>
+<li><strong>Fallos propios.</strong> El estudio MAST (Cemri y otros, Berkeley, 2025) clasificó los fallos de sistemas multiagente en 14 modos y 3 categorías: especificación, desalineación entre agentes y verificación de la tarea.</li>
+</ul>
+<p>La síntesis, en orden de preferencia:</p>
+<ol>
+<li>Si un agente con buenas herramientas lo resuelve, no añadas agentes.</li>
+<li>Lectura paralelizable que no cabe en una ventana: orquestador con subagentes.</li>
+<li>Etapas o dominios distintos dentro de una conversación: handoffs, o el router del <a href="m05-workflows.html">módulo 5</a>.</li>
+<li>Nunca varios escritores sobre el mismo estado.</li>
+</ol>
+<p>Open Deep Research escribe la primera regla en el prompt de su supervisor («Bias towards single agent») y limita en código a 5 las unidades de investigación simultáneas. Lo recorres en su <a href="caso-open-deep-research.html">caso de estudio</a>.</p>
+<section class="quiz" data-quiz="m06-q5"><fieldset class="quiz__p" data-p="0"><legend><p>Tu agente de soporte resuelve casi todo en 3 o 4 pasos con cinco herramientas. Alguien propone dividirlo en un orquestador y cinco especialistas «para que sea más mantenible». ¿Qué respondes?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Que sí: un agente por herramienta es más limpio</span><span class="quiz__exp" hidden>Cada delegación añade llamadas y un resumen que puede perder información.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Que sí, pero con handoffs en lugar de subagentes</span><span class="quiz__exp" hidden>Cambia el mecanismo, no el motivo: sigue sin haber nada que repartir.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Que no: funciona con un agente, y dividir multiplica tokens sin un problema de contexto que resolver</span><span class="quiz__exp" hidden>La mantenibilidad se gana con herramientas y prompts bien organizados.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="como-se-le-encarga-trabajo-a-un-subagente">Cómo se le encarga trabajo a un subagente</h2>
+<p>El subagente no ve la conversación. Todo lo que sabe llega en el encargo, igual que los argumentos de una llamada remota. Anthropic lo aprendió con instrucciones cortas que producían trabajo duplicado y huecos, y lo resume así: cada subagente necesita un objetivo, un formato de salida, orientación sobre las herramientas y fuentes, y límites claros.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Mal</th>
+<th>Bien</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo</td>
+<td>«Revisa lo del pedido de la clienta»</td>
+<td>«Estado y fecha de entrega estimada del pedido 4821»</td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>(nada)</td>
+<td>«Una frase con estado y fecha»</td>
+</tr>
+<tr>
+<td>Límites</td>
+<td>(nada)</td>
+<td>«Máximo 3 pasos. Si el pedido no existe, dilo»</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los límites también van en código, porque un prompt no los garantiza. Los primeros agentes de Anthropic llegaron a lanzar 50 subagentes para consultas simples; lo corrigieron con reglas de escala en el prompt, por ejemplo un solo agente con 3 a 10 llamadas a herramientas para buscar un dato. En el laboratorio hay tres topes: subagentes por ejecución, pasos por subagente y tamaño del resumen. Cuando el orquestador se pasa, recibe un error que le dice cuántos le quedan.</p>
+<p>Dos decisiones más. El <strong>modelo por rol</strong>: el más capaz coordina y uno más barato lee, como en el sistema de Anthropic. Y el <strong>paralelismo</strong>, que vive en tu código: los modelos GPT-OSS de Groq no emiten varias llamadas a herramientas en un turno (verificado en noviembre de 2026), así que <code>delegar</code> recibe una lista de encargos y los lanza con <code>Promise.all</code>.</p>
+<section class="quiz" data-quiz="m06-q6"><fieldset class="quiz__p" data-p="0"><legend><p>El orquestador delega «averigua si le sirve» al subagente de catálogo. ¿Qué pasará?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Buscará a ciegas o preguntará qué producto, y gastará sus pasos</span><span class="quiz__exp" hidden>El encargo no se entiende solo. Faltan el producto y para qué debe servir.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El subagente consultará el historial para saber de qué producto se habla</span><span class="quiz__exp" hidden>No tiene historial: su contexto empieza en el encargo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El orquestador detectará el problema antes de delegar</span><span class="quiz__exp" hidden>Nada en el mecanismo lo impide; por eso el prompt del orquestador lo exige.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="lectura-guiada-handoffs-en-openai-agents-js">Lectura guiada: handoffs en <code>openai-agents-js</code></h2>
+<p>Abre <a href="https://github.com/openai/openai-agents-js/blob/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/examples/customer-service/index.ts" target="_blank" rel="noopener"><code>examples/customer-service/index.ts</code></a> en el commit <code>ccceb64</code> (SDK en la versión 0.22.0). Son 207 líneas. Léelo en este orden:</p>
+<ol>
+<li><strong>L72–L112, tres agentes.</strong> Cada uno tiene <code>handoffDescription</code> (lo que ven los demás), instrucciones y herramientas propias. El de triaje no tiene herramientas: solo <code>handoffs: [faqAgent, seatBookingAgent]</code>.</li>
+<li><strong>L115–L116, el regreso.</strong> <code>faqAgent.handoffs = [triageAgent]</code>: los especialistas solo pueden devolver el control al triaje. Es una estrella, no una malla.</li>
+<li><strong>L145–L196, el loop de conversación.</strong> Tras cada turno hace <code>inputItems = result.history</code> y <code>currentAgent = result.lastAgent</code>. El siguiente mensaje del usuario lo atiende el último especialista, con todo el historial.</li>
+<li><strong>El mecanismo, en el SDK.</strong> Un handoff es una herramienta llamada <code>transfer_to_&lt;agente&gt;</code> (<a href="https://github.com/openai/openai-agents-js/blob/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8/packages/agents-core/src/handoff.ts#L77-L81" target="_blank" rel="noopener"><code>handoff.ts</code>, L77–L81</a>). El prefijo que el ejemplo antepone a cada prompt, <code>RECOMMENDED_PROMPT_PREFIX</code>, se lo explica al modelo y le pide no mencionar las transferencias al usuario.</li>
+</ol>
+<p>Fíjate en dónde vive el control: en los prompts. «Si el cliente pregunta algo ajeno a la rutina, transfiere de vuelta al triaje» es una instrucción, no un <code>if</code>, y el ejemplo no configura ningún tope de transferencias. En el laboratorio ese tope va en código. Es el dominio de closy-bot resuelto al revés: allá un clasificador elige un flujo determinista; acá el modelo decide a quién pasarle la conversación.</p>
+<section class="actividad actividad--predice" data-actividad="m06-a7">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Quién atiende?</p>
+<div class="actividad__cuerpo"><p>El cliente pregunta por el wifi y lo atiende <code>FAQ Agent</code>. Después escribe «quiero cambiar mi asiento». Con lo que leíste en L115–L116 y L190–L196, ¿qué agente recibe ese mensaje y qué tiene que ocurrir para que lo atienda <code>Seat Booking Agent</code>?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Lo recibe <code>FAQ Agent</code>, porque <code>currentAgent</code> quedó en el último que atendió. Ese agente solo puede transferir al triaje, y el triaje transfiere a <code>Seat Booking Agent</code>: dos transferencias y al menos tres llamadas al modelo antes de la primera respuesta útil. Es el costo de la topología en estrella.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m06-a7" value="si"> Acerté</label>
+<label><input type="radio" name="m06-a7" value="parcial"> En parte</label>
+<label><input type="radio" name="m06-a7" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">Un orquestador que no es un LLM, y un handoff que es a una persona</p><p><code>ConversationOrchestrator</code> (<code>apps/api/src/orchestrator/conversation.orchestrator.ts</code>) es una clase con <code>if</code> y <code>switch</code>: ningún modelo descompone tareas ni delega. Su handoff transfiere a un humano. El código escala con el intent <code>HANDOFF</code> o, de forma automática, al tercer <code>UNKNOWN</code> consecutivo (L351–L386), y mientras <code>conversation.handoffActive</code> esté activo reenvía cada mensaje al comercio sin pasar por flujos ni por el LLM (L181–L199). La pregunta de diseño es la de este módulo: qué contexto recibe quien toma la conversación. closy-bot le arma un resumen con los últimos 3 mensajes, o con un LLM si <code>LLM_SUMMARY_ENABLED</code> está activo (<code>services/handoff.service.ts</code>).</p>
+</aside>
+<aside class="nota nota--closy"><p class="nota__titulo">El producto es un workflow; quien lo construye es multiagente</p><p>El repositorio define en <code>.github/agents/*.agent.md</code> agentes de Copilot para Architect, Planner, Builder y Reviewer, más subagentes de base de datos, pagos, pruebas y WhatsApp, con handoffs declarados y dos compuertas que aprueba una persona: «BRIEF GATE» y «VERIFICATION GATE» (<code>AGENTS.md</code>). Encaja con la evidencia: desarrollar es trabajo de mucha lectura y alto valor, con un humano en el circuito; atender mensajes transaccionales pide un camino fijo.</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>El orquestador hace el trabajo él mismo.</strong> Síntoma: su contexto crece con resultados crudos. Causa: también le diste las herramientas de la tienda.</li>
+<li><strong>Vuelve la transcripción, no el resumen.</strong> Síntoma: los tokens del orquestador se disparan tras delegar. Causa: la herramienta devuelve los mensajes del subagente o no acota la respuesta.</li>
+<li><strong>Encargos que dependen de la conversación.</strong> Síntoma: el subagente pregunta «¿qué pedido?» o inventa uno. Causa: el objetivo no trae los datos.</li>
+<li><strong>Transferencias en ping-pong.</strong> Síntoma: triaje y especialista se pasan la conversación sin responder. Causa: el control vive solo en los prompts, sin tope en código.</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m06-q8"><p class="quiz__titulo">Comprueba lo aprendido</p><fieldset class="quiz__p" data-p="0"><legend><p>Dos subagentes deben actualizar la dirección y la fecha de entrega del mismo pedido. ¿Cómo lo organizas?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un solo agente escribe; los demás, como mucho, leen</span><span class="quiz__exp" hidden>Muchos leen, uno escribe.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">En paralelo, cada uno con la herramienta de escritura</span><span class="quiz__exp" hidden>Dos escritores sobre el mismo estado toman decisiones que pueden chocar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Con handoffs entre los dos</span><span class="quiz__exp" hidden>Sigue habiendo dos escritores.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Según los datos de Anthropic, ¿qué le cuesta un sistema multiagente a tu presupuesto frente a un chat?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Unas 15 veces más tokens</span><span class="quiz__exp" hidden>Por eso la tarea debe valer lo suficiente para pagarlo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Más o menos lo mismo, si los subagentes usan modelos baratos</span><span class="quiz__exp" hidden>El modelo abarata el token, no la cantidad.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Unas 4 veces más tokens</span><span class="quiz__exp" hidden>Esa es la cifra de un solo agente.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>En un handoff, ¿qué cambia y qué se conserva al pasar de triaje al especialista?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">No cambia nada: es el mismo agente con otro nombre</span><span class="quiz__exp" hidden>Cambian sus instrucciones y lo que puede hacer.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Cambian el system prompt y las herramientas; se conserva el historial</span><span class="quiz__exp" hidden>Por eso el especialista puede seguir la conversación donde iba.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Cambia todo: el especialista empieza con contexto limpio</span><span class="quiz__exp" hidden>Eso describe a un subagente.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>Tu <code>delegar</code> admite 4 subagentes por ejecución y el modelo pide 6 en una llamada. ¿Qué conviene devolver?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Lanzar una excepción que termine la ejecución</span><span class="quiz__exp" hidden>Pierdes el trabajo ya hecho por un error recuperable.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ejecutar los 4 primeros en silencio</span><span class="quiz__exp" hidden>El orquestador creerá que los 6 corrieron.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un error que diga cuántos quedan y pida agrupar o priorizar</span><span class="quiz__exp" hidden>Es una observación accionable: el modelo puede corregir en el siguiente paso.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m06-a9">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">Subagente o handoff</p>
+<div class="actividad__cuerpo"><p>Explícale a alguien de tu equipo, en cuatro o cinco frases, la diferencia entre delegar en un subagente y hacer un handoff, y da un caso de Café Altura para cada uno.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Delegar es llamar a una función: el orquestador conserva la conversación y el subagente trabaja con un contexto limpio, que solo contiene el encargo, y devuelve un resumen. Sirve para lecturas independientes, como averiguar a la vez el estado de un pedido y lo que dice una política. Un handoff cambia quién atiende: el especialista hereda el historial, con otro system prompt y otras herramientas, y responde él los turnos siguientes. Sirve cuando la conversación entra en otra etapa, como pasar del triaje a un especialista en pedidos.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m06-a9" value="si"> Acerté</label>
+<label><input type="radio" name="m06-a9" value="parcial"> En parte</label>
+<label><input type="radio" name="m06-a9" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 6 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Qué diferencia a un subagente de un handoff?</summary><div class="tarjeta__r">El subagente recibe solo un encargo y devuelve el control con un resumen. En un handoff el receptor hereda la conversación y responde él.</div></details>
+<details class="tarjeta"><summary>¿Para qué dos cosas sirve un subagente?</summary><div class="tarjeta__r">Para paralelizar y para aislar contexto: explora en su ventana y devuelve solo lo relevante.</div></details>
+<details class="tarjeta"><summary>¿Qué significa «muchos leen, uno escribe»?</summary><div class="tarjeta__r">Leer en paralelo es seguro; las escrituras se dejan a un solo agente para que no haya decisiones en conflicto.</div></details>
+<details class="tarjeta"><summary>¿Qué cuatro cosas lleva un buen encargo?</summary><div class="tarjeta__r">Objetivo, formato de salida, orientación sobre herramientas y fuentes, y límites.</div></details>
+<details class="tarjeta"><summary>¿Cómo se implementa un handoff en el SDK de agentes de OpenAI?</summary><div class="tarjeta__r">Como una herramienta <code>transfer_to_&lt;agente&gt;</code>; al llamarla, el runner cambia el agente activo y sigue el loop.</div></details>
+<details class="tarjeta"><summary>¿Dónde vive el paralelismo de los subagentes?</summary><div class="tarjeta__r">En tu código, con <code>Promise.all</code> sobre una lista de encargos; no depende de que el modelo emita varias llamadas por turno.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Construye el orquestador, la herramienta <code>delegar</code> y un handoff en el <a href="lab06-orquestador.html">Lab 6. Orquestador con subagentes</a>.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a>, Anthropic, 13 de junio de 2025.</li>
+<li><a href="https://claude.com/blog/building-agents-with-the-claude-agent-sdk" target="_blank" rel="noopener">Building agents with the Claude Agent SDK</a>, Anthropic, 29 de septiembre de 2025.</li>
+<li><a href="https://www.anthropic.com/engineering/components-of-agent-memory" target="_blank" rel="noopener">The components of agent memory</a>, Anthropic, 6 de noviembre de 2026.</li>
+<li><a href="https://cognition.ai/blog/dont-build-multi-agents" target="_blank" rel="noopener">Don't build multi-agents</a>, Walden Yan, Cognition, junio de 2025, y <a href="https://cognition.ai/blog/multi-agents-working" target="_blank" rel="noopener">Multi-agents: what's actually working</a>, Cognition, abril de 2026.</li>
+<li><a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener">Why do multi-agent LLM systems fail?</a>, Cemri y otros, 2025 (taxonomía MAST).</li>
+<li><a href="https://github.com/openai/openai-agents-js/tree/ccceb64ff6ceb6d1d10b475d24c2ebeb7eb04ed8" target="_blank" rel="noopener">openai/openai-agents-js</a>, commit <code>ccceb64</code>: <code>examples/customer-service/index.ts</code>, <code>packages/agents-core/src/handoff.ts</code> y <code>extensions/handoffPrompt.ts</code>.</li>
+<li><a href="https://github.com/langchain-ai/open_deep_research/tree/1b7d2e80db9faa586165c60e09096dbbfd483a64" target="_blank" rel="noopener">langchain-ai/open_deep_research</a>, commit <code>1b7d2e8</code>: <code>prompts.py</code> y <code>configuration.py</code>.</li>
+<li><a href="https://console.groq.com/docs/tool-use/overview" target="_blank" rel="noopener">Tool use overview</a>, GroqCloud, consultado en noviembre de 2026.</li>
+<li>closy-bot (<code>ferbbo/closy-bot</code>), commit <code>52004f4</code> del 26 de febrero de 2026; ver el <a href="caso-closy-bot.html">caso de estudio</a>.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m06"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab05-workflows.html"><span>Anterior</span>Lab 5. Cuatro workflows sobre el mismo problema</a>
+<a class="pie__sig" href="lab06-orquestador.html"><span>Siguiente</span>Lab 6. Orquestador con subagentes</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#calentamiento">Calentamiento</a></li><li class="indice__n2"><a href="#dos-formas-de-repartir-delegar-y-transferir">Dos formas de repartir: delegar y transferir</a></li><li class="indice__n2"><a href="#para-que-sirve-de-verdad-un-subagente">Para qué sirve de verdad un subagente</a></li><li class="indice__n2"><a href="#cuando-ayuda-y-cuando-perjudica">Cuándo ayuda y cuándo perjudica</a></li><li class="indice__n2"><a href="#como-se-le-encarga-trabajo-a-un-subagente">Cómo se le encarga trabajo a un subagente</a></li><li class="indice__n2"><a href="#lectura-guiada-handoffs-en-openai-agents-js">Lectura guiada: handoffs en openai-agents-js</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

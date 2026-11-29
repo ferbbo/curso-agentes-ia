@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi: un agente único con herramientas | Agentes con código</title>
+<meta name="description" content="Lees el loop, las herramientas y la compactación de Pi, un agente de código en TypeScript, y los comparas con tu propio runAgent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="caso-pi" data-tipo="caso" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso es-actual" data-pagina="caso-pi"><a href="caso-pi.html" aria-current="page"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--caso"><header class="cabecera cabecera--caso">
+<p class="cabecera__rotulo">Caso de estudio</p>
+<h1>Pi: un agente único con herramientas</h1>
+<p class="cabecera__resumen">Lees el loop, las herramientas y la compactación de Pi, un agente de código en TypeScript, y los comparas con tu propio runAgent.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>2,5 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m03-loop-del-agente.html">Módulo 3</a>, <a href="m04-contexto.html">Módulo 4</a>, <a href="m12-seguridad.html">Módulo 12</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Localizar en el código de Pi el loop, el despacho de herramientas y las salidas del loop.</li><li>Calcular cuándo se dispara la compactación y explicar qué se conserva y qué se resume.</li><li>Explicar por qué Pi no trae permisos ni sandbox y dónde se engancha una guarda.</li><li>Decidir qué piezas de Pi te llevarías a tu agente y cuáles no.</li></ul></section><div class="prosa"><h2 id="ficha">Ficha</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositorio</td>
+<td><a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">earendil-works/pi</a> (antes <code>badlogic/pi-mono</code>)</td>
+</tr>
+<tr>
+<td>Licencia</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Lenguaje</td>
+<td>TypeScript. Exige Node.js 22.19 o superior</td>
+</tr>
+<tr>
+<td>Commit leído</td>
+<td><a href="https://github.com/earendil-works/pi/commit/741ea775cbcedc2ba0cc464936a8e116eab4e18d" target="_blank" rel="noopener"><code>741ea77</code></a>, del 29 de noviembre de 2026 (versión 1.7.0)</td>
+</tr>
+<tr>
+<td>Tamaño del núcleo</td>
+<td><code>packages/agent/src</code>: 2.549 líneas (<code>agent-loop.ts</code> 952, <code>agent.ts</code> 623, <code>types.ts</code> 551). El paquete <code>coding-agent</code> suma 79.485</td>
+</tr>
+<tr>
+<td>Mantenimiento</td>
+<td>Activo. Según el README, los issues y PR de contribuidores nuevos se cierran automáticamente por defecto</td>
+</tr>
+<tr>
+<td>Arquitectura del curso</td>
+<td>La 2 del <a href="m01-que-es-un-agente.html">módulo 1</a>: agente único con loop de herramientas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="por-que-este-proyecto">Por qué este proyecto</h2>
+<p>closy-bot no tiene loop: su <code>ConversationOrchestrator</code> es código con <code>if</code> y <code>switch</code>, y el modelo nunca pide una herramienta. Tu <code>runAgent</code> del <a href="lab03-loop.html">laboratorio 3</a> sí lo tiene, pero solo ha corrido en pruebas y ejecuciones cortas. Pi es ese loop sometido a uso real: streaming, mensajes que llegan mientras el agente trabaja, respuestas truncadas, ventanas que se desbordan y sesiones que se reanudan.</p>
+<p>Lo lees para ver qué se le añade a un loop cuando deja de ser un ejercicio, y qué se dejó fuera a propósito: el README dice que Pi «skips features like sub-agents and plan mode», y tampoco pide aprobación antes de cada herramienta.</p>
+<h2 id="mapa-de-la-arquitectura">Mapa de la arquitectura</h2>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart TD
+  U[&quot;Entrada: TUI, print, JSON, RPC o SDK&quot;] --&gt; S[&quot;AgentSession&quot;]
+  S --&gt; P[&quot;buildSystemPromptSections()&quot;]
+  S --&gt; L[&quot;runLoop()&quot;]
+  L --&gt; M[&quot;streamAssistantResponse()&quot;]
+  M --&gt; D{&quot;¿Hay toolCalls?&quot;}
+  D -- &quot;sí&quot; --&gt; H[&quot;beforeToolCall, execute, afterToolCall&quot;]
+  H --&gt; L
+  D -- &quot;no&quot; --&gt; Q{&quot;¿Mensajes en cola?&quot;}
+  Q -- &quot;sí&quot; --&gt; L
+  Q -- &quot;no&quot; --&gt; E[&quot;agent_end&quot;]
+  E --&gt; C[&quot;_checkCompaction()&quot;]
+">flowchart TD
+  U[&quot;Entrada: TUI, print, JSON, RPC o SDK&quot;] --&gt; S[&quot;AgentSession&quot;]
+  S --&gt; P[&quot;buildSystemPromptSections()&quot;]
+  S --&gt; L[&quot;runLoop()&quot;]
+  L --&gt; M[&quot;streamAssistantResponse()&quot;]
+  M --&gt; D{&quot;¿Hay toolCalls?&quot;}
+  D -- &quot;sí&quot; --&gt; H[&quot;beforeToolCall, execute, afterToolCall&quot;]
+  H --&gt; L
+  D -- &quot;no&quot; --&gt; Q{&quot;¿Mensajes en cola?&quot;}
+  Q -- &quot;sí&quot; --&gt; L
+  Q -- &quot;no&quot; --&gt; E[&quot;agent_end&quot;]
+  E --&gt; C[&quot;_checkCompaction()&quot;]
+</pre></figure>
+<p>Las rutas y líneas están fijadas al commit de la ficha.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto del curso</th>
+<th>Archivo y función</th>
+<th>Módulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loop del agente</td>
+<td><code>runLoop()</code> en <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/agent-loop.ts#L172-L330" target="_blank" rel="noopener"><code>packages/agent/src/agent-loop.ts</code> L172-L330</a></td>
+<td><a href="m03-loop-del-agente.html">3</a></td>
+</tr>
+<tr>
+<td>Definición de herramientas</td>
+<td>Interfaz <code>AgentTool</code>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/types.ts#L478-L511" target="_blank" rel="noopener"><code>types.ts</code> L478-L511</a>; <code>createCodingTools()</code>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/tools/index.ts#L195-L202" target="_blank" rel="noopener"><code>tools/index.ts</code> L195-L202</a></td>
+<td><a href="m02-tools-y-salidas-estructuradas.html">2</a></td>
+</tr>
+<tr>
+<td>Despacho</td>
+<td><code>executeToolCalls()</code> y <code>prepareToolCall()</code>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/agent-loop.ts#L518-L779" target="_blank" rel="noopener"><code>agent-loop.ts</code> L518-L779</a></td>
+<td><a href="m03-loop-del-agente.html">3</a></td>
+</tr>
+<tr>
+<td>System prompt</td>
+<td><code>buildSystemPromptSections()</code>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/system-prompt.ts#L128-L192" target="_blank" rel="noopener"><code>system-prompt.ts</code> L128-L192</a></td>
+<td><a href="m03-loop-del-agente.html">3</a></td>
+</tr>
+<tr>
+<td>Compactación</td>
+<td><code>shouldCompact()</code> y <code>findCutPoint()</code> en <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/compaction/compaction.ts#L267-L270" target="_blank" rel="noopener"><code>compaction.ts</code></a>; <code>_checkCompaction()</code>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/agent-session.ts#L3121-L3256" target="_blank" rel="noopener"><code>agent-session.ts</code> L3121-L3256</a></td>
+<td><a href="m04-contexto.html">4</a></td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>Sesión JSONL en árbol; <code>CompactionEntry</code>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/session-manager.ts#L91-L104" target="_blank" rel="noopener"><code>session-manager.ts</code> L91-L104</a></td>
+<td><a href="m14-observabilidad-y-confiabilidad.html">14</a></td>
+</tr>
+<tr>
+<td>Subagentes</td>
+<td>Fuera del núcleo; ejemplo en <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/examples/extensions/subagent/README.md" target="_blank" rel="noopener"><code>examples/extensions/subagent</code></a></td>
+<td><a href="m06-multiagente.html">6</a></td>
+</tr>
+<tr>
+<td>Guardas y permisos</td>
+<td>Hooks <code>beforeToolCall</code> y <code>afterToolCall</code>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/types.ts#L326-L341" target="_blank" rel="noopener"><code>types.ts</code> L326-L341</a>; <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/docs/security.md" target="_blank" rel="noopener"><code>docs/security.md</code></a></td>
+<td><a href="m12-seguridad.html">12</a></td>
+</tr>
+<tr>
+<td>Elección de modelo</td>
+<td><code>prepareRequest</code> puede cambiar modelo y nivel de razonamiento antes de cada petición, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/agent-loop.ts#L228-L248" target="_blank" rel="noopener"><code>agent-loop.ts</code> L228-L248</a></td>
+<td><a href="m13-costos-y-routing.html">13</a></td>
+</tr>
+<tr>
+<td>Evals y observabilidad</td>
+<td><a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/evals/README.md" target="_blank" rel="noopener"><code>packages/evals</code></a> con <code>vitest-evals</code>; <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/telemetry/README.md" target="_blank" rel="noopener"><code>packages/telemetry</code></a>, contrato de spans sin exportador</td>
+<td><a href="m11-evals.html">11</a> y <a href="m14-observabilidad-y-confiabilidad.html">14</a></td>
+</tr>
+<tr>
+<td>Despliegue</td>
+<td>CLI de npm con modos interactivo, print, JSON y RPC, más un SDK: <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/docs/how-pi-works.md" target="_blank" rel="noopener"><code>how-pi-works.md</code></a></td>
+<td><a href="m15-despliegue.html">15</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="recorrido-guiado">Recorrido guiado</h2>
+<p>Empieza por <code>how-pi-works.md</code> (49 líneas). En cada parada, responde con el archivo abierto antes de comparar.</p>
+<section class="hito" data-hito="caso-pi-h1"><header class="hito__cab"><h3 id="caso-pi-h1">Hito 1. <code>packages/agent/src/agent-loop.ts</code>: las salidas del loop</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-pi-h1"> Hecho</label></header><p>Abre <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/agent-loop.ts#L172-L330" target="_blank" rel="noopener"><code>runLoop()</code>, L172-L330</a>, y busca cada <code>return</code> y cada <code>break</code>.</p>
+<section class="actividad actividad--explica" data-actividad="caso-pi-a2">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Por cuántos caminos termina <code>runLoop()</code> y qué condición de parada de tu <code>runAgent</code> no aparece?</p>
+<div class="actividad__cuerpo"></div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Por tres: un mensaje con <code>stopReason</code> <code>&quot;error&quot;</code> o <code>&quot;aborted&quot;</code> (L254-L265); el hook <code>finishTurn</code> devuelve <code>action: &quot;end&quot;</code> (L298-L301); o la salida natural, sin llamadas a herramientas ni mensajes en cola (L310-L329).</p>
+<figure class="codigo" data-lang="ts"><figcaption>packages/agent/src/agent-loop.ts, L187-L192 (commit 741ea77)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">// Outer loop: continues when queued follow-up messages arrive after agent would stop</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">while</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">	let</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> hasMoreToolCalls </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">	// Inner loop: process tool calls and steering messages</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">	while</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (hasMoreToolCalls </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">||</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> pendingMessages.</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">length</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> ></span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) {</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Falta el tope de pasos: buscar <code>maxSteps</code> o <code>maxTurns</code> en <code>packages/agent/src</code> y en <code>packages/coding-agent/src</code> no devuelve nada. Una ejecución larga la corta la persona con la señal de cancelación. El bucle externo tampoco está en tu laboratorio: deja entrar lo que el usuario escribe a mitad de ejecución sin reiniciar el loop.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-pi-a2" value="si"> Acerté</label>
+<label><input type="radio" name="caso-pi-a2" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-pi-a2" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-pi-h3"><header class="hito__cab"><h3 id="caso-pi-h3">Hito 2. <code>packages/agent/src/agent-loop.ts</code>: paralelo o en secuencia</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-pi-h3"> Hecho</label></header><p>Lee <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/agent-loop.ts#L518-L533" target="_blank" rel="noopener"><code>executeToolCalls()</code>, L518-L533</a>, y <code>executeToolCallsParallel()</code> (L592-L660).</p>
+<section class="actividad actividad--predice" data-actividad="caso-pi-a4">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">El modelo pide tres herramientas en un mensaje y una declara <code>executionMode: &quot;sequential&quot;</code>. ¿Cómo se ejecutan las otras dos?</p>
+<div class="actividad__cuerpo"></div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>También en secuencia: una herramienta secuencial vuelve secuencial todo el lote.</p>
+<figure class="codigo" data-lang="ts"><figcaption>packages/agent/src/agent-loop.ts, L526-L532 (commit 741ea77)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> hasSequentialToolCall</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> toolCalls.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">some</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">	(</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">tc</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> currentContext.tools?.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">find</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">((</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">t</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> t.name </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> tc.name)?.executionMode </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> "sequential"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (config.toolExecution </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">===</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> "sequential"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> ||</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> hasSequentialToolCall) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">	return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> executeToolCallsSequential</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(currentContext, assistantMessage, toolCalls, config, signal, emit);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> executeToolCallsParallel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(currentContext, assistantMessage, toolCalls, config, signal, emit);</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>En el modo paralelo, el predeterminado, la preparación de cada llamada (validación y <code>beforeToolCall</code>) ocurre en orden; solo la ejecución va en <code>Promise.all</code>, y los resultados se anexan en el orden en que el modelo los pidió.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-pi-a4" value="si"> Acerté</label>
+<label><input type="radio" name="caso-pi-a4" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-pi-a4" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-pi-h5"><header class="hito__cab"><h3 id="caso-pi-h5">Hito 3. <code>packages/agent/src/types.ts</code> y <code>tools/bash.ts</code>: el contrato de una herramienta</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-pi-h5"> Hecho</label></header><p>Lee <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/agent/src/types.ts#L478-L511" target="_blank" rel="noopener"><code>AgentTool</code>, L478-L511</a>, el esquema de <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/tools/bash.ts#L39-L42" target="_blank" rel="noopener"><code>bash</code>, L39-L42</a>, y <code>prepareToolCall()</code> en <code>agent-loop.ts</code> (L708-L779).</p>
+<section class="actividad actividad--explica" data-actividad="caso-pi-a6">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué recibe el modelo si pide una herramienta que no existe, manda argumentos inválidos o la herramienta lanza una excepción?</p>
+<div class="actividad__cuerpo"></div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>En los tres casos, un resultado con <code>isError: true</code> y el texto del error; el loop nunca lanza. Es tu <code>executeToolCall</code> del <a href="lab02-tools.html">laboratorio 2</a>.</p>
+<figure class="codigo" data-lang="ts"><figcaption>packages/coding-agent/src/core/tools/bash.ts, L39-L42 (commit 741ea77)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> bashSchema</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> Type.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">Object</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">	command: Type.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">String</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ description: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"Shell command to execute"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">	timeout: Type.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">Optional</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(Type.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">Number</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ description: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"Timeout in seconds (optional, no default timeout)"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> })),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">});</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Hay un cuarto caso que tu laboratorio no cubre: si la respuesta se cortó por el límite de tokens de salida (<code>stopReason === &quot;length&quot;</code>), Pi no ejecuta ninguna llamada de ese mensaje y pide repetirlas, porque los argumentos pueden estar truncados (L273-L279 y L488-L513).</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-pi-a6" value="si"> Acerté</label>
+<label><input type="radio" name="caso-pi-a6" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-pi-a6" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-pi-h7"><header class="hito__cab"><h3 id="caso-pi-h7">Hito 4. <code>packages/coding-agent/src/core/system-prompt.ts</code>: el prompt por secciones</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-pi-h7"> Hecho</label></header><p>Lee <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/system-prompt.ts#L128-L192" target="_blank" rel="noopener"><code>buildSystemPromptSections()</code>, L128-L192</a>.</p>
+<section class="actividad actividad--explica" data-actividad="caso-pi-a8">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué secciones lleva el prompt, en qué orden, y por dónde entra el <code>AGENTS.md</code> de tu repositorio?</p>
+<div class="actividad__cuerpo"></div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Un preámbulo de una frase y, envueltas en etiquetas con su nombre, <code>tools</code>, <code>rules</code>, <code>docs</code>, <code>addendum</code>, <code>project_context</code>, <code>skills</code> y <code>cwd</code>.</p>
+<figure class="codigo" data-lang="ts"><figcaption>packages/coding-agent/src/core/system-prompt.ts, L155-L156 (commit 741ea77)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">promptSections.preamble </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">	"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Tu archivo entra en <code>project_context</code>: por cada carpeta se carga el primero que exista de <code>AGENTS.override.md</code>, <code>AGENTS.md</code>, <code>AGENTS.MD</code>, <code>CLAUDE.md</code>, <code>CLAUDE.MD</code> (<code>resource-loader.ts</code>, L214-L233). El prompt base es corto; lo específico llega por archivos de contexto.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-pi-a8" value="si"> Acerté</label>
+<label><input type="radio" name="caso-pi-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-pi-a8" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-pi-h9"><header class="hito__cab"><h3 id="caso-pi-h9">Hito 5. <code>packages/coding-agent/src/core/compaction/compaction.ts</code>: cuándo y dónde se corta</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-pi-h9"> Hecho</label></header><p>Lee <code>shouldCompact()</code> (L267-L270), <code>isCutPointMessage()</code> (L353-L366) y <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/src/core/compaction/compaction.ts#L448-L503" target="_blank" rel="noopener"><code>findCutPoint()</code>, L448-L503</a>, con <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/docs/compaction.md" target="_blank" rel="noopener"><code>docs/compaction.md</code></a> al lado.</p>
+<section class="actividad actividad--predice" data-actividad="caso-pi-a10">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">Con una ventana de 200.000 tokens, ¿desde cuántos tokens se compacta, cuánto queda sin resumir y por qué el corte nunca cae en un resultado de herramienta?</p>
+<div class="actividad__cuerpo"></div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Se compacta al pasar de 183.616 tokens: 200.000 menos <code>reserveTokens</code>.</p>
+<figure class="codigo" data-lang="ts"><figcaption>packages/coding-agent/src/core/compaction/compaction.ts, L126-L130 y L267-L270 (commit 741ea77)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> DEFAULT_COMPACTION_SETTINGS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> CompactionSettings</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">	enabled: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">	reserveTokens: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">16384</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">	keepRecentTokens: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">20000</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> shouldCompact</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">contextTokens</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">contextWindow</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">settings</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> CompactionSettings</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">	if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">!</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">settings.enabled) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">return</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">	return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> contextTokens </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> contextWindow </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">-</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> settings.reserveTokens;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p><code>findCutPoint()</code> recorre las entradas desde la más nueva hasta acumular unos 20.000 tokens estimados y corta ahí; lo anterior se resume. <code>isCutPointMessage()</code> devuelve <code>false</code> para <code>toolResult</code>, así que ningún par llamada-resultado queda huérfano: la invariante de tu <code>fitToBudget</code> del <a href="lab04-contexto.html">laboratorio 4</a>. El resumen sigue un formato fijo (<code>SUMMARIZATION_PROMPT</code>, L509-L540): objetivo, restricciones, progreso, decisiones, próximos pasos y contexto crítico.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-pi-a10" value="si"> Acerté</label>
+<label><input type="radio" name="caso-pi-a10" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-pi-a10" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<section class="hito" data-hito="caso-pi-h11"><header class="hito__cab"><h3 id="caso-pi-h11">Hito 6. <code>docs/security.md</code> y <code>examples/extensions/permission-gate.ts</code>: dónde va una guarda</h3><label class="hito__hecho"><input type="checkbox" data-check="caso-pi-h11"> Hecho</label></header><p>Lee <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/docs/security.md" target="_blank" rel="noopener"><code>security.md</code></a> hasta «Understand project trust» y <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/examples/extensions/permission-gate.ts" target="_blank" rel="noopener"><code>permission-gate.ts</code></a> (34 líneas).</p>
+<section class="actividad actividad--explica" data-actividad="caso-pi-a12">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Dónde engancharías en Pi tu política de aprobación del laboratorio 7 y qué recibe el modelo cuando bloqueas?</p>
+<div class="actividad__cuerpo"></div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>En el evento <code>tool_call</code> de una extensión, que <code>AgentSession</code> conecta al hook <code>beforeToolCall</code> (<code>agent-session.ts</code>, L718-L734). Con <code>{ block: true, reason }</code> la herramienta no se ejecuta y el modelo recibe el motivo como resultado con error (<code>agent-loop.ts</code>, L754-L763).</p>
+<figure class="codigo" data-lang="ts"><figcaption>packages/coding-agent/examples/extensions/permission-gate.ts, L20-L23 (commit 741ea77)</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">if</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">!</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">ctx.hasUI) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390">	// In non-interactive mode, block by default</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">	return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { block: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, reason: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"Dangerous command blocked (no UI for confirmation)"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> };</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">}</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>El ejemplo compara el comando con tres expresiones regulares. La documentación no lo trata como frontera: «Watching the transcript, using project trust, and reviewing changes do not create a security boundary». Recomienda correr Pi dentro de un contenedor o una máquina virtual.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="caso-pi-a12" value="si"> Acerté</label>
+<label><input type="radio" name="caso-pi-a12" value="parcial"> En parte</label>
+<label><input type="radio" name="caso-pi-a12" value="no"> No</label></fieldset></div>
+</section>
+</section>
+<h2 id="decisiones-de-diseno-y-sus-costos">Decisiones de diseño y sus costos</h2>
+<p><strong>Loop sin tope de pasos.</strong> Gana sesiones largas y un loop con menos parámetros. Cede control de costo: quien quiera un presupuesto lo construye con <code>finishTurn</code>. En un servicio sin una persona mirando, las paradas del <a href="m03-loop-del-agente.html">módulo 3</a> siguen siendo obligatorias.</p>
+<p><strong>La compactación resume y no borra.</strong> La entrada <code>compaction</code> guarda el resumen y un <code>firstKeptEntryId</code>; según <code>how-pi-works.md</code>, «The original entries remain in the session tree». Además hay un segundo disparador: si el proveedor rechaza la petición por desborde, Pi compacta y reintenta una sola vez (<code>agent-session.ts</code>, L3189-L3214). Gana auditoría y tolerancia a conteos imprecisos. Cede una llamada más al modelo, la pérdida de detalle de todo resumen (<a href="m04-contexto.html">módulo 4</a>) y complejidad: <code>agent-session.ts</code> mide 4.579 líneas.</p>
+<p><strong>Sin permisos en el harness.</strong> Gana un flujo sin fatiga de aprobación (<a href="m07-planes-y-humanos.html">módulo 7</a>). Cede seguridad por defecto: el aislamiento queda a cargo de quien lo instala (<a href="m12-seguridad.html">módulo 12</a>).</p>
+<p><strong>Subagentes como extensión.</strong> El ejemplo lanza cada subagente como otro proceso <code>pi</code>. Gana un núcleo estable y contexto aislado de verdad. Cede comodidad: orquestar, limitar y consolidar resultados lo escribes tú (<a href="m06-multiagente.html">módulo 6</a>).</p>
+<h2 id="debilidades-y-criticas">Debilidades y críticas</h2>
+<ul>
+<li><strong>No pide permiso antes de usar herramientas, por diseño.</strong> Según <code>security.md</code>, Pi lee, modifica y ejecuta con los permisos de la cuenta que lo inició. La crítica externa apunta a lo mismo: un artículo se titula «Pi never asks permission before it touches your files».</li>
+<li><strong>Los archivos de contexto se cargan aunque rechaces la confianza del proyecto.</strong> La documentación pide tratar <code>AGENTS.md</code> y <code>CLAUDE.md</code> como entrada no confiable: es la inyección indirecta del <a href="m12-seguridad.html">módulo 12</a>.</li>
+<li><strong>Ya no es pequeño.</strong> El monorepo tiene 12 paquetes, entre ellos <code>mcp</code>, <code>codemode</code> y <code>durable</code>. El loop son 952 líneas; la sesión que lo envuelve, 4.579.</li>
+<li><strong>Contribuir es difícil a propósito.</strong> <code>CONTRIBUTING.md</code> advierte que «PRs that bloat the core will likely be rejected».</li>
+</ul>
+<h2 id="comparalo-con-closy-bot-y-con-mostrador">Compáralo con closy-bot y con Mostrador</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pi</th>
+<th>closy-bot</th>
+<th>Mostrador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién decide el siguiente paso</td>
+<td>El modelo, en cada vuelta</td>
+<td>El código: router de reglas y flujos deterministas</td>
+<td>El modelo, dentro de <code>maxSteps</code> y un presupuesto de tokens</td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td><code>read</code>, <code>bash</code>, <code>edit</code> y <code>write</code> por defecto</td>
+<td>Ninguna: no hay tool calling</td>
+<td>Las de la tienda, con Zod</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>Resumen estructurado cerca del límite; sesión en JSONL</td>
+<td>Solo system prompt y mensaje actual</td>
+<td><code>fitToBudget</code>: limpia resultados viejos y compacta</td>
+</tr>
+<tr>
+<td>Acciones de riesgo</td>
+<td>Sin aprobación por defecto; hook para añadirla</td>
+<td>Las transacciones no pasan por el modelo; handoff a humano</td>
+<td>Herramientas <code>risky</code> con pausa y reanudación</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="caso-pi-q13"><fieldset class="quiz__p" data-p="0"><legend><p>Vas a usar <code>packages/agent</code> en un worker que atiende clientes sin nadie mirando. ¿Qué añades primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: el bucle interno ya limita las vueltas</span><span class="quiz__exp" hidden>El bucle interno sigue mientras haya llamadas o mensajes pendientes; no cuenta vueltas.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un límite de pasos y de tokens, por ejemplo desde <code>finishTurn</code></span><span class="quiz__exp" hidden>El loop solo termina por parada natural, error o cancelación; sin una persona que cancele, el tope va en código.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Desactivar la ejecución en paralelo</span><span class="quiz__exp" hidden>El paralelismo cambia el orden de ejecución, no la duración de la sesión.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Una respuesta llega con <code>stopReason: &quot;length&quot;</code> y dos llamadas a herramientas. ¿Qué hace Pi?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">No ejecuta ninguna y devuelve un error por cada una para que el modelo las repita</span><span class="quiz__exp" hidden><code>failToolCallsFromTruncatedMessage()</code> trata todo el mensaje como posiblemente truncado.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Termina la sesión con error</span><span class="quiz__exp" hidden>El loop continúa; el error vuelve al modelo como observación.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ejecuta las dos si el JSON de los argumentos se pudo analizar</span><span class="quiz__exp" hidden>Un JSON analizable puede estar incompleto; por eso Pi no lo arriesga.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>Tras una compactación quieres ver qué devolvió una herramienta hace dos horas. ¿Dónde está?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">En el resumen, que copia los resultados</span><span class="quiz__exp" hidden>El resumen recoge objetivo, progreso y decisiones; no copia resultados.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">En el archivo de sesión, que conserva las entradas originales</span><span class="quiz__exp" hidden>La entrada <code>compaction</code> solo marca con <code>firstKeptEntryId</code> desde dónde se sigue enviando.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">En ningún lado: el resumen reemplazó los mensajes</span><span class="quiz__exp" hidden>El resumen reemplaza lo que ve el modelo, no lo que guarda la sesión.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>Instalas una extensión como <code>permission-gate.ts</code>. ¿Qué es cierto?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Tienes una compuerta de aprobación; la frontera sigue siendo el contenedor</span><span class="quiz__exp" hidden>Es lo que dice <code>security.md</code>: revisar y aprobar no crea una frontera de seguridad.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El modelo no se entera de los bloqueos</span><span class="quiz__exp" hidden>El motivo vuelve como resultado con error y el modelo puede cambiar de plan.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ningún comando peligroso puede ejecutarse</span><span class="quiz__exp" hidden>Son tres expresiones regulares sobre el texto del comando, no un aislamiento.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 5 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Qué añade el bucle externo de <code>runLoop()</code> de Pi a un loop de herramientas básico?</summary><div class="tarjeta__r">Revisa la cola de mensajes de seguimiento cuando el agente iba a detenerse; si hay alguno, vuelve al bucle interno.</div></details>
+<details class="tarjeta"><summary>¿Cuál es la condición de compactación de Pi?</summary><div class="tarjeta__r"><code>contextTokens &gt; contextWindow - reserveTokens</code>, con 16.384 de reserva por defecto; quedan sin resumir unos 20.000 tokens recientes.</div></details>
+<details class="tarjeta"><summary>¿Por qué <code>findCutPoint()</code> nunca corta en un <code>toolResult</code>?</summary><div class="tarjeta__r">Para no separar un resultado de la llamada que lo pidió.</div></details>
+<details class="tarjeta"><summary>¿Dónde se engancha una aprobación en Pi?</summary><div class="tarjeta__r">En el evento <code>tool_call</code> de una extensión, que llega al hook <code>beforeToolCall</code>; <code>{ block: true, reason }</code> devuelve el motivo al modelo como error.</div></details>
+<details class="tarjeta"><summary>¿Cómo implementa Pi los subagentes?</summary><div class="tarjeta__r">No están en el núcleo; el ejemplo de extensión lanza cada uno como un proceso <code>pi</code> aparte con contexto propio.</div></details></section>
+<ul class="checklist"><li><label><input type="checkbox" data-check="caso-pi-k14-0"> <span>Señalo las tres salidas de <code>runLoop()</code> y la parada del módulo 3 que falta</span></label></li><li><label><input type="checkbox" data-check="caso-pi-k14-1"> <span>Explico cuándo un lote de herramientas corre en paralelo y cuándo en secuencia</span></label></li><li><label><input type="checkbox" data-check="caso-pi-k14-2"> <span>Calculo el umbral de compactación para una ventana dada y digo qué se conserva</span></label></li><li><label><input type="checkbox" data-check="caso-pi-k14-3"> <span>Explico por qué Pi no pide permisos y dónde pondría una guarda</span></label></li></ul>
+<aside class="nota nota--proyecto"><p class="nota__titulo">Qué te llevarías a tu proyecto</p><p>Elige una pieza y escríbela en tu agente, con su prueba: no ejecutar las llamadas de un mensaje truncado; el resumen de compactación con formato fijo, guardado como una entrada más en vez de borrar el historial; o un hook <code>beforeToolCall</code> que bloquee con un motivo legible para el modelo.</p>
+<p>Anota también qué no te llevas: en un bot de WhatsApp, «sin permisos y dentro de un contenedor» no reemplaza la autorización dentro de cada herramienta.</p>
+</aside>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://github.com/earendil-works/pi/tree/741ea775cbcedc2ba0cc464936a8e116eab4e18d" target="_blank" rel="noopener">earendil-works/pi en el commit 741ea77</a>, Earendil Inc., 29 de noviembre de 2026: código, README, <code>CONTRIBUTING.md</code> y documentación citados.</li>
+<li><a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/docs/how-pi-works.md" target="_blank" rel="noopener"><code>how-pi-works.md</code></a>, <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/docs/compaction.md" target="_blank" rel="noopener"><code>compaction.md</code></a> y <a href="https://github.com/earendil-works/pi/blob/741ea775cbcedc2ba0cc464936a8e116eab4e18d/packages/coding-agent/docs/security.md" target="_blank" rel="noopener"><code>security.md</code></a>, mismo commit.</li>
+<li><a href="https://botmonster.com/ai/pi-never-asks-permission-before-touching-your-files/" target="_blank" rel="noopener">Pi never asks permission before it touches your files</a>, Botmonster.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="caso-pi"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="caso-closy-bot.html"><span>Anterior</span>closy-bot: router y flujos deterministas</a>
+<a class="pie__sig" href="caso-open-deep-research.html"><span>Siguiente</span>Open Deep Research: orquestador y subagentes</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#ficha">Ficha</a></li><li class="indice__n2"><a href="#por-que-este-proyecto">Por qué este proyecto</a></li><li class="indice__n2"><a href="#mapa-de-la-arquitectura">Mapa de la arquitectura</a></li><li class="indice__n2"><a href="#recorrido-guiado">Recorrido guiado</a></li><li class="indice__n2"><a href="#decisiones-de-diseno-y-sus-costos">Decisiones de diseño y sus costos</a></li><li class="indice__n2"><a href="#debilidades-y-criticas">Debilidades y críticas</a></li><li class="indice__n2"><a href="#comparalo-con-closy-bot-y-con-mostrador">Compáralo con closy-bot y con Mostrador</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

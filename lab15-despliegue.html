@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 15. Webhook, cola y worker | Agentes con código</title>
+<meta name="description" content="Construyes el servicio que pone a Mostrador detrás de un webhook, con firma HMAC, deduplicación, una ejecución por conversación, outbox con reintentos y apagado ordenado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="lab15" data-tipo="lab" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab es-actual" data-pagina="lab15"><a href="lab15-despliegue.html" aria-current="page"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--lab"><header class="cabecera cabecera--lab">
+<p class="cabecera__rotulo">Laboratorio 15</p>
+<h1>Webhook, cola y worker</h1>
+<p class="cabecera__resumen">Construyes el servicio que pone a Mostrador detrás de un webhook, con firma HMAC, deduplicación, una ejecución por conversación, outbox con reintentos y apagado ordenado.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>4 h</dd></div><div><dt>Dificultad</dt><dd>Difícil</dd></div><div><dt>Antes</dt><dd><a href="m15-despliegue.html">Módulo 15</a></dd></div><div><dt>Carpeta</dt><dd><code>labs/15-despliegue</code></dd></div><div><dt>Entregas</dt><dd>Un servicio Hono con 31 pruebas en verde que no pierde ni duplica mensajes, más un Dockerfile para desplegarlo.</dd></div><div><dt>Teoría</dt><dd><a href="m15-despliegue.html">Despliegue y operación</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Implementar un webhook que verifica la firma sobre el cuerpo crudo y responde 200 sin esperar al agente</li><li>Implementar deduplicación por id de mensaje como parte del guardado</li><li>Implementar un worker que serializa cada conversación y deja avanzar a las demás</li><li>Implementar un outbox con reintentos, espera creciente y estado final para lo que no se pudo entregar</li><li>Implementar health, recuperación al arrancar y apagado ordenado, y leer el Dockerfile con criterio</li></ul></section><div class="prosa"><p>Para atender por un canal de mensajería, Mostrador necesita un servicio que reciba webhooks duplicados, en desorden y en ráfagas, y que no pierda nada cuando lo despliegan. Lo construyes con Hono y al final lo ves atender dos conversaciones a la vez contra el modelo real.</p>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
+<p>Trabajas en <code>labs/15-despliegue/</code>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/ports.ts</code>, <code>src/memory.ts</code>, <code>src/payload.ts</code></td>
+<td>Resueltos: interfaces de almacenamiento, sus versiones en memoria y la normalización del cuerpo</td>
+</tr>
+<tr>
+<td><code>src/signature.ts</code></td>
+<td><code>sign</code> está; <code>verifySignature</code> la escribes en el hito 1</td>
+</tr>
+<tr>
+<td><code>src/app.ts</code></td>
+<td>Lo escribes en los hitos 1, 2 y 5</td>
+</tr>
+<tr>
+<td><code>src/worker.ts</code></td>
+<td>Lo escribes en el hito 3</td>
+</tr>
+<tr>
+<td><code>src/outbox.ts</code></td>
+<td>Lo escribes en el hito 4</td>
+</tr>
+<tr>
+<td><code>src/service.ts</code></td>
+<td>La composición está; <code>recover</code> y <code>shutdown</code> los escribes en el hito 5</td>
+</tr>
+<tr>
+<td><code>src/main.ts</code>, <code>Dockerfile</code>, <code>test/</code>, <code>run.ts</code></td>
+<td>Resueltos. Las pruebas son el contrato: no las edites</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> labs</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 15-despliegue</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Al empezar fallan 30 de las 31 pruebas con errores <code>TODO(hito N)</code>; la que pasa revisa el <code>Dockerfile</code>, que ya viene escrito. Las pruebas llaman al servicio con <code>app.request(...)</code>, sin abrir un puerto, y el modelo es <code>ScriptedModel</code>.</p>
+<p>El almacenamiento está en memoria, detrás de interfaces pequeñas. En producción cada una sería:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Interfaz</th>
+<th>En producción</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Inbox</code></td>
+<td>Tabla de Postgres con índice único en el id del mensaje</td>
+<td>Guarda y deduplica en una sola inserción. Un <code>SET … NX</code> de Redis deduplica, pero no guarda el mensaje</td>
+</tr>
+<tr>
+<td><code>Conversations</code></td>
+<td>Tabla de mensajes por conversación</td>
+<td>El historial debe sobrevivir al proceso</td>
+</tr>
+<tr>
+<td><code>Outbox</code></td>
+<td>Tabla de Postgres; la reserva usa <code>FOR UPDATE SKIP LOCKED</code></td>
+<td>Así lo hace closy-bot: varias instancias despachan sin enviar dos veces</td>
+</tr>
+<tr>
+<td>Cadena del worker</td>
+<td>Un bloqueo por conversación en la base de datos, o una cola que reparta por conversación</td>
+<td>Una promesa en memoria solo serializa dentro de un proceso</td>
+</tr>
+</tbody>
+</table></div>
+<section class="hito" data-hito="lab15-h1"><header class="hito__cab"><h3 id="lab15-h1">Hito 1. Webhook firmado que responde de inmediato</h3><label class="hito__hecho"><input type="checkbox" data-check="lab15-h1"> Hecho</label></header><p>En <code>src/signature.ts</code> implementa <code>verifySignature</code>: HMAC SHA-256 del cuerpo crudo, cabecera <code>sha256=&lt;hex&gt;</code> y comparación en tiempo constante. En <code>src/app.ts</code> crea la aplicación con <code>POST /webhook</code>: sin firma válida responde 401; con firma válida encola cada mensaje en <code>deps.worker</code> y responde 200 con <code>{ accepted }</code>, sin esperar a nadie. Sin secreto, <code>createApp</code> lanza un error.</p>
+<p>Pasan a verde las seis pruebas <code>hito 1</code>, entre ellas <code>hito 1: la firma se comprueba sobre el cuerpo crudo, no sobre el JSON vuelto a serializar</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>La firma cubre bytes, no un objeto. Lee el cuerpo como texto, verifica y solo después interprétalo con <code>parsePayload</code>, que nunca lanza.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p><code>timingSafeEqual</code> lanza si los buffers tienen longitudes distintas: compáralas antes. En Hono, <code>c.req.text()</code> da el cuerpo crudo, <code>c.req.header(nombre)</code> la cabecera y <code>c.json(objeto, estado)</code> la respuesta.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab15-h2"><header class="hito__cab"><h3 id="lab15-h2">Hito 2. Deduplicación y encolado</h3><label class="hito__hecho"><input type="checkbox" data-check="lab15-h2"> Hecho</label></header><p>En el mismo manejador, pasa cada mensaje por <code>deps.inbox.add(msg)</code>, que devuelve <code>false</code> si el id ya existía. Solo los nuevos se encolan. La respuesta es <code>{ accepted, duplicates }</code>, siempre con 200.</p>
+<p>Pasan a verde las cinco pruebas <code>hito 2</code>, entre ellas <code>hito 2: un mensaje reentregado se acepta una vez; la reentrega también responde 200</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Guardar y deduplicar son una sola operación, y va antes de encolar. Si guardar falla, no respondas 200: el canal reintentará y el mensaje no se pierde.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Para ese caso no hace falta <code>try/catch</code>: una excepción en el manejador ya produce un 500 en Hono. <code>parsePayload</code> entrega los mensajes ordenados por <code>timestamp</code>; conserva ese orden.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab15-h3"><header class="hito__cab"><h3 id="lab15-h3">Hito 3. Un worker por conversación que llama al agente</h3><label class="hito__hecho"><input type="checkbox" data-check="lab15-h3"> Hecho</label></header><p>En <code>src/worker.ts</code> implementa <code>ConversationWorker</code> (<code>enqueue</code>, <code>size</code>, <code>idle</code>) y <code>createHandler</code>. El worker procesa los mensajes de una conversación uno tras otro y deja avanzar a las demás. El manejador carga el historial, llama a <code>runAgent</code>, guarda el intercambio, deja la respuesta en el outbox con la clave <code>reply:&lt;id&gt;</code> y marca el mensaje. Si el agente lanza o no termina en <code>done</code>, la respuesta es <code>FALLBACK</code>.</p>
+<p>Pasan a verde las ocho pruebas <code>hito 3</code>, entre ellas <code>hito 3: el worker serializa cada conversación y deja avanzar a las demás</code> y <code>hito 3: si el agente lanza, se responde con el mensaje de respaldo y la conversación sigue</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Una promesa ya es una cola de un elemento: si guardas la última promesa de cada conversación, el siguiente mensaje se encadena a ella con <code>.then</code>.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Un <code>Map</code> de conversación a su última promesa. La cadena no se puede romper: un error del manejador se captura, se avisa con <code>onError</code> y la promesa resuelve igual. Borra la entrada solo si sigue siendo la última. <code>idle</code> espera en un ciclo, porque puede entrar trabajo mientras espera.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab15-h4"><header class="hito__cab"><h3 id="lab15-h4">Hito 4. Outbox con reintentos</h3><label class="hito__hecho"><input type="checkbox" data-check="lab15-h4"> Hecho</label></header><p>En <code>src/outbox.ts</code> implementa <code>outboxBackoff</code> y <code>OutboxDispatcher.tick</code>. Una pasada reserva las respuestas vencidas con <code>claimDue</code>, las envía en orden y anota cada resultado: <code>markSent</code>, o <code>markFailed</code> con la fecha del próximo intento (<code>null</code> cuando se agotaron).</p>
+<p>Pasan a verde las siete pruebas <code>hito 4</code>, entre ellas <code>hito 4: un envío fallido se reintenta con backoff y se entrega una sola vez</code> y <code>hito 4: al agotar los intentos la respuesta queda dead y no se vuelve a intentar</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p><code>tick</code> nunca lanza por un fallo de envío, y un fallo no impide enviar las demás. El tiempo sale de <code>this.now()</code>, no de <code>Date.now()</code>: así las pruebas adelantan el reloj.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p><code>item.attempts</code> cuenta los fallos anteriores; el que acaba de ocurrir es uno más. Con ese número decides si queda <code>dead</code> y cuánto esperar.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab15-h5"><header class="hito__cab"><h3 id="lab15-h5">Hito 5. Health, recuperación y apagado ordenado</h3><label class="hito__hecho"><input type="checkbox" data-check="lab15-h5"> Hecho</label></header><p>En <code>src/app.ts</code> añade <code>GET /health</code> con el estado, los mensajes en curso y las estadísticas del outbox; mientras el servicio se apaga, <code>/health</code> y <code>/webhook</code> responden 503. En <code>src/service.ts</code> implementa <code>recover</code> (reencola por <code>timestamp</code> lo recibido sin procesar) y <code>shutdown</code> (deja de aceptar, vacía el worker y hace una última pasada del outbox).</p>
+<p>Pasan a verde las cuatro pruebas <code>hito 5</code> que faltaban, entre ellas <code>hito 5: el apagado deja de aceptar, termina lo que estaba en curso y entrega la respuesta</code>. Después abre el <code>Dockerfile</code> y localiza qué línea hace que el proceso reciba <code>SIGTERM</code>, cuál evita correr como root y por qué ninguna copia un <code>.env</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Primero se cierra la entrada, luego se termina lo aceptado y al final se entrega. Rechazar con 503 durante el apagado no pierde mensajes: el canal reintenta contra la instancia nueva.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p><code>shutdown</code> son tres líneas y <code>recover</code> otras tres. El 503 del webhook va antes de leer el cuerpo.</p>
+</div></details>
+</section>
+<h2 id="pruebalo-con-el-modelo-real">Pruébalo con el modelo real</h2>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 15</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>El script crea el servicio en el mismo proceso, hace de canal (firma y envía webhooks) y muestra lo que el <code>Sender</code> entregaría. Deberías ver los webhooks respondidos en milisegundos, un <code>duplicates: 1</code> en la reentrega, un 401 para la firma inválida y, poco después, las respuestas: las dos de Laura en orden y la de Andrés intercalada. Termina con un apagado ordenado y <code>health → 503</code>.</p>
+<p>Son de tres a seis llamadas a <code>openai/gpt-oss-20b</code> con herramientas de solo lectura, dentro del plan gratuito (verificado en noviembre de 2026).</p>
+<p>Para levantar el servidor HTTP y enviarle un webhook firmado a mano:</p>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">export</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> WEBHOOK_SECRET</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">un-secreto-largo</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">node</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --env-file=.env</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --import</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> tsx</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 15-despliegue/src/main.ts</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#768390"># en otra terminal, con el mismo WEBHOOK_SECRET</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">BODY</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'{"messages":[{"id":"m1","from":"+573005550101","timestamp":1764600001,"text":"¿Tienen filtros para V60?"}]}'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">SIG</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">$(</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">printf</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '%s'</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> "</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">$BODY</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> openssl</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> dgst</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -sha256</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -hmac</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> "</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">$WEBHOOK_SECRET</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> sed</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 's/^.* //'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">)</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">curl</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -i</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -X</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> POST</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> localhost:8080/webhook</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -H</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> "x-hub-signature-256: sha256=</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">$SIG</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -d</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> "</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">$BODY</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Detén el servidor con <code>Ctrl+C</code> y revisa que el log termine con <code>apagando</code> y <code>apagado</code>.</p>
+<h2 id="llevalo-a-un-contenedor">Llévalo a un contenedor</h2>
+<p>El <code>Dockerfile</code> se construye desde la raíz del repositorio. Estos pasos sirven para cualquier plataforma que ejecute contenedores:</p>
+<ol>
+<li>Crea un <code>.dockerignore</code> en la raíz con <code>node_modules</code> y <code>.env</code>, para no enviar dependencias ni secretos al contexto de construcción.</li>
+<li>Construye y prueba en local:</li>
+</ol>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> build</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -f</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> labs/15-despliegue/Dockerfile</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -t</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> mostrador-webhook</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> .</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">docker</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> run</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --rm</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -p</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 8080:8080</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -e</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> GROQ_API_KEY</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> -e</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> WEBHOOK_SECRET</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> mostrador-webhook</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<ol start="3">
+<li>En la plataforma, define <code>GROQ_API_KEY</code> y <code>WEBHOOK_SECRET</code> como secretos, no como argumentos de construcción.</li>
+<li>Configura la comprobación de salud contra <code>GET /health</code> y un periodo de gracia mayor que tu turno más largo.</li>
+<li>Mantén una sola instancia mientras el almacenamiento esté en memoria. Antes de escalar, lleva las interfaces de la tabla de arriba a Postgres.</li>
+<li>Registra en el canal la URL pública de <code>/webhook</code>, envía un mensaje de prueba y busca <code>respuesta_enviada</code> en el log.</li>
+</ol>
+<p>La imagen ejecuta TypeScript con <code>tsx</code> para no añadir un paso de compilación al laboratorio. En un servicio propio, compila y arranca con <code>node</code> sobre JavaScript.</p>
+<h2 id="errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</h2>
+<ul>
+<li><strong>401 con una firma que parece correcta.</strong> Hipótesis: verificas sobre el JSON reserializado. Comprobación: compara la longitud del cuerpo que firmas con la del que recibes.</li>
+<li><strong>La serialización falla o <code>idle()</code> no termina.</strong> Hipótesis: usas <code>await</code> dentro de <code>enqueue</code> en vez de guardar la promesa, o un rechazo rompió la cadena. Comprobación: <code>enqueue</code> no es <code>async</code> y <code>worker.size()</code> vuelve a 0.</li>
+<li><strong>Una respuesta se envía dos veces.</strong> Hipótesis: no usas <code>claimDue</code>, o marcas <code>sent</code> antes de enviar. Comprobación: <code>sender.attempts</code> frente a <code>sender.sent.length</code> en la prueba de reintentos.</li>
+<li><strong>La imagen falla en <code>pnpm install</code>.</strong> Hipótesis: construiste desde <code>labs/</code> y no desde la raíz, donde están <code>pnpm-lock.yaml</code> y <code>pnpm-workspace.yaml</code>. Comprobación: el último argumento de <code>docker build</code> es la raíz del repositorio.</li>
+</ul>
+<h2 id="criterios-de-aceptacion">Criterios de aceptación</h2>
+<ul class="checklist"><li><label><input type="checkbox" data-check="lab15-k6-0"> <span><code>pnpm test 15-despliegue</code> en verde: 31 pruebas</span></label></li><li><label><input type="checkbox" data-check="lab15-k6-1"> <span>El webhook nunca llama al modelo dentro de la petición</span></label></li><li><label><input type="checkbox" data-check="lab15-k6-2"> <span>Sin secreto, el servicio no arranca</span></label></li><li><label><input type="checkbox" data-check="lab15-k6-3"> <span>Ningún <code>Date.now()</code> en <code>src/outbox.ts</code> ni en <code>src/worker.ts</code>: el tiempo llega por <code>now</code></span></label></li><li><label><input type="checkbox" data-check="lab15-k6-4"> <span><code>pnpm lab 15</code> muestra un duplicado descartado y un apagado ordenado</span></label></li><li><label><input type="checkbox" data-check="lab15-k6-5"> <span>La imagen construye y responde en <code>/health</code>; ningún secreto en el repositorio ni en la imagen</span></label></li></ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<div class="tabla"><table class="rubrica" data-rubrica="lab15-r7"><thead><tr><th>Eje</th><th>Inicial</th><th>Sólido</th><th>Ejemplar</th></tr></thead><tbody><tr><th scope="row">Corrección</th><td><label><input type="radio" name="lab15-r7-0" value="1"> <span>Pasan los hitos 1 y 2</span></label></td><td><label><input type="radio" name="lab15-r7-0" value="2"> <span>Pasan los cinco hitos</span></label></td><td><label><input type="radio" name="lab15-r7-0" value="3"> <span>Sabes qué prueba falla si quitas cada pieza</span></label></td></tr><tr><th scope="row">Robustez</th><td><label><input type="radio" name="lab15-r7-1" value="1"> <span>Responde 200, pero un fallo pierde el mensaje</span></label></td><td><label><input type="radio" name="lab15-r7-1" value="2"> <span>Nada se pierde ni se duplica ante reentregas y fallos del canal</span></label></td><td><label><input type="radio" name="lab15-r7-1" value="3"> <span>Explicas qué pasa si el proceso muere en cada punto</span></label></td></tr><tr><th scope="row">Operación</th><td><label><input type="radio" name="lab15-r7-2" value="1"> <span>No hay health o siempre dice ok</span></label></td><td><label><input type="radio" name="lab15-r7-2" value="2"> <span>Health con cola y outbox; apagado ordenado</span></label></td><td><label><input type="radio" name="lab15-r7-2" value="3"> <span>La imagen corre sin root, sin secretos y recibe las señales</span></label></td></tr><tr><th scope="row">Diseño</th><td><label><input type="radio" name="lab15-r7-3" value="1"> <span>El manejador HTTP conoce al agente</span></label></td><td><label><input type="radio" name="lab15-r7-3" value="2"> <span>Webhook, worker y outbox se hablan por interfaces</span></label></td><td><label><input type="radio" name="lab15-r7-3" value="3"> <span>Pasar a Postgres solo cambia las implementaciones de <code>ports.ts</code></span></label></td></tr></tbody></table></div>
+<h2 id="explica-tu-codigo">Explica tu código</h2>
+<section class="actividad actividad--explica" data-actividad="lab15-a8">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si el proceso muere justo después de responder 200?</p>
+<div class="actividad__cuerpo"><p>Sigue el mensaje: qué quedó guardado, quién lo retoma y cuántas veces puede ejecutarse el agente.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El mensaje está en la bandeja con estado <code>received</code> y el canal no lo reenviará, porque recibió su 200. Al arrancar, <code>recover()</code> lo reencola. Si el proceso murió después de ejecutar el agente pero antes de marcarlo, el agente corre otra vez: la clave <code>reply:&lt;id&gt;</code> impide una segunda respuesta, y las herramientas de riesgo necesitan la idempotencia del laboratorio 14.</p>
+<p>Con el almacenamiento en memoria de este laboratorio, la bandeja también muere con el proceso. Por eso el paso a Postgres va antes del tráfico real.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab15-a8" value="si"> Acerté</label>
+<label><input type="radio" name="lab15-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="lab15-a8" value="no"> No</label></fieldset></div>
+</section>
+<section class="actividad actividad--explica" data-actividad="lab15-a9">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si despachas el outbox desde dos instancias?</p>
+<div class="actividad__cuerpo"></div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Depende de <code>claimDue</code>. Si reservar y marcar <code>sending</code> es una sola operación atómica, cada fila la toma una instancia y no hay envíos dobles. Si primero lees y después marcas, dos instancias leen la misma fila y el cliente recibe dos mensajes.</p>
+<p>Queda el caso de la instancia que muere con filas en <code>sending</code>: hace falta un plazo tras el cual una fila reservada vuelve a estar disponible. Es el defecto que viste en closy-bot.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab15-a9" value="si"> Acerté</label>
+<label><input type="radio" name="lab15-a9" value="parcial"> En parte</label>
+<label><input type="radio" name="lab15-a9" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="solucion-de-referencia">Solución de referencia</h2>
+<p>Está en <code>labs/15-despliegue/solution/</code>:</p>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test:solution</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 15-despliegue</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 15</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --solution</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<details class="plegable plegable--solucion"><summary>Solución: Las decisiones que importan</summary><div class="plegable__cuerpo"><ul>
+<li><strong>El webhook no conoce al agente.</strong> Solo ve una bandeja y algo con <code>enqueue</code>; por eso los hitos 1 y 2 se prueban con un worker espía.</li>
+<li><strong>La cadena de promesas es la cola.</strong> <code>enqueue</code> encadena y devuelve. Los errores se capturan dentro de la cadena para que un mensaje fallido no bloquee a los siguientes.</li>
+<li><strong>La respuesta de respaldo también pasa por el outbox.</strong> Un fallo del agente produce una respuesta explícita y un mensaje <code>failed</code> para revisar, no silencio.</li>
+<li><strong><code>shutdown</code> no cierra el servidor HTTP.</strong> Marca, vacía y entrega; cerrar el puerto y salir es trabajo de <code>main.ts</code>.</li>
+</ul>
+</div></details>
+<h2 id="extensiones">Extensiones</h2>
+<ul>
+<li>Implementa <code>Inbox</code> y <code>Outbox</code> sobre PGlite con las sentencias que describe <code>src/ports.ts</code>, y un plazo que rescate filas en <code>sending</code>.</li>
+<li>Junta en un solo turno los mensajes de una conversación que llegan con menos de dos segundos de diferencia.</li>
+<li>Envuelve las herramientas con <code>protect</code> del laboratorio 14, con el id del mensaje como <code>scope</code>, y habilita las de riesgo.</li>
+</ul>
+<aside class="nota nota--proyecto"><p class="nota__titulo">Llévalo a tu proyecto</p><p>Dibuja el recorrido de un mensaje en tu sistema, del canal a la respuesta, y marca en cada flecha qué pasa si el proceso muere ahí. Donde la respuesta sea «se pierde» o «se repite», falta una pieza de este laboratorio. Si tu proyecto es closy-bot: mueve el orchestrator a un worker de entrada, dale un llamador a <code>markAsProcessed()</code> y rescata las filas atascadas en <code>SENDING</code>.</p>
+</aside>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="lab15"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="m15-despliegue.html"><span>Anterior</span>Despliegue y operación</a>
+<a class="pie__sig" href="caso-closy-bot.html"><span>Siguiente</span>closy-bot: router y flujos deterministas</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#antes-de-empezar">Antes de empezar</a></li><li class="indice__n2"><a href="#pruebalo-con-el-modelo-real">Pruébalo con el modelo real</a></li><li class="indice__n2"><a href="#llevalo-a-un-contenedor">Llévalo a un contenedor</a></li><li class="indice__n2"><a href="#errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</a></li><li class="indice__n2"><a href="#criterios-de-aceptacion">Criterios de aceptación</a></li><li class="indice__n2"><a href="#autoevaluacion">Autoevaluación</a></li><li class="indice__n2"><a href="#explica-tu-codigo">Explica tu código</a></li><li class="indice__n2"><a href="#solucion-de-referencia">Solución de referencia</a></li><li class="indice__n2"><a href="#extensiones">Extensiones</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

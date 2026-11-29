@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 14. Trazas, reintentos e idempotencia | Agentes con código</title>
+<meta name="description" content="Instrumentas a Mostrador con OpenTelemetry y lo haces tolerante a fallos con reintentos, idempotencia por clave, checkpoints con reanudación y detección de bucles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="lab14" data-tipo="lab" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab es-actual" data-pagina="lab14"><a href="lab14-trazas.html" aria-current="page"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--lab"><header class="cabecera cabecera--lab">
+<p class="cabecera__rotulo">Laboratorio 14</p>
+<h1>Trazas, reintentos e idempotencia</h1>
+<p class="cabecera__resumen">Instrumentas a Mostrador con OpenTelemetry y lo haces tolerante a fallos con reintentos, idempotencia por clave, checkpoints con reanudación y detección de bucles.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>4 h</dd></div><div><dt>Dificultad</dt><dd>Difícil</dd></div><div><dt>Antes</dt><dd><a href="m14-observabilidad-y-confiabilidad.html">Módulo 14</a></dd></div><div><dt>Carpeta</dt><dd><code>labs/14-trazas</code></dd></div><div><dt>Entregas</dt><dd>Un agente trazado que sobrevive a una caída después de un reembolso sin repetirlo, con 36 pruebas en verde.</dd></div><div><dt>Teoría</dt><dd><a href="m14-observabilidad-y-confiabilidad.html">Observabilidad y confiabilidad</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Implementar spans de modelo, herramienta y ejecución con atributos <code>gen_ai.*</code> y sin contenido por defecto</li><li>Implementar reintentos con espera exponencial, jitter, <code>retry-after</code> y plazo por intento</li><li>Implementar idempotencia por clave para herramientas de riesgo, con los tres estados de la clave</li><li>Implementar un loop con checkpoint por paso que se reanuda sin repetir llamadas al modelo ni efectos</li><li>Detectar la misma llamada repetida y detener la ejecución con un motivo explícito</li></ul></section><div class="prosa"><p>Cuando Mostrador falla no sabes qué pasó, y un reintento o un despliegue a mitad de turno pueden duplicar un reembolso. Aquí le pones trazas y las cuatro piezas de confiabilidad del módulo. El resultado observable: provocas una caída justo después de un reembolso, reanudas, y la tienda registra un solo efecto.</p>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
+<p>Trabajas en <code>labs/14-trazas/</code>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/semconv.ts</code>, <code>src/context.ts</code>, <code>src/report.ts</code></td>
+<td>Resueltos: nombres de atributos, gestor de contexto, árbol de spans y costo por cliente</td>
+</tr>
+<tr>
+<td><code>src/errors.ts</code>, <code>src/clock.ts</code>, <code>src/canonical.ts</code>, <code>src/stores.ts</code></td>
+<td>Resueltos: errores HTTP, espera inyectable, firma canónica, almacenes de claves y de checkpoints</td>
+</tr>
+<tr>
+<td><code>src/tracing.ts</code></td>
+<td>Lo escribes en el hito 1</td>
+</tr>
+<tr>
+<td><code>src/retry.ts</code></td>
+<td>Lo escribes en el hito 2 (<code>RetryingClient</code> ya está)</td>
+</tr>
+<tr>
+<td><code>src/idempotency.ts</code></td>
+<td>Lo escribes en el hito 3</td>
+</tr>
+<tr>
+<td><code>src/durable.ts</code></td>
+<td>Lo escribes en los hitos 4 y 5</td>
+</tr>
+<tr>
+<td><code>test/</code>, <code>run.ts</code></td>
+<td>Resueltos. Las pruebas son el contrato: no las edites</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> labs</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 14-trazas</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Al empezar fallan las 36 pruebas con errores que empiezan por <code>TODO(hito N)</code>. Ninguna usa la red ni espera tiempo real: el modelo es <code>ScriptedModel</code>, los spans van a un exportador en memoria y el reloj es falso. Las pruebas del hito 1 registran un gestor de contexto (<code>enableContextPropagation()</code> de <code>src/context.ts</code>); sin él, el span activo se pierde en el primer <code>await</code>. En producción lo registra el SDK de Node.</p>
+<section class="hito" data-hito="lab14-h1"><header class="hito__cab"><h3 id="lab14-h1">Hito 1. Spans para el modelo, las herramientas y la ejecución</h3><label class="hito__hecho"><input type="checkbox" data-check="lab14-h1"> Hecho</label></header><p>En <code>src/tracing.ts</code> implementa <code>inSpan</code>, <code>TracedClient.chat</code>, <code>traceTool</code> y <code>traceRun</code>. Los nombres de atributos están en <code>ATTR</code> y <code>OP</code> (<code>src/semconv.ts</code>); no escribas cadenas <code>gen_ai.…</code> a mano.</p>
+<p>El span <code>chat &lt;modelo&gt;</code> es de tipo <code>CLIENT</code> y lleva proveedor, modelos, tokens, <code>finish_reasons</code> y costo. El span <code>execute_tool &lt;nombre&gt;</code> lleva el nombre y el id de la llamada, sin argumentos. El contenido de los mensajes solo aparece con <code>captureContent</code>, y pasa antes por <code>redact</code>. En un error, <code>error.type</code> es el estado HTTP o, si no hay, el nombre de la clase (<code>err.constructor.name</code>).</p>
+<p>Pasan a verde las ocho pruebas <code>hito 1</code>, entre ellas <code>hito 1: por defecto el span no lleva el contenido del prompt ni de la respuesta</code> y <code>hito 1: los spans de modelo y herramientas cuelgan del span invoke_agent de la conversación</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Un span se abre y se cierra <strong>siempre</strong>, también si hubo un error. Si escribes ese ciclo una vez en <code>inSpan</code>, las otras tres funciones solo deciden nombre, tipo y atributos.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p><code>tracer.startActiveSpan(nombre, opciones, fn)</code> deja el span activo mientras corre <code>fn</code>: los que se abran dentro salen como hijos. El cierre va en un <code>finally</code>; los atributos de la respuesta, con <code>span.setAttributes</code> después del <code>await</code>.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab14-h2"><header class="hito__cab"><h3 id="lab14-h2">Hito 2. Reintentos con backoff, <code>retry-after</code> y plazo</h3><label class="hito__hecho"><input type="checkbox" data-check="lab14-h2"> Hecho</label></header><p>En <code>src/retry.ts</code> implementa <code>isRetryable</code>, <code>delayFor</code>, <code>withTimeout</code> y <code>retry</code>. Usa <code>statusOf</code>, <code>headerOf</code> e <code>isConnectionError</code> de <code>src/errors.ts</code>, que leen tanto los errores del lab como los de <code>groq-sdk</code>.</p>
+<p>Pasan a verde las ocho pruebas <code>hito 2</code>, entre ellas <code>hito 2: retry-after manda sobre la espera calculada</code> y <code>hito 2: un intento que no responde vence por timeout y el siguiente recupera</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Son cuatro decisiones: si se repite, cuánto se espera, cuánto dura un intento y cuándo rendirse. Con jitter completo, la espera es un valor al azar entre cero y el tope del intento que acaba de fallar.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>En <code>withTimeout</code> hay dos cancelaciones cruzadas, cada una con su <code>AbortController</code>: si vence el plazo, se aborta la llamada; si la llamada termina, se aborta el temporizador. Todo el tiempo pasa por el <code>sleep</code> inyectado, nunca por <code>setTimeout</code>.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab14-h3"><header class="hito__cab"><h3 id="lab14-h3">Hito 3. Idempotencia por clave</h3><label class="hito__hecho"><input type="checkbox" data-check="lab14-h3"> Hecho</label></header><p>En <code>src/idempotency.ts</code> implementa <code>idempotent</code> y <code>protect</code>. La clave es <code>${scope}:${signature(tool.name, input)}</code>, con <code>signature</code> de <code>src/canonical.ts</code>. El almacén (<code>src/stores.ts</code>) tiene tres operaciones: <code>claim</code>, <code>complete</code> y <code>release</code>.</p>
+<p>Pasan a verde las siete pruebas <code>hito 3</code>, que miran <code>store.efectos</code>, el registro de efectos reales de la tienda. Fíjate en <code>hito 3: si falla guardar el resultado, el efecto no se repite en el reintento</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Al reservar una clave hay tres desenlaces: nueva, con resultado o en curso. Y dos fallos distintos: la herramienta lanzó (no hubo efecto; se puede reintentar) o falló la anotación del resultado (el efecto ya ocurrió; no se puede).</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>El <code>catch</code> que libera la clave debe cubrir solo la ejecución de la herramienta, no el <code>complete</code>. El error del caso «en curso» lo va a leer el modelo: dile qué pasó y qué hacer.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab14-h4"><header class="hito__cab"><h3 id="lab14-h4">Hito 4. Checkpoint por paso y reanudación</h3><label class="hito__hecho"><input type="checkbox" data-check="lab14-h4"> Hecho</label></header><p>En <code>src/durable.ts</code> implementa <code>pendingCalls</code> y <code>runDurable</code>. Al entrar, carga el checkpoint de <code>runId</code> o crea el estado inicial. Guarda un checkpoint después de cada respuesta del modelo y de cada resultado de herramienta.</p>
+<p>Pasan a verde las siete pruebas <code>hito 4</code>. En ellas el proceso «muere» porque una escritura del almacén lanza un error, y una segunda llamada con el mismo <code>runId</code> continúa. Lee juntas <code>hito 4: una caída entre el efecto y el checkpoint no repite el reembolso si la herramienta es idempotente</code> y <code>hito 4: sin idempotencia, la misma caída duplica el reembolso</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>No guardes «en qué línea iba». Haz que el loop deduzca el siguiente movimiento de los mensajes: ¿hay llamadas sin respuesta?, ¿lo último es una respuesta final? Así reanudar no necesita código propio.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>El cuerpo del <code>while</code> no empieza llamando al modelo, sino atendiendo lo pendiente. <code>pendingCalls</code> compara los <code>id</code> de los <code>tool_calls</code> del último mensaje del asistente con los <code>tool_call_id</code> de los mensajes <code>tool</code> que le siguen.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab14-h5"><header class="hito__cab"><h3 id="lab14-h5">Hito 5. Detección de bucles</h3><label class="hito__hecho"><input type="checkbox" data-check="lab14-h5"> Hecho</label></header><p>En <code>src/durable.ts</code> implementa <code>findLoop</code> y úsala al inicio de cada vuelta de <code>runDurable</code>: si la misma herramienta con los mismos argumentos se pidió <code>maxRepeats</code> veces, termina con <code>stopReason: 'loop'</code> sin ejecutar esa última llamada.</p>
+<p>Pasan a verde las seis pruebas <code>hito 5</code>, entre ellas <code>hito 5: el orden de las claves y las llamadas intercaladas no esconden el bucle</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Un bucle no siempre es consecutivo: A, B, A, B, A también lo es. Cuenta apariciones en toda la conversación, no rachas.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p><code>signatureOfRaw</code> de <code>src/canonical.ts</code> da una firma estable aunque cambie el orden de las claves o el JSON venga mal formado. Un <code>Map</code> de firma a contador basta.</p>
+</div></details>
+</section>
+<h2 id="pruebalo-con-el-modelo-real">Pruébalo con el modelo real</h2>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 14</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">              # una pregunta trazada</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 14</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --caida</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">   # además, una caída después de un reembolso y la reanudación</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Deberías ver la conversación con el código de actores, y al final el árbol de spans y el costo por cliente:</p>
+<figure class="codigo" data-lang="text"><pre class="shiki"><code>invoke_agent mostrador · 1840 ms
+  chat openai/gpt-oss-20b · 620 ms · 412→31 tokens
+  execute_tool consultar_pedido · 0 ms
+  chat openai/gpt-oss-20b · 540 ms · 590→44 tokens</code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Los números son ilustrativos. Con <code>--caida</code> aparecen dos árboles más: el primero termina en ERROR después de <code>execute_tool crear_reembolso</code>; el segundo pasa otra vez por esa herramienta y por una sola llamada al modelo. La línea final debe decir <code>reanudada=true</code> y mostrar un solo efecto.</p>
+<p>Son de dos a cuatro llamadas a <code>openai/gpt-oss-20b</code> con prompts cortos, por debajo del límite de 8.000 tokens por minuto del plan gratuito (verificado en noviembre de 2026). El script pone <code>maxRetries: 0</code> en el cliente de Groq porque los reintentos son los tuyos: un <code>429</code> se ve como un span <code>chat</code> en ERROR seguido de otro correcto.</p>
+<h2 id="errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</h2>
+<ul>
+<li><strong>Los spans salen todos como raíces.</strong> Hipótesis: usaste <code>startSpan</code> en vez de <code>startActiveSpan</code>, o cerraste el span antes del <code>await</code>. Comprobación: imprime <code>parentSpanContext</code> de un span <code>chat</code>; debe tener el <code>spanId</code> de la raíz.</li>
+<li><strong>La prueba de timeout se cuelga, o <code>reloj.waits</code> trae valores de más.</strong> Hipótesis: hay un <code>setTimeout</code> real, o llamas a <code>sleep</code> para el plazo aunque no haya <code>timeoutMs</code>. Comprobación: <code>setTimeout</code> solo debe existir en <code>clock.ts</code>, y sin plazo <code>withTimeout</code> no toca el reloj.</li>
+<li><strong>Tras reanudar hay dos efectos.</strong> Hipótesis: liberas la clave cuando falla algo que no es la herramienta, o la clave incluye el <code>callId</code>. Comprobación: antes de la segunda ejecución, <code>claves.records</code> debe tener una clave en <code>done</code>.</li>
+</ul>
+<h2 id="criterios-de-aceptacion">Criterios de aceptación</h2>
+<ul class="checklist"><li><label><input type="checkbox" data-check="lab14-k6-0"> <span><code>pnpm test 14-trazas</code> en verde: 36 pruebas</span></label></li><li><label><input type="checkbox" data-check="lab14-k6-1"> <span>Ningún atributo <code>gen_ai.*</code> escrito a mano fuera de <code>src/semconv.ts</code></span></label></li><li><label><input type="checkbox" data-check="lab14-k6-2"> <span>Sin <code>captureContent</code>, ningún span contiene texto de los mensajes ni argumentos de herramientas</span></label></li><li><label><input type="checkbox" data-check="lab14-k6-3"> <span>Ningún <code>setTimeout</code> fuera de <code>src/clock.ts</code></span></label></li><li><label><input type="checkbox" data-check="lab14-k6-4"> <span><code>pnpm lab 14 -- --caida</code> termina con <code>reanudada=true</code> y un solo reembolso en los efectos</span></label></li><li><label><input type="checkbox" data-check="lab14-k6-5"> <span>Ningún secreto en el repositorio</span></label></li></ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<div class="tabla"><table class="rubrica" data-rubrica="lab14-r7"><thead><tr><th>Eje</th><th>Inicial</th><th>Sólido</th><th>Ejemplar</th></tr></thead><tbody><tr><th scope="row">Corrección</th><td><label><input type="radio" name="lab14-r7-0" value="1"> <span>Pasan los hitos 1 a 3</span></label></td><td><label><input type="radio" name="lab14-r7-0" value="2"> <span>Pasan los cinco hitos</span></label></td><td><label><input type="radio" name="lab14-r7-0" value="3"> <span>Sabes qué prueba cubre cada ventana de fallo</span></label></td></tr><tr><th scope="row">Robustez</th><td><label><input type="radio" name="lab14-r7-1" value="1"> <span>Reintentas cualquier error</span></label></td><td><label><input type="radio" name="lab14-r7-1" value="2"> <span>Solo lo reintentable, con plazo y <code>retry-after</code></span></label></td><td><label><input type="radio" name="lab14-r7-1" value="3"> <span>La clave «en curso» y el fallo de <code>complete</code> tienen tratamiento explícito</span></label></td></tr><tr><th scope="row">Legibilidad de trazas</th><td><label><input type="radio" name="lab14-r7-2" value="1"> <span>Hay spans, pero sueltos</span></label></td><td><label><input type="radio" name="lab14-r7-2" value="2"> <span>Árbol con raíz por conversación, tokens y errores</span></label></td><td><label><input type="radio" name="lab14-r7-2" value="3"> <span>Costo por cliente y ningún dato personal en atributos</span></label></td></tr><tr><th scope="row">Diseño</th><td><label><input type="radio" name="lab14-r7-3" value="1"> <span>El loop tiene una rama especial para reanudar</span></label></td><td><label><input type="radio" name="lab14-r7-3" value="2"> <span>Empezar y reanudar son el mismo camino</span></label></td><td><label><input type="radio" name="lab14-r7-3" value="3"> <span>El siguiente movimiento se deduce solo de los mensajes guardados</span></label></td></tr></tbody></table></div>
+<h2 id="explica-tu-codigo">Explica tu código</h2>
+<section class="actividad actividad--explica" data-actividad="lab14-a8">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si la clave incluye el <code>callId</code>?</p>
+<div class="actividad__cuerpo"><p>Cambia la clave a <code>${scope}:${ctx.callId}</code>. ¿Qué pruebas de los hitos 3 y 4 seguirían pasando y cuáles no?</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>La reanudación del hito 4 seguiría funcionando: el <code>tool_call</code> guardado en el checkpoint conserva su id. Fallarían las del hito 3 en las que la misma operación llega con otro id, como <code>un modelo que repite la llamada dentro del loop…</code>. El <code>callId</code> identifica una petición del modelo, no una operación del negocio.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab14-a8" value="si"> Acerté</label>
+<label><input type="radio" name="lab14-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="lab14-a8" value="no"> No</label></fieldset></div>
+</section>
+<section class="actividad actividad--explica" data-actividad="lab14-a9">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si guardas el checkpoint antes de ejecutar la herramienta?</p>
+<div class="actividad__cuerpo"><p>Supón que, para «no perder nada», guardas antes de ejecutar. ¿Qué ventana cierras y cuál abres?</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Ninguna se cierra. El checkpoint ya decía «hay una llamada sin respuesta» desde que se guardó la respuesta del modelo. Y si guardaras un resultado antes de tenerlo, una caída dejaría una herramienta «hecha» que nunca corrió. El orden correcto es efecto, anotación de la clave y checkpoint; la clave en curso cubre la ventana entre los dos primeros.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab14-a9" value="si"> Acerté</label>
+<label><input type="radio" name="lab14-a9" value="parcial"> En parte</label>
+<label><input type="radio" name="lab14-a9" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="solucion-de-referencia">Solución de referencia</h2>
+<p>Está en <code>labs/14-trazas/solution/</code>. Para ejecutarla:</p>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test:solution</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 14-trazas</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 14</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --solution</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --caida</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<details class="plegable plegable--solucion"><summary>Solución: Las decisiones que importan</summary><div class="plegable__cuerpo"><ul>
+<li><strong>Un solo lugar para el ciclo de vida del span.</strong> <code>inSpan</code> abre, registra el error y cierra; lo demás solo elige nombre y atributos.</li>
+<li><strong><code>withTimeout</code> no usa <code>Promise.race</code>.</strong> Una promesa propia con dos controladores deja claro quién cancela a quién y no deja rechazos sin dueño.</li>
+<li><strong>La liberación de la clave cubre solo la ejecución.</strong> Si falla <code>complete</code>, la clave queda en curso a propósito.</li>
+<li><strong><code>runDurable</code> no tiene rama de reanudación.</strong> Cada vuelta mira los mensajes: bucle, llamadas pendientes, respuesta final, tope de pasos y, al final, una llamada al modelo.</li>
+</ul>
+</div></details>
+<h2 id="extensiones">Extensiones</h2>
+<ul>
+<li>Añade un evento <code>retry</code> al span activo desde <code>onRetry</code>, con el intento y la espera.</li>
+<li>Al detectar el bucle, la primera vez devuelve al modelo una observación que le diga que ya recibió ese resultado; corta en la siguiente.</li>
+<li>Sustituye <code>MemoryCheckpointStore</code> por una tabla en PGlite (laboratorio 8).</li>
+</ul>
+<aside class="nota nota--proyecto"><p class="nota__titulo">Llévalo a tu proyecto</p><p>Elige la herramienta más peligrosa de tu agente y escribe cuál es su clave de idempotencia, dónde se guarda y qué hace el agente cuando la clave quedó en curso. Después dibuja el árbol de spans de un turno real y marca los atributos que necesitas para tus tres primeras alertas. Donde tu respuesta a «¿qué pasa si el proceso muere aquí?» sea «no sé», va tu siguiente checkpoint.</p>
+</aside>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="lab14"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="m14-observabilidad-y-confiabilidad.html"><span>Anterior</span>Observabilidad y confiabilidad</a>
+<a class="pie__sig" href="m15-despliegue.html"><span>Siguiente</span>Despliegue y operación</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#antes-de-empezar">Antes de empezar</a></li><li class="indice__n2"><a href="#pruebalo-con-el-modelo-real">Pruébalo con el modelo real</a></li><li class="indice__n2"><a href="#errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</a></li><li class="indice__n2"><a href="#criterios-de-aceptacion">Criterios de aceptación</a></li><li class="indice__n2"><a href="#autoevaluacion">Autoevaluación</a></li><li class="indice__n2"><a href="#explica-tu-codigo">Explica tu código</a></li><li class="indice__n2"><a href="#solucion-de-referencia">Solución de referencia</a></li><li class="indice__n2"><a href="#extensiones">Extensiones</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

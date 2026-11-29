@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frameworks, SDK y protocolos | Agentes con código</title>
+<meta name="description" content="Qué te ahorra y qué te cobra un framework de agentes, cómo elegir uno en TypeScript y qué resuelven MCP, A2A, AG-UI y Agent Skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m10" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html" aria-current="page"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 10</p>
+<h1>Frameworks, SDK y protocolos</h1>
+<p class="cabecera__resumen">Qué te ahorra y qué te cobra un framework de agentes, cómo elegir uno en TypeScript y qué resuelven MCP, A2A, AG-UI y Agent Skills.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>1,5 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m03-loop-del-agente.html">Módulo 3</a>, <a href="m06-multiagente.html">Módulo 6</a>, <a href="m07-planes-y-humanos.html">Módulo 7</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab10-ai-sdk-y-mcp.html">Lab 10. El mismo agente con AI SDK y un servidor MCP</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Explicar qué partes del agente que escribiste a mano reemplaza un framework y cuáles siguen siendo tuyas.</li><li>Elegir entre Vercel AI SDK, LangGraph.js, Mastra y los SDK de proveedor con criterios explícitos.</li><li>Reconocer en un tutorial las API y los proyectos que ya no están vigentes.</li><li>Distinguir MCP, A2A, AG-UI y Agent Skills por la frontera que cubre cada uno.</li><li>Ubicar la ejecución durable y los gateways en el mapa, sin implementarlos todavía.</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m10-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">Antes de migrar, haz el inventario</p>
+<div class="actividad__cuerpo"><p>Llevas siete módulos escribiendo Mostrador a mano: <code>ChatClient</code> y su adaptador de Groq, <code>executeToolCall</code>, <code>runAgent</code>, <code>fitToBudget</code>, los workflows, <code>delegar</code> y la pausa con aprobación. Alguien propone: «pasémonos a un framework y dejamos de mantener todo eso».</p>
+<p>Escribe dos listas: qué código esperas borrar y qué seguirá siendo tuyo.</p>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p><strong>Se va:</strong> el adaptador de proveedor, el loop con su tope de pasos, la validación de argumentos, la conversión de errores en observaciones, el streaming y, según el framework, la persistencia y la pausa.</p>
+<p><strong>Se queda:</strong> las herramientas (descripción, esquema, errores accionables, autorización), el system prompt, qué entra al contexto, la política de riesgo, los evals y saber qué hace el loop por defecto.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m10-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m10-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m10-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="calentamiento">Calentamiento</h2>
+<section class="quiz" data-quiz="m10-q2"><p class="quiz__titulo">Lo que ya sabes</p><fieldset class="quiz__p" data-p="0"><legend><p>Una herramienta lanza una excepción a mitad del loop. Según el módulo 2, ¿qué recibe el modelo?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El stack trace completo</span><span class="quiz__exp" hidden>Gasta tokens y no dice qué hacer distinto.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un mensaje <code>tool</code> que dice qué falló y cómo corregirlo</span><span class="quiz__exp" hidden>El error es una observación: el modelo puede reintentar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: la excepción sube a quien llamó</span><span class="quiz__exp" hidden>Un error recuperable tumbaría la conversación.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Pones la hora con segundos en la primera línea del system prompt de cada petición. ¿Qué pasa con el costo (módulo 4)?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Se rompe el prefijo estable y no hay caché de prompt</span><span class="quiz__exp" hidden>La caché exige un prefijo idéntico; lo que cambia va al final.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Nada: son pocos tokens</span><span class="quiz__exp" hidden>El costo viene de lo que esos tokens invalidan.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">La caché mejora</span><span class="quiz__exp" hidden>Funciona por prefijo repetido, no por identificador.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>El modelo pide <code>crear_reembolso</code> por 250.000 pesos. Con la política del lab 7, ¿qué hace el loop?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Le dice al modelo que no tiene permiso</span><span class="quiz__exp" hidden>Eso es rechazar un caso legítimo.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Devuelve un estado <code>paused</code> serializable y espera</span><span class="quiz__exp" hidden>Sobre 200.000 pesos decide una persona.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Ejecuta y avisa después</span><span class="quiz__exp" hidden>Es irreversible: avisar no es aprobar.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="que-te-ahorra-un-framework-y-que-te-cobra">Qué te ahorra un framework y qué te cobra</h2>
+<p>El loop no es lo difícil: el del kit ocupa unas treinta líneas. Lo que vende un framework es lo que lo rodea, en cinco ejes.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Lo que escribiste a mano</th>
+<th>Lo que ofrece un framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portabilidad de proveedor</td>
+<td><code>ChatClient</code> y <code>GroqClient</code></td>
+<td>El mismo código contra varios proveedores</td>
+</tr>
+<tr>
+<td>Estado, pausa y reanudación</td>
+<td>El estado <code>paused</code> del lab 7</td>
+<td>Checkpoints e interrupciones</td>
+</tr>
+<tr>
+<td>Streaming hacia la interfaz</td>
+<td>Nada todavía</td>
+<td>Eventos tipados hasta la UI</td>
+</tr>
+<tr>
+<td>Observabilidad y evals</td>
+<td><code>onStep</code> y <code>traza</code></td>
+<td>Trazas integradas</td>
+</tr>
+<tr>
+<td>Harness con batería incluida</td>
+<td><code>fitToBudget</code> y <code>delegar</code></td>
+<td>Archivos, shell, subagentes, compactación y skills</td>
+</tr>
+</tbody>
+</table></div>
+<p>El último eje es la convergencia del año: Claude Agent SDK, Deep Agents de LangChain y el <code>HarnessAgent</code> del AI SDK llaman <em>harness</em> al mismo paquete de capacidades.</p>
+<p>A cambio pagas cuatro cosas:</p>
+<ol>
+<li><strong>Decisiones por defecto que no ves.</strong> En AI SDK 7, <code>generateText</code> da un solo paso sin <code>stopWhen</code>, <code>ToolLoopAgent</code> da hasta 20 y las herramientas de un mismo turno corren en paralelo salvo que fijes <code>toolCallConcurrency</code>.</li>
+<li><strong>Rotación de versiones.</strong> AI SDK 7 renombró opciones centrales y dejó de publicar CommonJS. OpenAI Agents SDK sigue en 0.x: «The leading 0 indicates the SDK is still evolving rapidly».</li>
+<li><strong>Acoplamiento.</strong> Claude Agent SDK solo corre modelos Claude y lanza un subproceso por sesión.</li>
+<li><strong>Capas que tapan el prompt.</strong> Anthropic pide que, si usas un framework, «ensure you understand the underlying code».</li>
+</ol>
+<aside class="nota nota--clave"><p class="nota__titulo">Idea clave</p><p>Un framework es otro adaptador sobre el contrato que ya conoces: mensajes, <code>tool_calls</code> y mensajes <code>tool</code>. Adóptalo por lo que rodea al loop, no por el loop.</p>
+</aside>
+<section class="quiz" data-quiz="m10-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Mostrador tiene un proveedor, seis herramientas y las aprobaciones del lab 7. Ahora quieren ver la respuesta token a token en un panel de React. ¿Qué eje justifica un framework?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Streaming hacia la interfaz</span><span class="quiz__exp" hidden>Es lo que no tienes y cuesta escribir bien.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Portabilidad de proveedor</span><span class="quiz__exp" hidden>Con un proveedor y tu <code>ChatClient</code>, eso ya está resuelto.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El loop de herramientas</span><span class="quiz__exp" hidden>Ya lo escribiste y lo entiendes.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="el-mapa-en-typescript">El mapa en TypeScript</h2>
+<p>Seis opciones cubren casi todo lo que vas a encontrar (verificado en noviembre de 2026).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Qué es y dónde vive el estado</th>
+<th>Elígela cuando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vercel AI SDK 7</td>
+<td>Capa de proveedor y loop de herramientas (<code>generateText</code>, <code>ToolLoopAgent</code>). Tú guardas los mensajes</td>
+<td>Quieres portabilidad y streaming con poca abstracción</td>
+</tr>
+<tr>
+<td>LangGraph.js</td>
+<td>Orquestación de bajo nivel con estado. Checkpointer por hilo</td>
+<td>Grafo, pausas y reanudación son parte del diseño</td>
+</tr>
+<tr>
+<td>Mastra</td>
+<td>Agentes, workflows en grafo, memoria, RAG y evals. Storage propio</td>
+<td>Prefieres un solo stack con todo incluido</td>
+</tr>
+<tr>
+<td>OpenAI Agents SDK</td>
+<td>Runner ligero: handoffs, guardrails, sesiones y tracing</td>
+<td>El diseño gira alrededor de handoffs</td>
+</tr>
+<tr>
+<td>Claude Agent SDK</td>
+<td>Claude Code como librería: subproceso con archivos, shell y permisos. Sesiones en disco</td>
+<td>El agente necesita archivos y shell reales</td>
+</tr>
+<tr>
+<td>Google ADK</td>
+<td>Orquestación secuencial, paralela y en loop, con UI de desarrollo</td>
+<td>Ya despliegas en Google Cloud</td>
+</tr>
+</tbody>
+</table></div>
+<p>Descargas semanales en npm, en millones: <code>ai</code> 42,7; <code>@anthropic-ai/claude-agent-sdk</code> 19,1; <code>@langchain/langgraph</code> 4,6; <code>@mastra/core</code> 3,2; <code>@openai/agents</code> 2,1; <code>@google/adk</code> 0,38. Ordenan magnitudes, no cuentan equipos: incluyen dependencias transitivas.</p>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart TD
+  A[&quot;¿Necesita archivos y shell reales?&quot;] --&gt;|Sí| B[&quot;Claude Agent SDK o un sandbox bajo tu loop&quot;]
+  A --&gt;|No| C[&quot;¿Grafo, pausas y reanudación explícitos?&quot;]
+  C --&gt;|Sí| D[&quot;LangGraph.js o Mastra&quot;]
+  C --&gt;|No| E[&quot;¿Te falta portabilidad o streaming a la UI?&quot;]
+  E --&gt;|Sí| F[&quot;Vercel AI SDK&quot;]
+  E --&gt;|No| G[&quot;Tu propio loop&quot;]
+">flowchart TD
+  A[&quot;¿Necesita archivos y shell reales?&quot;] --&gt;|Sí| B[&quot;Claude Agent SDK o un sandbox bajo tu loop&quot;]
+  A --&gt;|No| C[&quot;¿Grafo, pausas y reanudación explícitos?&quot;]
+  C --&gt;|Sí| D[&quot;LangGraph.js o Mastra&quot;]
+  C --&gt;|No| E[&quot;¿Te falta portabilidad o streaming a la UI?&quot;]
+  E --&gt;|Sí| F[&quot;Vercel AI SDK&quot;]
+  E --&gt;|No| G[&quot;Tu propio loop&quot;]
+</pre></figure>
+<p>Con Groq hay letra pequeña: OpenAI Agents SDK usa por defecto la Responses API y exporta sus trazas a OpenAI, así que hay que reconfigurarlo.</p>
+<p><strong>En Python</strong> leerás sobre todo LangChain y LangGraph, que dominan por volumen (36,9 y 13,6 millones de descargas semanales), y Pydantic AI, «the Python AI SDK». CrewAI, smolagents y DSPy existen solo en Python.</p>
+<section class="quiz" data-quiz="m10-q4"><fieldset class="quiz__p" data-p="0"><legend><p>Un flujo de onboarding dura días: pide documentos, espera una revisión humana y retoma. El equipo no quiere escribir la persistencia. ¿Qué pesa más?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Más integraciones de proveedor</span><span class="quiz__exp" hidden>El problema es sobrevivir a la espera, no a qué modelo llamar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El loop más corto: <code>generateText</code></span><span class="quiz__exp" hidden>Ahí la persistencia sigue siendo tuya.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Estado y pausas de primera clase: LangGraph.js o Mastra</span><span class="quiz__exp" hidden>Checkpoints y suspender o reanudar son lo que no quieres mantener.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="lo-que-ya-no-esta-vigente">Lo que ya no está vigente</h2>
+<p>Casi todo el material público es de 2024 y 2025. Antes de copiar un ejemplo, pásalo por esta tabla.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>En tutoriales</th>
+<th>Estado en noviembre de 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AutoGen</td>
+<td>Archivado; su sucesor es Microsoft Agent Framework</td>
+</tr>
+<tr>
+<td>Assistants API de OpenAI</td>
+<td>Apagada el 26 de agosto de 2026; usa Responses API</td>
+</tr>
+<tr>
+<td>Claude Code SDK</td>
+<td>Renombrado a Claude Agent SDK</td>
+</tr>
+<tr>
+<td>AI SDK: <code>parameters</code>, <code>maxSteps</code>, <code>system</code>, <code>generateObject</code></td>
+<td>En la versión 7: <code>inputSchema</code>, <code>stopWhen</code>, <code>instructions</code>, <code>Output.object</code>; solo ESM y Node 22</td>
+</tr>
+<tr>
+<td>LlamaIndex como framework de agentes</td>
+<td>Foco movido al análisis de documentos; sin publicar en TypeScript desde diciembre de 2025</td>
+</tr>
+<tr>
+<td>LangGraph Platform</td>
+<td>Renombrado a LangSmith Agent Server</td>
+</tr>
+<tr>
+<td>MCP con <code>initialize</code>, sesiones y <code>@modelcontextprotocol/sdk</code></td>
+<td>Revisión 2026-07-28 sin estado; SDK en dos paquetes</td>
+</tr>
+</tbody>
+</table></div>
+<section class="actividad actividad--predice" data-actividad="m10-a5">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué deja de funcionar?</p>
+<div class="actividad__cuerpo"><p>Pegas esto en un proyecto con <code>ai</code> 7:</p>
+<figure class="codigo" data-lang="ts"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> result</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> generateText</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  model: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">groq</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'llama-3.3-70b-versatile'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  system: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Eres un asistente de soporte.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  prompt: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Cómo va mi pedido 4821?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  tools: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    consultar_pedido: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">tool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">      description: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Devuelve el estado de un pedido.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">      parameters: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">object</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ pedido_id: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">string</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">() }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">      execute</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">async</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> ({ </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">pedido_id</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> ({ pedido_id, estado: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'en_transito'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  maxSteps: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">});</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>¿Qué rechaza el compilador, qué compila deprecado y qué falla solo al ejecutar?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><ul>
+<li><code>parameters</code> y <code>maxSteps</code> no existen: son <code>inputSchema</code> y <code>stopWhen: isStepCount(5)</code>. Si corriges el esquema y solo borras <code>maxSteps</code>, compila y el loop da un único paso.</li>
+<li><code>system</code> compila: quedó como alias deprecado de <code>instructions</code>.</li>
+<li>El id del modelo es un string válido, pero Groq lo deprecó para los planes gratuito y Developer con fecha 16 de agosto de 2026: el problema aparece al ejecutar.</li>
+</ul>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m10-a5" value="si"> Acerté</label>
+<label><input type="radio" name="m10-a5" value="parcial"> En parte</label>
+<label><input type="radio" name="m10-a5" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="protocolos-mcp-a2a-ag-ui-y-agent-skills">Protocolos: MCP, A2A, AG-UI y Agent Skills</h2>
+<p>Un framework decide cómo escribes tu agente; un protocolo, cómo habla con lo que no es tuyo. Cada nombre cubre una frontera:</p>
+<ul>
+<li><strong>MCP</strong> (Model Context Protocol): agente ↔ herramientas y datos.</li>
+<li><strong>A2A</strong> (Agent2Agent): agente ↔ otro agente, opaco y de otro equipo.</li>
+<li><strong>AG-UI</strong>: agente ↔ interfaz, como flujo de eventos tipados.</li>
+<li><strong>Agent Skills</strong>: no es un protocolo de red, sino una carpeta con un <code>SKILL.md</code> que el agente carga cuando la necesita.</li>
+</ul>
+<p>Un servidor MCP expone <strong>herramientas</strong> que el modelo llama, <strong>recursos</strong> con URI que la aplicación lee y <strong>prompts</strong> con argumentos. El cliente vive en tu agente: descubre con <code>tools/list</code>, ejecuta con <code>tools/call</code> y traduce las definiciones al formato de tu loop. El transporte es <strong>stdio</strong> para un proceso local o <strong>Streamable HTTP</strong> para un servicio remoto.</p>
+<p>La revisión <strong>2026-07-28</strong> dejó atrás casi todos los tutoriales:</p>
+<ul>
+<li>El protocolo queda <strong>sin estado</strong>: sin handshake <code>initialize</code> ni sesiones; cada petición lleva versión y capacidades.</li>
+<li><code>server/discover</code> anuncia qué soporta el servidor.</li>
+<li><strong>Roots, Sampling y Logging</strong> quedan deprecados: si un servidor necesita un modelo, llama al proveedor.</li>
+<li><code>tools/list</code> responde en orden determinista para no romper la caché de prompt.</li>
+</ul>
+<figure class="diagrama"><pre class="mermaid" data-fuente="sequenceDiagram
+  participant A as Agente con cliente MCP
+  participant S as Servidor MCP
+  A-&gt;&gt;S: server/discover
+  S--&gt;&gt;A: versiones y capacidades
+  A-&gt;&gt;S: tools/list
+  S--&gt;&gt;A: herramientas con JSON Schema
+  A-&gt;&gt;S: tools/call
+  S--&gt;&gt;A: content o isError
+">sequenceDiagram
+  participant A as Agente con cliente MCP
+  participant S as Servidor MCP
+  A-&gt;&gt;S: server/discover
+  S--&gt;&gt;A: versiones y capacidades
+  A-&gt;&gt;S: tools/list
+  S--&gt;&gt;A: herramientas con JSON Schema
+  A-&gt;&gt;S: tools/call
+  S--&gt;&gt;A: content o isError
+</pre></figure>
+<p>El SDK de TypeScript se partió en <code>@modelcontextprotocol/server</code> y <code>@modelcontextprotocol/client</code> (2.4.0). El paquete único de la versión 1, con 84,6 millones de descargas semanales, sigue recibiendo correcciones.</p>
+<aside class="nota nota--nota"><p class="nota__titulo">Lo que comprobamos al escribir el laboratorio</p><p>Con los paquetes 2.4.0 el cliente negocia por defecto como uno de 2025, y sobre el transporte en memoria la conexión queda en <code>2025-11-25</code>. La era sin estado se sirve por HTTP con <code>createMcpHandler</code> y el cliente entra con <code>versionNegotiation: { mode: 'auto' }</code>. Tus herramientas no cambian.</p>
+</aside>
+<p>A2A y AG-UI ya publicaron su versión 1.0. Agent Skills exige en el <code>SKILL.md</code> un <code>name</code> y una <code>description</code> que diga qué hace el skill y cuándo usarlo: otra descripción que funciona como prompt.</p>
+<p>El criterio es corto: con un equipo y un proceso, bastan las herramientas nativas; MCP compensa cuando varios agentes o clientes reutilizan la integración; A2A, solo con agentes de terceros.</p>
+<section class="traza" data-traza><p class="traza__titulo">Una herramienta que vive en otro proceso</p><ol class="traza__pasos"><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>tools/list → 5 herramientas con su JSON Schema</code></pre></li><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>Cancela el pedido 4822, por favor.</p></li><li class="paso paso--llamada" data-pregunta="¿Quién decide llamar a &lt;code&gt;cancelar_pedido&lt;/code&gt;: el servidor MCP o el modelo?" data-pista="El modelo. MCP transporta la definición y la ejecución; la decisión sigue en tu loop."><span class="paso__actor">Llamada a herramienta</span><pre><code>cancelar_pedido({&quot;pedido_id&quot;:&quot;4822&quot;})</code></pre></li><li class="paso paso--codigo" data-pregunta="¿Qué viaja por el transporte en este paso?" data-pista="Una petición JSON-RPC &lt;code&gt;tools/call&lt;/code&gt; con nombre y argumentos. El servidor valida y ejecuta."><span class="paso__actor">Código</span><pre><code>tools/call {&quot;name&quot;:&quot;cancelar_pedido&quot;,&quot;arguments&quot;:{&quot;pedido_id&quot;:&quot;4822&quot;}}</code></pre></li><li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>{&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;{\&quot;id\&quot;:\&quot;4822\&quot;,\&quot;estado\&quot;:\&quot;cancelado\&quot;, …}&quot;}]}</code></pre></li><li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>Listo, el pedido 4822 quedó cancelado.</p></li></ol></section>
+<h2 id="ejecucion-durable-y-gateways-solo-el-mapa">Ejecución durable y gateways: solo el mapa</h2>
+<p>Aquí solo las ubicas; las usas en los módulos <a href="m13-costos-y-routing.html">13</a> y <a href="m14-observabilidad-y-confiabilidad.html">14</a>.</p>
+<p><strong>Ejecución durable.</strong> Un agente largo falla por infraestructura (timeouts, despliegues, esperas humanas), no por el modelo. Un motor durable registra cada paso para reintentarlo y reanudar sin repetir trabajo. Hay motores generales (Temporal, Restate, DBOS, Inngest, Trigger.dev) y runtimes de plataforma (Cloudflare Agents, Vercel Workflow SDK, LangSmith Agent Server).</p>
+<p><strong>Gateways.</strong> Una sola API delante de varios proveedores, con claves centralizadas, fallbacks, presupuestos y trazas. Los hay alojados (OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway) y autoalojados (LiteLLM, Portkey).</p>
+<section class="quiz" data-quiz="m10-q6"><fieldset class="quiz__p" data-p="0"><legend><p>Tu agente espera dos días una aprobación y ya serializas el estado <code>paused</code>. ¿Qué agrega un motor durable?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un modelo más barato</span><span class="quiz__exp" hidden>Mientras espera no hay llamadas al modelo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Serializar el estado</span><span class="quiz__exp" hidden>Eso ya lo tienes.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Reintentos por paso y reanudación tras una caída sin repetir efectos</span><span class="quiz__exp" hidden>El estado guardado no sabe qué pasos ya ocurrieron.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="demostracion-el-mismo-contrato-por-debajo">Demostración: el mismo contrato por debajo</h2>
+<p><code>@ai-sdk/groq</code> acepta un <code>fetch</code> propio. Con uno que guarda cada petición y responde desde un guion, ves qué le envía el AI SDK a Groq sin tocar la red.</p>
+<figure class="codigo" data-lang="ts"><figcaption>demo-ai-sdk.ts</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { generateText, isStepCount, tool } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'ai'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { createGroq } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@ai-sdk/groq'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { z } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 'zod'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { createStore } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/fixtures/store'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> store</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> createStore</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> peticiones</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50"> Array</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">&#x3C;{ </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">messages</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> unknown</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">[]; </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">tools</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> unknown</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">[] }> </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [];</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> guion</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  { finish_reason: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'tool_calls'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, message: { role: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'assistant'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, content: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">null</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, tool_calls: [{ id: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'call_1'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, type: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'function'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, function: { name: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'consultar_pedido'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, arguments: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'{"pedido_id":"4821"}'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> } }] } },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  { finish_reason: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'stop'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, message: { role: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'assistant'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, content: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Tu pedido 4821 va en camino y llega el 3 de diciembre.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> } },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">];</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> groq</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> createGroq</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  apiKey: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'sin-red'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  fetch</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">async</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">_url</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">init</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    peticiones.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">push</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">JSON</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">parse</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">String</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(init?.body)));</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> choice</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { index: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">...</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">guion[peticiones.</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">length</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> -</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">] };</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> Response.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">json</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ id: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'x'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, model: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'openai/gpt-oss-20b'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, choices: [choice], usage: { prompt_tokens: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">300</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, completion_tokens: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">20</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, total_tokens: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">320</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> } });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> result</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> generateText</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  model: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">groq</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'openai/gpt-oss-20b'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  instructions: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Eres Mostrador, el asistente de Café Altura.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  prompt: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'¿Cuándo llega el pedido 4821?'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  tools: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    consultar_pedido: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">tool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">      description: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Devuelve el estado y la fecha estimada de entrega de un pedido.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">      inputSchema: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">object</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({ pedido_id: z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">string</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">() }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">      execute</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: ({ </span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">pedido_id</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">        const</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">estado</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">entregaEstimada</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> store.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">getOrder</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(pedido_id);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">        return</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { estado, entregaEstimada };</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">      },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  stopWhen: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">isStepCount</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(result.steps.</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">length</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, result.stoppedBy, result.usage.totalTokens);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">JSON</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">stringify</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(peticiones[</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">]</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">!</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">.messages, </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">null</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">));</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m10-a7">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué viaja en la segunda petición?</p>
+<div class="actividad__cuerpo"><p>¿Cuántos mensajes lleva <code>peticiones[1].messages</code>, con qué roles, y qué imprime la primera línea?</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Imprime <code>2 model 640</code>: dos pasos, terminó el modelo y <code>usage</code> suma ambos. La segunda petición lleva los cuatro mensajes que armaste a mano en el lab 3:</p>
+<figure class="codigo" data-lang="json"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">[</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  { </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"role"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"system"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"content"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"Eres Mostrador, el asistente de Café Altura."</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  { </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"role"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"user"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"content"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"¿Cuándo llega el pedido 4821?"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  { </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"role"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"assistant"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"content"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">""</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"tool_calls"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">    { </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"id"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"call_1"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"type"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"function"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"function"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: { </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"consultar_pedido"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"arguments"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"{</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">pedido_id</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">4821</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> } }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  ] },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  { </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"role"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"tool"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"tool_call_id"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"call_1"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#8DDB8C">"content"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">"{</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">estado</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">en_transito</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">,</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">entregaEstimada</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">2026-12-03</span><span style="--shiki-light:#005CC5;--shiki-dark:#F47067">\"</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">}"</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">]</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p><code>instructions</code> pasó a ser el mensaje <code>system</code> y lo que devolvió <code>execute</code>, el mensaje <code>tool</code>. El framework no cambió el contrato: lo escribe por ti.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m10-a7" value="si"> Acerté</label>
+<label><input type="radio" name="m10-a7" value="parcial"> En parte</label>
+<label><input type="radio" name="m10-a7" value="no"> No</label></fieldset></div>
+</section>
+<section class="parsons" data-parsons="m10-p8"><p class="parsons__titulo">Ordena un turno con una herramienta servida por MCP</p><ol class="parsons__lista"><li data-linea="messages.push(res.message, { role: 'tool', tool_call_id: call.id, content: r.content[0].text });"><code>messages.push(res.message, { role: 'tool', tool_call_id: call.id, content: r.content[0].text });</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const call = res.message.tool_calls[0];"><code>const call = res.message.tool_calls[0];</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const r = await mcp.callTool({ name: call.function.name, arguments: JSON.parse(call.function.arguments) });"><code>const r = await mcp.callTool({ name: call.function.name, arguments: JSON.parse(call.function.arguments) });</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const { tools } = await mcp.listTools();"><code>const { tools } = await mcp.listTools();</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const kitTools = tools.map(toKitTool);"><code>const kitTools = tools.map(toKitTool);</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const res = await modelo.chat({ messages, tools: toSchemas(kitTools) });"><code>const res = await modelo.chat({ messages, tools: toSchemas(kitTools) });</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li></ol><button type="button" class="boton parsons__comprobar">Comprobar orden</button><p class="parsons__nota" aria-live="polite" data-orden="[&quot;const { tools } = await mcp.listTools();&quot;,&quot;const kitTools = tools.map(toKitTool);&quot;,&quot;const res = await modelo.chat({ messages, tools: toSchemas(kitTools) });&quot;,&quot;const call = res.message.tool_calls[0];&quot;,&quot;const r = await mcp.callTool({ name: call.function.name, arguments: JSON.parse(call.function.arguments) });&quot;,&quot;messages.push(res.message, { role: 'tool', tool_call_id: call.id, content: r.content[0].text });&quot;]"></p></section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">Una abstracción de proveedor escrita a mano</p><p>closy-bot resolvió por su cuenta el primer eje. En <code>apps/api/src/llm/interfaces/llm-provider.interface.ts</code> define el puerto <code>LlmProvider</code> con un único método, <code>generateResponse</code>, que <code>GroqLlmProvider</code> implementa sobre <code>groq-sdk</code> 0.8.0: el mismo patrón de <code>ChatClient</code> y <code>GroqClient</code>.</p>
+<p>Mira lo que el puerto no tiene: ni <code>tools</code>, ni formato de respuesta, ni timeout, ni modelo por llamada, ni streaming. Y la selección de proveedor en <code>apps/api/src/llm/llm.service.ts</code> (líneas 281 a 289) es un <code>switch</code> con un solo caso.</p>
+<p>Un SDK con capa de proveedor le daría todo eso, pero la migración tiene un costo visible en el código: closy-bot compila a CommonJS (<code>tsconfig.base.json</code>) y declara Node 20 o superior; AI SDK 7 es solo ESM y exige Node 22. Y como no tiene tool calling ni loop, un framework de agentes todavía no tendría qué hacer ahí.</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>El agente pide la herramienta y se queda callado.</strong> Síntoma: <code>text</code> vacío y un solo paso. Causa: <code>generateText</code> sin <code>stopWhen</code>.</li>
+<li><strong>Confundes «terminó» con «se le acabaron los pasos».</strong> Síntoma: tratas <code>finishReason: 'tool-calls'</code> como respuesta final. Causa: <code>finishReason</code> describe la última llamada; quién detuvo el loop está en <code>stoppedBy</code>.</li>
+<li><strong>Dos escrituras del mismo turno salen en otro orden.</strong> Síntoma: una observación muestra un estado posterior a su llamada. Causa: el AI SDK ejecuta en paralelo y serializa el resultado después de <code>execute</code>.</li>
+<li><strong>Tratas <code>destructiveHint</code> como un control.</strong> Síntoma: tu cliente decide si pide aprobación según lo que anuncia el servidor MCP. Causa: las anotaciones son pistas y un servidor ajeno puede mentir (<a href="m12-seguridad.html">módulo 12</a>).</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m10-q9"><p class="quiz__titulo">Comprueba lo aprendido</p><fieldset class="quiz__p" data-p="0"><legend><p>Con el AI SDK, el modelo pidió <code>consultar_pedido</code> y <code>cancelar_pedido</code> en un mismo turno y la consulta ya mostró el pedido cancelado. ¿Qué revisas primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La concurrencia de herramientas y cuándo se serializa el resultado</span><span class="quiz__exp" hidden>Con <code>toolCallConcurrency: 1</code> y una copia del resultado, la observación vuelve a ser una foto del momento.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">La versión del modelo</span><span class="quiz__exp" hidden>El modelo pidió lo correcto; el problema está al ejecutar.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">El system prompt</span><span class="quiz__exp" hidden>Dejaría el orden en manos del modelo.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>Proponen exponer por MCP las herramientas de Mostrador, que hoy usa un solo agente en un proceso. ¿Qué respondes?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Sí: MCP las hace más seguras</span><span class="quiz__exp" hidden>El protocolo no añade autorización.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Sí: sin MCP no hay tool calling</span><span class="quiz__exp" hidden>El tool calling es del proveedor del modelo.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Todavía no: MCP compensa cuando hay varios clientes</span><span class="quiz__exp" hidden>Un transporte más es una pieza más que operar.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>Un servidor MCP de 2025 usa Sampling para pedirle el modelo al cliente. ¿Cómo lo tratas hoy?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Como la forma recomendada</span><span class="quiz__exp" hidden>Lo fue; ya no.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Como deuda: está deprecado; el servidor debe llamar al proveedor</span><span class="quiz__exp" hidden>Funciona durante la ventana de deprecación, pero no se añade a implementaciones nuevas.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Lo cambio por A2A</span><span class="quiz__exp" hidden>A2A conecta agentes, no reemplaza una llamada al modelo.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>¿Cuál de estos casos pide A2A y no MCP?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Encargarle una cotización al agente de una transportadora</span><span class="quiz__exp" hidden>Es un agente opaco de un tercero, con su propio loop.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Mostrar el progreso en un panel web</span><span class="quiz__exp" hidden>Esa frontera es AG-UI.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Consultar el inventario de la tienda</span><span class="quiz__exp" hidden>Es una herramienta.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m10-a10">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">Con tus palabras</p>
+<div class="actividad__cuerpo"><p>¿Por qué el curso te hizo escribir el loop a mano antes de mostrarte un framework?</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Porque todo framework termina enviando los mismos mensajes, <code>tool_calls</code> y resultados. Con ese modelo puedes leer cualquier traza, detectar una decisión por defecto que no te sirve (pasos, concurrencia, serialización) y cambiar de framework o de versión sin reaprender el problema.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m10-a10" value="si"> Acerté</label>
+<label><input type="radio" name="m10-a10" value="parcial"> En parte</label>
+<label><input type="radio" name="m10-a10" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 5 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Cuáles son los cinco ejes de lo que vende un framework de agentes?</summary><div class="tarjeta__r">Portabilidad de proveedor; estado y pausa; streaming a la interfaz; observabilidad y evals; y un harness con archivos, shell y subagentes.</div></details>
+<details class="tarjeta"><summary>En AI SDK 7, ¿cuántos pasos dan por defecto <code>generateText</code> y <code>ToolLoopAgent</code>?</summary><div class="tarjeta__r"><code>generateText</code>, uno; <code>ToolLoopAgent</code>, hasta 20.</div></details>
+<details class="tarjeta"><summary>¿Qué diferencia hay entre <code>finishReason</code> y <code>stoppedBy</code>?</summary><div class="tarjeta__r"><code>finishReason</code> describe la última llamada al modelo; <code>stoppedBy</code> dice quién terminó el loop.</div></details>
+<details class="tarjeta"><summary>¿Qué frontera cubren MCP, A2A, AG-UI y Agent Skills?</summary><div class="tarjeta__r">Herramientas y datos; otro agente; la interfaz; y conocimiento empaquetado en una carpeta con <code>SKILL.md</code>.</div></details>
+<details class="tarjeta"><summary>¿Qué cambió de fondo en MCP 2026-07-28?</summary><div class="tarjeta__r">Quedó sin estado: sin <code>initialize</code> ni sesiones, con <code>server/discover</code>, y con Roots, Sampling y Logging deprecados.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Reescribe Mostrador con el AI SDK y sirve sus herramientas por MCP en <a href="lab10-ai-sdk-y-mcp.html">el laboratorio 10</a>.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic, 19 de diciembre de 2024.</li>
+<li>AI SDK 7: <a href="https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0" target="_blank" rel="noopener">migration guide</a>, <a href="https://github.com/vercel/ai/blob/main/content/docs/03-agents/01-overview.mdx" target="_blank" rel="noopener">agents overview</a>, <a href="https://github.com/vercel/ai/blob/main/content/docs/03-agents/04-loop-control.mdx" target="_blank" rel="noopener">loop control</a> y <a href="https://ai-sdk.dev/providers/ai-sdk-providers/groq" target="_blank" rel="noopener">proveedor de Groq</a>; comprobado en los tipos de <code>ai</code> 7.0.184.</li>
+<li>READMEs de <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">LangGraph</a>, <a href="https://github.com/langchain-ai/deepagents" target="_blank" rel="noopener">Deep Agents</a>, <a href="https://github.com/mastra-ai/mastra" target="_blank" rel="noopener">Mastra</a>, <a href="https://github.com/openai/openai-agents-js" target="_blank" rel="noopener">openai-agents-js</a>, <a href="https://github.com/google/adk-js" target="_blank" rel="noopener">adk-js</a>, <a href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener">Pydantic AI</a>, <a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener">CrewAI</a>, <a href="https://github.com/huggingface/smolagents" target="_blank" rel="noopener">smolagents</a> y <a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener">DSPy</a>.</li>
+<li>OpenAI Agents SDK: <a href="https://github.com/openai/openai-agents-python/blob/main/docs/release.md" target="_blank" rel="noopener">release process</a> y <a href="https://openai.github.io/openai-agents-js/guides/models/" target="_blank" rel="noopener">modelos</a>.</li>
+<li>Claude Agent SDK: <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">overview</a>, <a href="https://code.claude.com/docs/en/agent-sdk/hosting" target="_blank" rel="noopener">hosting</a> y <a href="https://code.claude.com/docs/en/agent-sdk/migration-guide" target="_blank" rel="noopener">migration guide</a>.</li>
+<li>Descargas, semana del 22 al 28 de noviembre de 2026: <a href="https://api.npmjs.org/downloads/point/last-week/ai" target="_blank" rel="noopener">ai</a>, <a href="https://api.npmjs.org/downloads/point/last-week/@anthropic-ai/claude-agent-sdk" target="_blank" rel="noopener">claude-agent-sdk</a>, <a href="https://api.npmjs.org/downloads/point/last-week/@langchain/langgraph" target="_blank" rel="noopener">langgraph</a>, <a href="https://api.npmjs.org/downloads/point/last-week/@mastra/core" target="_blank" rel="noopener">mastra</a>, <a href="https://api.npmjs.org/downloads/point/last-week/@openai/agents" target="_blank" rel="noopener">openai agents</a>, <a href="https://api.npmjs.org/downloads/point/last-week/@google/adk" target="_blank" rel="noopener">adk</a>, <a href="https://api.npmjs.org/downloads/point/last-week/@modelcontextprotocol/sdk" target="_blank" rel="noopener">MCP sdk</a>; PyPI: <a href="https://pypistats.org/api/packages/langchain/recent" target="_blank" rel="noopener">langchain</a> y <a href="https://pypistats.org/api/packages/langgraph/recent" target="_blank" rel="noopener">langgraph</a>.</li>
+<li>Vigencia: <a href="https://github.com/microsoft/autogen" target="_blank" rel="noopener">AutoGen</a>, <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI deprecations</a>, <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener">LlamaIndex</a> y <a href="https://www.npmjs.com/package/llamaindex" target="_blank" rel="noopener">su paquete npm</a>, <a href="https://docs.langchain.com/langsmith/deployments" target="_blank" rel="noopener">LangSmith deployments</a>, <a href="https://console.groq.com/docs/deprecations" target="_blank" rel="noopener">Groq model deprecation</a>.</li>
+<li>MCP: <a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/changelog.mdx" target="_blank" rel="noopener">cambios de 2026-07-28</a> y <a href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank" rel="noopener">SDK de TypeScript</a>; negociación comprobada en los paquetes 2.4.0.</li>
+<li><a href="https://github.com/a2aproject/A2A/blob/main/docs/specification.md" target="_blank" rel="noopener">A2A</a>, <a href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener">AG-UI</a> y <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills</a>.</li>
+<li>Mapa de infraestructura: <a href="https://docs.temporal.io/ai-cookbook" target="_blank" rel="noopener">Temporal AI Cookbook</a>, <a href="https://github.com/restatedev/restate" target="_blank" rel="noopener">Restate</a>, <a href="https://github.com/dbos-inc/dbos-transact-ts" target="_blank" rel="noopener">DBOS</a>, <a href="https://www.npmjs.com/package/inngest" target="_blank" rel="noopener">Inngest</a>, <a href="https://github.com/triggerdotdev/trigger.dev" target="_blank" rel="noopener">Trigger.dev</a>, <a href="https://developers.cloudflare.com/agents/" target="_blank" rel="noopener">Cloudflare Agents</a>, <a href="https://github.com/vercel/workflow/blob/main/packages/workflow/README.md" target="_blank" rel="noopener">Vercel Workflow</a>, <a href="https://openrouter.ai/docs/features/model-routing" target="_blank" rel="noopener">OpenRouter</a>, <a href="https://vercel.com/docs/ai-gateway" target="_blank" rel="noopener">Vercel AI Gateway</a>, <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener">Cloudflare AI Gateway</a>, <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener">LiteLLM</a> y <a href="https://github.com/Portkey-AI/gateway" target="_blank" rel="noopener">Portkey</a>.</li>
+<li>closy-bot (<code>ferbbo/closy-bot</code>, commit <code>52004f4</code>): <code>apps/api/src/llm/interfaces/llm-provider.interface.ts</code>, <code>apps/api/src/llm/llm.service.ts</code> y <code>tsconfig.base.json</code>.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m10"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab09-memoria.html"><span>Anterior</span>Lab 9. Búsqueda como herramienta y memoria</a>
+<a class="pie__sig" href="lab10-ai-sdk-y-mcp.html"><span>Siguiente</span>Lab 10. El mismo agente con AI SDK y un servidor MCP</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#calentamiento">Calentamiento</a></li><li class="indice__n2"><a href="#que-te-ahorra-un-framework-y-que-te-cobra">Qué te ahorra un framework y qué te cobra</a></li><li class="indice__n2"><a href="#el-mapa-en-typescript">El mapa en TypeScript</a></li><li class="indice__n2"><a href="#lo-que-ya-no-esta-vigente">Lo que ya no está vigente</a></li><li class="indice__n2"><a href="#protocolos-mcp-a2a-ag-ui-y-agent-skills">Protocolos: MCP, A2A, AG-UI y Agent Skills</a></li><li class="indice__n2"><a href="#ejecucion-durable-y-gateways-solo-el-mapa">Ejecución durable y gateways: solo el mapa</a></li><li class="indice__n2"><a href="#demostracion-el-mismo-contrato-por-debajo">Demostración: el mismo contrato por debajo</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

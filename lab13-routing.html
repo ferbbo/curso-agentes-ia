@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 13. Router de modelos con presupuesto | Agentes con código</title>
+<meta name="description" content="Un ChatClient que elige modelo por complejidad, verifica y escala, usa un respaldo ante fallos y lleva el gasto por cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="lab13" data-tipo="lab" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab es-actual" data-pagina="lab13"><a href="lab13-routing.html" aria-current="page"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--lab"><header class="cabecera cabecera--lab">
+<p class="cabecera__rotulo">Laboratorio 13</p>
+<h1>Router de modelos con presupuesto</h1>
+<p class="cabecera__resumen">Un ChatClient que elige modelo por complejidad, verifica y escala, usa un respaldo ante fallos y lleva el gasto por cliente.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>3,5 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m13-costos-y-routing.html">Módulo 13</a>, <a href="lab03-loop.html">Lab 3. Tu propio runAgent</a></dd></div><div><dt>Carpeta</dt><dd><code>labs/13-routing</code></dd></div><div><dt>Entregas</dt><dd>Un RoutingClient con router previo, cascada, respaldo y presupuesto por cliente, con 25 pruebas en verde.</dd></div><div><dt>Teoría</dt><dd><a href="m13-costos-y-routing.html">Costos, latencia y elección de modelo</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Implementar un router previo con reglas y un clasificador con lista blanca</li><li>Implementar una cascada que verifica la respuesta rápida y escala al modelo capaz</li><li>Distinguir en código los errores que justifican un respaldo de los que se propagan</li><li>Contabilizar el costo real por cliente y degradar o rechazar según su presupuesto</li></ul></section><div class="prosa"><p>Mostrador usa un solo modelo para todo: el saludo y el reclamo por un molino defectuoso cuestan y tardan lo mismo, y si el proveedor responde 429 el cliente se queda sin respuesta. Vas a construir un <code>RoutingClient</code> que implementa el puerto <code>ChatClient</code> que ya usa tu agente. El resultado observable es su bitácora: qué modelo atendió cada petición, por qué, y cuánto lleva gastado cada cliente.</p>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
+<p>En <code>labs/13-routing/src/</code>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Estado</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>types.ts</code></td>
+<td>Resuelto</td>
+<td><code>Target</code>, <code>RoutingOptions</code>, <code>RouteRecord</code>, <code>TimeoutError</code>, <code>BudgetExceededError</code></td>
+</tr>
+<tr>
+<td><code>timeout.ts</code></td>
+<td>Resuelto</td>
+<td><code>callWithTimeout</code>: llama a un destino con su modelo y un tiempo máximo</td>
+</tr>
+<tr>
+<td><code>signals.ts</code></td>
+<td>Lo escribes</td>
+<td><code>complexityByRules</code> y <code>classifyWithModel</code>. Los patrones vienen dados</td>
+</tr>
+<tr>
+<td><code>checks.ts</code></td>
+<td>Lo escribes</td>
+<td><code>basicVerifier</code> e <code>isRetryable</code></td>
+</tr>
+<tr>
+<td><code>router.ts</code></td>
+<td>Lo escribes</td>
+<td><code>RoutingClient.chat</code>. <code>spent</code>, <code>forTenant</code> y la bitácora <code>log</code> vienen dados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las pruebas usan un <code>ScriptedModel</code> por destino (rápido, capaz y respaldo) y comprueban cuál recibió cada llamada.</p>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> labs</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 13-routing</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test:watch</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 13-routing</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Al empezar, las 25 pruebas fallan con <code>TODO(hito N)</code>. <code>RoutingClient.chat</code> crece hito a hito: cada parte solo actúa si su opción está configurada, así que las pruebas de un hito no dependen de los siguientes.</p>
+<section class="hito" data-hito="lab13-h1"><header class="hito__cab"><h3 id="lab13-h1">Hito 1. Router previo</h3><label class="hito__hecho"><input type="checkbox" data-check="lab13-h1"> Hecho</label></header><p>En <code>src/signals.ts</code>:</p>
+<ul>
+<li><code>complexityByRules(req)</code> clasifica el <strong>último mensaje del usuario</strong> en <code>simple</code>, <code>complex</code> o <code>unsure</code>, en el orden del comentario del archivo: primero lo que obliga al modelo capaz, después lo que permite el rápido.</li>
+<li><code>classifyWithModel(req, ask)</code> resuelve una duda con una llamada corta y solo acepta la palabra «simple»; cualquier otra salida es <code>complex</code>.</li>
+</ul>
+<p>En <code>src/router.ts</code>, <code>chat</code> elige nivel (reglas; clasificador si dudan y <code>classify</code> está activo; lo que siga en duda va al capaz), llama al destino con <code>callWithTimeout</code> y anota un <code>RouteRecord</code> en <code>log</code>.</p>
+<p>Pasan a verde las siete pruebas <code>hito 1: …</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>El router decide el modelo; el <code>model</code> de la petición se ignora. Y decide sobre lo que escribió el usuario, no sobre resultados de herramientas: la decisión es la misma en todos los pasos de un loop y no cambias de modelo a mitad de la tarea.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Normaliza con <code>plain</code> antes de aplicar los patrones: «cuánto» y «cuanto» deben dar lo mismo. En el clasificador, arma una petición nueva con <code>CLASSIFIER_SYSTEM</code> y el texto del usuario, sin historial ni herramientas, y compara la salida normalizada con igualdad, no con <code>includes</code>.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab13-h2"><header class="hito__cab"><h3 id="lab13-h2">Hito 2. Cascada con verificador</h3><label class="hito__hecho"><input type="checkbox" data-check="lab13-h2"> Hecho</label></header><p>En <code>src/checks.ts</code>, <code>basicVerifier(req, res)</code> devuelve <code>false</code> si la respuesta se cortó, viene vacía, es una abstención, no es JSON cuando se pidió <code>response_format</code>, o pide una herramienta con argumentos que no son JSON.</p>
+<p>En <code>chat</code>: si atendió el modelo rápido y hay <code>verify</code>, verifica la respuesta. Si no pasa, llama al capaz con la <strong>petición original</strong>, devuelve esa respuesta y marca <code>escalated</code>. Lo que el router previo mandó al capaz no se verifica.</p>
+<p>Pasan a verde las seis pruebas <code>hito 2: …</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>El verificador decide cuánto ahorra la cascada: cada <code>false</code> cuesta una segunda llamada y cada <code>true</code> equivocado deja pasar una mala respuesta. Por código se comprueba forma, no verdad.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Devuelve en cuanto una comprobación falle. <code>verify</code> puede ser asíncrono: usa siempre <code>await</code>. Al escalar no agregues el intento fallido a los mensajes: el capaz empieza limpio.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab13-h3"><header class="hito__cab"><h3 id="lab13-h3">Hito 3. Respaldo ante errores y tiempos agotados</h3><label class="hito__hecho"><input type="checkbox" data-check="lab13-h3"> Hecho</label></header><p>En <code>src/checks.ts</code>, <code>isRetryable(error)</code> responde si tiene sentido probar otro destino: sí para <code>TimeoutError</code>, para los códigos de <code>TRANSIENT_STATUS</code> y los 500 o más, y para los errores de conexión del SDK; no para 400, 401, 404, 413 o 422, ni para un error de tu propio código o una cancelación de quien llama.</p>
+<p>En <code>chat</code>: si una llamada falla con un error transitorio y hay <code>backup</code>, repítela en el respaldo y marca <code>fallback</code>. Si el error no es transitorio, no hay respaldo o el respaldo también falla, el error se propaga.</p>
+<p>Pasan a verde las seis pruebas <code>hito 3: …</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>El respaldo protege de fallos del proveedor, no de peticiones mal hechas: un 400 enviado a otro modelo duplica el costo y esconde el problema. Se aplica a cualquier llamada del router, también a la del clasificador.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Concentra todas las llamadas a modelos en un método privado (<code>call(target, req, record)</code>) con el <code>try/catch</code>. Los errores HTTP de los SDK traen <code>status</code> numérico; los de conexión no, y se reconocen por el nombre de su clase (<code>error.constructor.name</code>).</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab13-h4"><header class="hito__cab"><h3 id="lab13-h4">Hito 4. Presupuesto por cliente</h3><label class="hito__hecho"><input type="checkbox" data-check="lab13-h4"> Hecho</label></header><p>En <code>chat</code>:</p>
+<ol>
+<li>Carga a <code>ledger</code> el costo de <strong>cada</strong> llamada a un modelo con <code>costUSD(res.usage, modelo, opts.prices)</code>, usando el modelo que de verdad la atendió, y acumúlalo también en <code>costUSD</code> del <code>RouteRecord</code>.</li>
+<li>Antes de llamar a nadie, con lo ya gastado: si alcanzó <code>hardUSD</code>, lanza <code>BudgetExceededError</code>; si alcanzó <code>softUSD</code>, degrada: modelo rápido, sin clasificador ni escalamiento, <code>via: 'budget'</code>.</li>
+</ol>
+<p><code>forTenant(id)</code> ya devuelve un <code>ChatClient</code> atado a un cliente; una petición sin cliente se carga a <code>ANON</code>.</p>
+<p>Pasan a verde las seis pruebas <code>hito 4: …</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Lo que cuesta una petición no es lo que cuesta la respuesta que devuelves: una duda que pasa por el clasificador, falla el verificador y escala son tres llamadas facturadas. <code>res.usage</code> sigue siendo el de la llamada que sirvió; el gasto real vive en el router.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Si todas las llamadas pasan por un método, el cargo va ahí y no se escapa ninguna. Guarda qué destino atendió (el elegido o el respaldo) para cobrar con su precio.</p>
+</div></details>
+</section>
+<h2 id="pruebalo-con-el-modelo-real">Pruébalo con el modelo real</h2>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 13</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">              # con tu código</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 13</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> --solution</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">   # con la referencia</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>El script envía cuatro consultas. Deberías ver una línea de bitácora por cada una:</p>
+<ol>
+<li>Una pregunta de precio: <code>nivel=fast por=rules</code>.</li>
+<li>Una consulta ambigua: <code>por=classifier</code>, y el nivel que haya decidido el modelo.</li>
+<li>Un reclamo con reembolso: <code>nivel=smart por=rules</code>.</li>
+<li>El mismo reclamo para un cliente con el límite blando ya cruzado: <code>por=budget atendió=openai/gpt-oss-20b</code>.</li>
+</ol>
+<p>Compara la latencia y el costo de cada línea, y busca <code>escaló=true</code> si el verificador rechazó una respuesta rápida. Son como mucho seis llamadas cortas, fracciones de centavo en total, repartidas entre dos modelos que en el plan gratuito tienen cada uno su límite de unos 8.000 tokens por minuto. El respaldo aquí es el otro modelo de Groq; en producción sería otro proveedor.</p>
+<h2 id="errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</h2>
+<ul>
+<li><strong>Todo va al modelo capaz.</strong> Hipótesis: las reglas nunca devuelven <code>simple</code> porque comparas sin normalizar. Imprime <code>complexityByRules(req)</code> con los tres textos de las pruebas.</li>
+<li><strong>La prueba del tiempo agotado tarda 400 ms o falla.</strong> Hipótesis: llamas a <code>target.client.chat</code> directamente. Toda llamada debe pasar por <code>callWithTimeout</code>.</li>
+<li><strong><code>spent</code> da menos de lo esperado.</strong> Hipótesis: cargas solo la respuesta final. Cuenta cuántas veces sumas al <code>ledger</code> en la prueba de las tres llamadas.</li>
+<li><strong>Con el modelo real, el clasificador siempre dice <code>complex</code>.</strong> Hipótesis: el modelo agotó su tope de salida y devolvió texto vacío. Imprime <code>finish_reason</code> y el contenido de esa llamada.</li>
+</ul>
+<h2 id="criterios-de-aceptacion">Criterios de aceptación</h2>
+<ul class="checklist"><li><label><input type="checkbox" data-check="lab13-k5-0"> <span><code>pnpm test 13-routing</code> en verde (25 pruebas)</span></label></li><li><label><input type="checkbox" data-check="lab13-k5-1"> <span><code>pnpm typecheck</code> sin errores en <code>13-routing</code></span></label></li><li><label><input type="checkbox" data-check="lab13-k5-2"> <span>Cada <code>RouteRecord</code> dice quién decidió, qué modelo atendió, si hubo escalamiento o respaldo y cuánto costó</span></label></li><li><label><input type="checkbox" data-check="lab13-k5-3"> <span>El gasto por cliente incluye clasificador e intentos descartados</span></label></li><li><label><input type="checkbox" data-check="lab13-k5-4"> <span>Un error 400 nunca llega al respaldo</span></label></li><li><label><input type="checkbox" data-check="lab13-k5-5"> <span>Ningún secreto en el repositorio: la clave está solo en <code>labs/.env</code></span></label></li></ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<div class="tabla"><table class="rubrica" data-rubrica="lab13-r6"><thead><tr><th>Eje</th><th>Inicial</th><th>Sólido</th><th>Ejemplar</th></tr></thead><tbody><tr><th scope="row">Corrección</th><td><label><input type="radio" name="lab13-r6-0" value="1"> <span>Pasan los hitos 1 y 2</span></label></td><td><label><input type="radio" name="lab13-r6-0" value="2"> <span>Pasan los cuatro hitos</span></label></td><td><label><input type="radio" name="lab13-r6-0" value="3"> <span>Además probaste un caso propio, como el respaldo durante un escalamiento</span></label></td></tr><tr><th scope="row">Robustez</th><td><label><input type="radio" name="lab13-r6-1" value="1"> <span>Los errores se propagan sin clasificar</span></label></td><td><label><input type="radio" name="lab13-r6-1" value="2"> <span>Respaldo solo ante fallos transitorios y presupuesto evaluado antes de llamar</span></label></td><td><label><input type="radio" name="lab13-r6-1" value="3"> <span>Hay cortacircuitos o contabilidad compartida entre procesos</span></label></td></tr><tr><th scope="row">Legibilidad de la bitácora</th><td><label><input type="radio" name="lab13-r6-2" value="1"> <span>Solo se sabe qué modelo respondió</span></label></td><td><label><input type="radio" name="lab13-r6-2" value="2"> <span>Cada fila explica la decisión y su costo</span></label></td><td><label><input type="radio" name="lab13-r6-2" value="3"> <span>Con la bitácora calculas tasa de escalamiento y costo por cliente</span></label></td></tr><tr><th scope="row">Diseño de señales y verificador</th><td><label><input type="radio" name="lab13-r6-3" value="1"> <span>Reglas y verificador copiados sin entender el orden</span></label></td><td><label><input type="radio" name="lab13-r6-3" value="2"> <span>Puedes justificar cada regla y hacia qué lado falla</span></label></td><td><label><input type="radio" name="lab13-r6-3" value="3"> <span>Mediste con evals cuántas respuestas rápidas rechaza el verificador y por qué</span></label></td></tr></tbody></table></div>
+<h2 id="explica-tu-codigo">Explica tu código</h2>
+<section class="actividad actividad--explica" data-actividad="lab13-a7">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si el modelo rápido agota el tiempo pero el proveedor sí procesó la petición?</p>
+<div class="actividad__cuerpo"><p>Tu router lanzó <code>TimeoutError</code>, usó el respaldo y respondió.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El router cancela la petición, pero el proveedor pudo haber generado parte de la respuesta y cobrarla. El router nunca recibió ese <code>usage</code>: su contabilidad solo ve la llamada al respaldo, y el gasto real puede ser mayor que el registrado. Se mitiga con tiempos máximos realistas y se detecta comparando la contabilidad propia con la factura del proveedor.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab13-a7" value="si"> Acerté</label>
+<label><input type="radio" name="lab13-a7" value="parcial"> En parte</label>
+<label><input type="radio" name="lab13-a7" value="no"> No</label></fieldset></div>
+</section>
+<section class="actividad actividad--explica" data-actividad="lab13-a8">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si llegan diez peticiones simultáneas de un cliente a punto de agotar su presupuesto?</p>
+<div class="actividad__cuerpo"><p>El límite duro es de 5 dólares y lleva 4,99.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Las diez pasan la comprobación, porque todas leen 4,99 antes de que ninguna termine: el límite se supera por diez peticiones y no por una. Además, el <code>Map</code> vive en un proceso; con dos instancias del servicio hay dos cuentas. En producción el gasto va en un almacén compartido con incremento atómico, y si el exceso importa se reserva un costo estimado antes de llamar y se ajusta al terminar.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab13-a8" value="si"> Acerté</label>
+<label><input type="radio" name="lab13-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="lab13-a8" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="solucion-de-referencia">Solución de referencia</h2>
+<p>Está en <code>labs/13-routing/solution/</code>. Ejecútala con <code>pnpm test:solution 13-routing</code> y <code>pnpm lab 13 --solution</code>.</p>
+<details class="plegable plegable--solucion"><summary>Solución: Decisiones de diseño</summary><div class="plegable__cuerpo"><ul>
+<li><strong>Toda llamada a un modelo pasa por un método.</strong> <code>call</code> aplica el tiempo máximo, decide el respaldo y carga el costo; clasificador, intento rápido y escalamiento heredan las tres cosas.</li>
+<li><strong>La duda se resuelve hacia arriba y el presupuesto hacia abajo.</strong> Lo que nadie sabe clasificar va al capaz. Un cliente degradado va al rápido sin clasificador ni cascada.</li>
+<li><strong>El costo se calcula con el modelo que atendió</strong>, no con el que se eligió, y la respuesta devuelta no se toca: su <code>usage</code> es el de la llamada que sirvió.</li>
+</ul>
+</div></details>
+<h2 id="extensiones">Extensiones</h2>
+<ul>
+<li>Verificador con modelo: una llamada corta al rápido que responda «sí» o «no» a «¿esta respuesta contesta la pregunta?». Mide cuánto sube el costo.</li>
+<li>Cortacircuitos: tras tres fallos seguidos de un destino, sáltalo durante 30 segundos.</li>
+</ul>
+<aside class="nota nota--proyecto"><p class="nota__titulo">Llévalo a tu proyecto</p><p>Lista cada punto donde tu proyecto llama a un modelo y anota qué necesita: velocidad o calidad. Asigna un modelo por rol antes de pensar en un router por petición. Después añade lo que no depende del modelo: registro de <code>usage</code> por cliente, un límite blando con alerta y un respaldo. En closy-bot el punto de entrada es <code>LlmProvider</code>.</p>
+</aside>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="lab13"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="m13-costos-y-routing.html"><span>Anterior</span>Costos, latencia y elección de modelo</a>
+<a class="pie__sig" href="m14-observabilidad-y-confiabilidad.html"><span>Siguiente</span>Observabilidad y confiabilidad</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#antes-de-empezar">Antes de empezar</a></li><li class="indice__n2"><a href="#pruebalo-con-el-modelo-real">Pruébalo con el modelo real</a></li><li class="indice__n2"><a href="#errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</a></li><li class="indice__n2"><a href="#criterios-de-aceptacion">Criterios de aceptación</a></li><li class="indice__n2"><a href="#autoevaluacion">Autoevaluación</a></li><li class="indice__n2"><a href="#explica-tu-codigo">Explica tu código</a></li><li class="indice__n2"><a href="#solucion-de-referencia">Solución de referencia</a></li><li class="indice__n2"><a href="#extensiones">Extensiones</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

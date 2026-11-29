@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El loop del agente desde cero | Agentes con código</title>
+<meta name="description" content="Cómo funciona el loop de tool calling, por qué necesita cuatro condiciones de parada y cómo se lee una traza para depurarlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="m03" data-tipo="modulo" data-mermaid="1" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo es-actual" data-pagina="m03"><a href="m03-loop-del-agente.html" aria-current="page"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab07"><a href="lab07-aprobaciones.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--modulo"><header class="cabecera cabecera--modulo">
+<p class="cabecera__rotulo">Módulo 3</p>
+<h1>El loop del agente desde cero</h1>
+<p class="cabecera__resumen">Cómo funciona el loop de tool calling, por qué necesita cuatro condiciones de parada y cómo se lee una traza para depurarlo.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>1,5 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m02-tools-y-salidas-estructuradas.html">Módulo 2</a></dd></div><div><dt>Laboratorio</dt><dd><a href="lab03-loop.html">Lab 3. Tu propio runAgent</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Explicar qué conserva el loop de tool calling de ReAct y qué dejó atrás.</li><li>Ordenar las cinco operaciones del loop y justificar por qué el historial debe quedar con pares completos.</li><li>Elegir condiciones de parada y decidir qué hace quien llama al loop con cada <code>stopReason</code>.</li><li>Escribir un system prompt de agente con rol, límites, cuándo parar y cuándo preguntar.</li><li>Leer una traza para ubicar si el fallo está en el modelo, en una herramienta o en el loop.</li></ul></section><div class="prosa"><section class="actividad actividad--reto" data-actividad="m03-a1">
+<p class="actividad__tipo">Reto inicial</p><p class="actividad__titulo">Un viaje de ida y vuelta no alcanza</p>
+<div class="actividad__cuerpo"><p>En el laboratorio 2 hiciste a mano un viaje modelo → herramienta → modelo. Ahora llega este mensaje a Mostrador:</p>
+<blockquote>
+<p>Cancela el pedido 4821. Si no se puede, dime cuándo llega.</p>
+</blockquote>
+<p>No sabes cuántas herramientas hará falta llamar: depende de lo que responda la primera. Escribe en seudocódigo la función que atiende este mensaje con cualquier número de viajes y haz la lista de las formas en que podría no terminar nunca, o terminar mal.</p>
+</div>
+<label class="actividad__campo"><span>Tu respuesta, antes de leer</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Un <code>while</code>: llamar al modelo, guardar su respuesta, ejecutar las herramientas que pida, guardar los resultados y volver a llamar. Termina cuando el modelo responde sin pedir herramientas.</p>
+<p>Formas de fallar: el modelo pide herramientas sin parar; una herramienta lanza una excepción y tumba el turno; cada vuelta reenvía el historial y el costo crece sin techo; el cliente se fue y el loop sigue gastando; el modelo pide dos herramientas y solo contestas una. Cada punto es una decisión de diseño de este módulo, y la toma tu código, no el modelo.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m03-a1" value="si"> Acerté</label>
+<label><input type="radio" name="m03-a1" value="parcial"> En parte</label>
+<label><input type="radio" name="m03-a1" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="calentamiento">Calentamiento</h2>
+<section class="quiz" data-quiz="m03-q2"><p class="quiz__titulo">De los módulos 1 y 2</p><fieldset class="quiz__p" data-p="0"><legend><p>Un servicio procesa cada mensaje con tres llamadas al modelo, siempre en el mismo orden: extraer datos, validar en código y redactar. ¿Qué es?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un agente, porque valida entre pasos</span><span class="quiz__exp" hidden>Esa compuerta en código es propia de un workflow.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un workflow</span><span class="quiz__exp" hidden>El camino lo fija tu código; el modelo solo resuelve cada paso.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un agente, porque llama al modelo varias veces</span><span class="quiz__exp" hidden>A un agente lo define quién decide el siguiente paso, no cuántas llamadas hace.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>En el segundo turno envías a la API solo el mensaje nuevo del usuario y el modelo ya no sabe cómo se llama. ¿Cuál es la causa?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">La API no guarda estado: el historial lo reenvías tú</span><span class="quiz__exp" hidden>Lo que no va en <code>messages</code> no existe para el modelo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Venció la sesión con el proveedor</span><span class="quiz__exp" hidden>No hay sesión: cada petición es independiente.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">La temperatura está muy alta</span><span class="quiz__exp" hidden>La temperatura no cambia lo que el modelo recibe.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>El modelo devuelve un <code>tool_call</code> con <code>arguments: &quot;{pedido_id: 4821&quot;</code>. ¿Qué hace tu código?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Responde con un mensaje <code>tool</code> que explica el error</span><span class="quiz__exp" hidden>Vuelve como texto accionable, con el mismo <code>tool_call_id</code>, y el modelo reintenta.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Repara el JSON con una expresión regular y ejecuta</span><span class="quiz__exp" hidden>Adivinar los argumentos de una acción es más riesgoso que pedirlos de nuevo.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Lanza una excepción y aborta el turno</span><span class="quiz__exp" hidden>El modelo pierde la oportunidad de corregirse y el usuario queda sin respuesta.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="de-react-al-loop-de-tool-calling">De ReAct al loop de tool calling</h2>
+<p>ReAct (Yao y otros, octubre de 2022) propuso intercalar razonamiento y acción: el modelo escribe un <code>Thought</code>, propone una <code>Action</code>, tu código la ejecuta y le devuelve una <code>Observation</code>, y así hasta la respuesta. Todo era texto: le pedías un formato al modelo y sacabas la acción con un parser.</p>
+<p>Hoy usas el mismo ciclo con dos cambios. La acción llega estructurada en <code>tool_calls</code>, con el contrato del módulo 2. Y el razonamiento ya no ocupa una línea <code>Thought:</code> que tú administras: ocurre dentro del modelo. El loop que Anthropic describe para su SDK de agentes es «reunir contexto, actuar, verificar, repetir», sin parser de pensamientos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Diseño original</th>
+<th>Qué quedó en la práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReAct: pensar, actuar y observar en texto</td>
+<td>La esencia, convertida en el loop de tool calling nativo</td>
+</tr>
+<tr>
+<td>Plan-and-execute</td>
+<td>El plan como artefacto que el agente mantiene (módulo 7)</td>
+</tr>
+<tr>
+<td>Reflexion: autocrítica en texto</td>
+<td>Un evaluador separado del generador (módulos 5 y 7)</td>
+</tr>
+<tr>
+<td>ReWOO, Tree of Thoughts, LATS</td>
+<td>Poco más que literatura académica (inferencia: no aparecen en los escritos de ingeniería revisados para el curso)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El loop en sí es pequeño: el proyecto mini-swe-agent se presenta como «The 100 line AI agent», y Simon Willison define un agente como un modelo que ejecuta herramientas en un loop para alcanzar un objetivo. Lo que hace bueno o malo a un agente está alrededor: herramientas, contexto, condiciones de parada y trazas. Por eso lo escribes tú antes de usar un framework.</p>
+<section class="quiz" data-quiz="m03-q3"><fieldset class="quiz__p" data-p="0"><legend><p>Heredas un agente de 2023 que le pide al modelo escribir <code>Action: buscar[filtros v60]</code> y extrae la acción con una expresión regular. ¿Qué ganas al pasarlo a tool calling nativo?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Argumentos estructurados que validas contra un esquema, sin parser propio</span><span class="quiz__exp" hidden>La acción llega como <code>tool_calls</code> con JSON.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Que ya no haga falta un loop</span><span class="quiz__exp" hidden>El ciclo actuar y observar es el mismo. Solo cambia cómo viaja la acción.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Que el modelo deje de equivocarse de herramienta</span><span class="quiz__exp" hidden>Eso depende de las descripciones y del prompt, no del formato de la llamada.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="anatomia-del-loop">Anatomía del loop</h2>
+<p>El estado del loop es una sola cosa: la lista <code>messages</code>. Cada vuelta hace cinco operaciones:</p>
+<ol>
+<li><strong>Llamar</strong> al modelo con el historial completo y los esquemas de las herramientas.</li>
+<li><strong>Anexar</strong> su respuesta al historial tal como llegó, con sus <code>tool_calls</code>.</li>
+<li><strong>Ejecutar</strong> cada herramienta pedida.</li>
+<li><strong>Devolver</strong> un mensaje <code>tool</code> por cada <code>tool_call</code>, con su <code>tool_call_id</code>.</li>
+<li><strong>Repetir</strong>. Si la respuesta no trajo <code>tool_calls</code>, esa es la respuesta final.</li>
+</ol>
+<figure class="diagrama"><pre class="mermaid" data-fuente="flowchart TD
+  A[&quot;Entrada: system y mensajes&quot;] --&gt; B{&quot;¿Hay que parar?&quot;}
+  B -- &quot;sí&quot; --&gt; Z[&quot;Terminar con su stopReason&quot;]
+  B -- &quot;no&quot; --&gt; C[&quot;1. Llamar al modelo&quot;]
+  C --&gt; D[&quot;2. Anexar la respuesta&quot;]
+  D --&gt; E{&quot;¿Trae tool_calls?&quot;}
+  E -- &quot;no&quot; --&gt; F[&quot;Terminar: done&quot;]
+  E -- &quot;sí&quot; --&gt; G[&quot;3. Ejecutar cada herramienta&quot;]
+  G --&gt; H[&quot;4. Anexar un resultado por tool_call_id&quot;]
+  H -- &quot;5. Repetir&quot; --&gt; B
+">flowchart TD
+  A[&quot;Entrada: system y mensajes&quot;] --&gt; B{&quot;¿Hay que parar?&quot;}
+  B -- &quot;sí&quot; --&gt; Z[&quot;Terminar con su stopReason&quot;]
+  B -- &quot;no&quot; --&gt; C[&quot;1. Llamar al modelo&quot;]
+  C --&gt; D[&quot;2. Anexar la respuesta&quot;]
+  D --&gt; E{&quot;¿Trae tool_calls?&quot;}
+  E -- &quot;no&quot; --&gt; F[&quot;Terminar: done&quot;]
+  E -- &quot;sí&quot; --&gt; G[&quot;3. Ejecutar cada herramienta&quot;]
+  G --&gt; H[&quot;4. Anexar un resultado por tool_call_id&quot;]
+  H -- &quot;5. Repetir&quot; --&gt; B
+</pre></figure>
+<p>Dos reglas mantienen sano el historial.</p>
+<p><strong>Pares completos.</strong> Una respuesta puede traer varios <code>tool_calls</code>. Antes de volver al modelo, cada uno necesita su mensaje <code>tool</code>, emparejado por <code>tool_call_id</code> y en el mismo orden. Los modelos GPT-OSS de Groq no piden herramientas en paralelo, pero otros del catálogo sí, como <code>qwen/qwen3.8-27b</code> (verificado en noviembre de 2026). Tu loop no debe depender de cuál uses.</p>
+<p><strong>Los errores de herramienta son observaciones.</strong> Si <code>cancelar_pedido</code> falla porque el pedido ya salió, eso no es una excepción de tu programa: es información que el modelo necesita para decidir el siguiente paso. Vuelve como contenido del mensaje <code>tool</code>, como recomienda la documentación de Groq.</p>
+<p>Lo que sí es una excepción es que falle la llamada al modelo. Groq valida los <code>tool_calls</code> en el servidor: si el modelo genera uno inválido, responde HTTP 400 con un campo <code>failed_generation</code>. Ese <code>try/catch</code> va alrededor de <code>client.chat</code>, no de la herramienta.</p>
+<section class="traza" data-traza><p class="traza__titulo">El mensaje del reto, paso a paso</p><ol class="traza__pasos"><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>Cancela el pedido 4821. Si no se puede, dime cuándo llega.</p></li><li class="paso paso--llamada" data-pregunta="¿Qué pedirá el modelo primero?" data-pista="La cancelación: es lo que pidió el usuario. Todavía no sabe que va a fallar."><span class="paso__actor">Llamada a herramienta</span><pre><code>cancelar_pedido({&quot;pedido_id&quot;:&quot;4821&quot;})</code></pre></li><li class="paso paso--resultado" data-pregunta="La tienda rechaza la cancelación. ¿Qué recibe el modelo?" data-pista="Un mensaje &lt;code&gt;tool&lt;/code&gt; con el error como texto. El loop sigue."><span class="paso__actor">Resultado</span><pre><code>Error al ejecutar cancelar_pedido: El pedido 4821 está en estado &quot;en_transito&quot; y ya no se puede cancelar.</code></pre></li><li class="paso paso--llamada"><span class="paso__actor">Llamada a herramienta</span><pre><code>consultar_pedido({&quot;pedido_id&quot;:&quot;4821&quot;})</code></pre></li><li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>{&quot;id&quot;:&quot;4821&quot;,&quot;estado&quot;:&quot;en_transito&quot;,&quot;entregaEstimada&quot;:&quot;2026-12-03&quot;,&quot;transportadora&quot;:&quot;Coordinadora&quot;, …}</code></pre></li><li class="paso paso--modelo" data-pregunta="¿Cómo sabe el loop que terminó?" data-pista="La siguiente respuesta no trae &lt;code&gt;tool_calls&lt;/code&gt;."><span class="paso__actor">Modelo</span><p>No pude cancelarlo porque ya va en camino con Coordinadora. Llega el 3 de diciembre.</p></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>stopReason: done · 3 llamadas al modelo</code></pre></li></ol></section>
+<h2 id="condiciones-de-parada">Condiciones de parada</h2>
+<p>«El modelo deja de pedir herramientas» es la única salida que depende del modelo. Las otras tres dependen de ti, y cada una cubre un fallo distinto.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Condición</th>
+<th><code>stopReason</code></th>
+<th>Qué fallo cubre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Respuesta sin <code>tool_calls</code></td>
+<td><code>done</code></td>
+<td>Ninguno: es el final normal</td>
+</tr>
+<tr>
+<td>Tope de pasos (<code>maxSteps</code>)</td>
+<td><code>max_steps</code></td>
+<td>El modelo repite llamadas o no converge</td>
+</tr>
+<tr>
+<td>Presupuesto de tokens</td>
+<td><code>max_tokens</code></td>
+<td>Pocos pasos, pero cada uno muy caro</td>
+</tr>
+<tr>
+<td>Cancelación (<code>AbortSignal</code>)</td>
+<td><code>aborted</code></td>
+<td>El usuario se fue, venció un timeout o el proceso se apaga</td>
+</tr>
+</tbody>
+</table></div>
+<p>El tope de pasos no basta solo: cada paso reenvía todo el historial, así que cuatro pasos con resultados enormes pueden costar más que veinte pequeños. El presupuesto de tokens tampoco: se revisa después de cada llamada, cuando ya gastaste, y no distingue un agente que avanza de uno que da vueltas.</p>
+<p>En «Building effective agents», Anthropic pide lo mismo: además del final natural, condiciones de parada como un máximo de iteraciones. Claude Code en modo automático tiene la suya: tras 3 denegaciones de permiso seguidas o 20 en total, se detiene y escala a la persona.</p>
+<p>Cada motivo tiene su <code>stopReason</code> porque quien llama al loop hace algo distinto con cada uno. Con <code>done</code> responde. Con <code>max_steps</code> o <code>max_tokens</code> no hay respuesta final: toca un mensaje de respaldo o escalar a una persona. Con <code>aborted</code> no se envía nada.</p>
+<section class="traza" data-traza><p class="traza__titulo">Un agente que no converge</p><ol class="traza__pasos"><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>¿Tienen el café de Huila?</p></li><li class="paso paso--llamada"><span class="paso__actor">Llamada a herramienta</span><pre><code>ver_producto({&quot;sku&quot;:&quot;HUILA&quot;})</code></pre></li><li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>Error al ejecutar ver_producto: No existe el producto HUILA.</code></pre></li><li class="paso paso--llamada"><span class="paso__actor">Llamada a herramienta</span><pre><code>ver_producto({&quot;sku&quot;:&quot;CAFE-HUILA&quot;})</code></pre></li><li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>Error al ejecutar ver_producto: No existe el producto CAFE-HUILA.</code></pre></li><li class="paso paso--llamada" data-pregunta="El modelo sigue probando códigos. ¿Qué lo detiene?" data-pista="Nada que dependa de él. Solo &lt;code&gt;maxSteps&lt;/code&gt; o el presupuesto de tokens."><span class="paso__actor">Llamada a herramienta</span><pre><code>ver_producto({&quot;sku&quot;:&quot;HUILA-340&quot;})</code></pre></li><li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>Error al ejecutar ver_producto: No existe el producto HUILA-340.</code></pre></li><li class="paso paso--codigo"><span class="paso__actor">Código</span><pre><code>stopReason: max_steps · 3 llamadas al modelo · output vacío</code></pre></li><li class="paso paso--codigo" data-pregunta="¿Dónde está el arreglo: en el loop, en el modelo o en la herramienta?" data-pista="En la herramienta: el error no dice qué hacer. El tope cortó el daño; no lo arregló."><span class="paso__actor">Código</span><pre><code>arreglo en ver_producto: «No existe el producto HUILA. Usa buscar_productos para encontrar el sku.»</code></pre></li></ol></section>
+<h2 id="el-system-prompt-de-un-agente">El system prompt de un agente</h2>
+<p>El prompt de una llamada suelta describe una tarea. El de un agente describe cómo comportarse durante un número de pasos que no conoces. Cuatro partes cubren casi todo:</p>
+<ul>
+<li><strong>Rol y objetivo.</strong> Quién es y para qué está, en una o dos frases.</li>
+<li><strong>Límites.</strong> Qué no hace y de dónde salen los datos: «el estado de un pedido sale siempre de una herramienta».</li>
+<li><strong>Cuándo parar.</strong> «Cuando tengas los datos, responde y deja de llamar herramientas. Si una herramienta falla dos veces, dilo.» Es la contraparte de <code>maxSteps</code>: el tope corta el daño y el prompt evita llegar a él.</li>
+<li><strong>Cuándo preguntar.</strong> Qué datos solo conoce el usuario. Sin esto, el modelo prefiere adivinar un número de pedido a preguntar.</li>
+</ul>
+<p>Anthropic lo llama escribir a la altitud correcta: entre la lógica cableada en el prompt, que se rompe con el primer caso nuevo, y la guía vaga. La meta es el conjunto mínimo de información que describe por completo el comportamiento esperado.</p>
+<p>El prompt no reemplaza a las guardas en código. «No canceles pedidos en tránsito» en el prompt es una sugerencia; la regla vive en <code>cancelOrder</code>, que lanza un error.</p>
+<section class="quiz" data-quiz="m03-q4"><fieldset class="quiz__p" data-p="0"><legend><p>Mostrador responde «tu pedido llega el viernes» sin haber llamado a <code>consultar_pedido</code>. ¿Qué revisas primero?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Subir <code>maxSteps</code></span><span class="quiz__exp" hidden>El agente no se quedó sin pasos: decidió no usar ninguno.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Los límites del prompt y la descripción de la herramienta</span><span class="quiz__exp" hidden>Falta decir que el estado de un pedido sale siempre de la herramienta, o cuándo usarla.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Capturar la excepción en el loop</span><span class="quiz__exp" hidden>No hubo ninguna. El loop hizo lo correcto con una respuesta sin <code>tool_calls</code>.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<h2 id="leer-trazas-para-depurar">Leer trazas para depurar</h2>
+<p>Cuando un agente falla, el mensaje final casi nunca dice por qué. La traza sí. Léela con tres preguntas, en este orden:</p>
+<ol>
+<li><strong>¿Qué vio el modelo antes de equivocarse?</strong> Si el dato no estaba en <code>messages</code>, el modelo no falló: le faltó contexto.</li>
+<li><strong>¿Qué decidió?</strong> Una herramienta equivocada o unos argumentos malos apuntan a la descripción de la herramienta o al prompt.</li>
+<li><strong>¿Qué le devolvió tu código?</strong> Un resultado vacío, enorme o un error que no dice qué hacer apunta a la herramienta. Un <code>tool_call</code> sin resultado apunta al loop.</li>
+</ol>
+<p>En el laboratorio tu loop expone un hook <code>onStep</code> que recibe cada paso: petición, respuesta, resultados y consumo. Con él imprimes estas mismas trazas; en el módulo 14 se convierte en spans de OpenTelemetry.</p>
+<section class="traza" data-traza><p class="traza__titulo">Diagnostica: ¿modelo, herramienta o loop?</p><ol class="traza__pasos"><li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>¿Cómo van mis pedidos 4821 y 4822?</p></li><li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>Reviso los dos.</p></li><li class="paso paso--llamada"><span class="paso__actor">Llamada a herramienta</span><pre><code>consultar_pedido({&quot;pedido_id&quot;:&quot;4821&quot;})</code></pre></li><li class="paso paso--llamada"><span class="paso__actor">Llamada a herramienta</span><pre><code>consultar_pedido({&quot;pedido_id&quot;:&quot;4822&quot;})</code></pre></li><li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>{&quot;id&quot;:&quot;4821&quot;,&quot;estado&quot;:&quot;en_transito&quot;,&quot;entregaEstimada&quot;:&quot;2026-12-03&quot;, …}</code></pre></li><li class="paso paso--modelo" data-pregunta="Cuenta las llamadas y los resultados. ¿Qué sabe el modelo del 4822?" data-pista="Nada. Hay dos &lt;code&gt;tool_calls&lt;/code&gt; y un solo resultado."><span class="paso__actor">Modelo</span><p>El 4821 llega el 3 de diciembre. El 4822 también va en camino.</p></li><li class="paso paso--codigo" data-pregunta="El 4822 está en estado «preparando». ¿De quién es el error?" data-pista="Del loop, y lo encuentras con la tercera pregunta, no leyendo el prompt."><span class="paso__actor">Código</span><pre><code>el loop ejecutó solo tool_calls[0] · 2 llamadas, 1 resultado · el modelo rellenó el hueco</code></pre></li></ol></section>
+<h2 id="demostracion">Demostración</h2>
+<p>El mensaje del reto con el loop de referencia del kit y un modelo guionizado:</p>
+<figure class="codigo" data-lang="ts"><figcaption>demo-loop.ts</figcaption><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { runAgent } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/agent'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { ScriptedModel, callTool, say } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/scripted'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { storeTools } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/store-tools'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">import</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> { createStore } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">from</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> '@kit/fixtures/store'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> store</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> createStore</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> modelo</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> ScriptedModel</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  callTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'cancelar_pedido'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, { pedido_id: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'4821'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  callTool</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'consultar_pedido'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">, { pedido_id: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'4821'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">  say</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'No pude cancelarlo porque ya va en camino. Llega el 3 de diciembre.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> r</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB"> runAgent</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  client: modelo,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  input: </span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">'Cancela el pedido 4821; si no se puede, dime cuándo llega.'</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  tools: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">storeTools</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(store),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">  maxSteps: </span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(r.stopReason, r.steps, store.efectos.</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">length</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">log</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(r.messages.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">map</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">((</span><span style="--shiki-light:#E36209;--shiki-dark:#F69D50">m</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F47067">=></span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7"> m.role).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#DCBDFB">join</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF">' '</span><span style="--shiki-light:#24292E;--shiki-dark:#ADBAC7">));</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<section class="actividad actividad--predice" data-actividad="m03-a5">
+<p class="actividad__tipo">Predice antes de ejecutar</p><p class="actividad__titulo">¿Qué imprime? ¿Y si cambias <code>maxSteps</code> a 2?</p>
+<div class="actividad__cuerpo"><p>Escribe las dos líneas de salida. Luego di qué cambia con <code>maxSteps: 2</code>: el <code>stopReason</code>, el último mensaje del historial y <code>r.output</code>.</p>
+</div>
+<label class="actividad__campo"><span>Tu predicción</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Revelar qué pasa</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Con <code>maxSteps: 5</code>:</p>
+<figure class="codigo" data-lang="text"><pre class="shiki"><code>done 3 0
+user assistant tool assistant tool assistant</code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Tres llamadas al modelo y cero efectos en la tienda: la cancelación falló dentro de la herramienta y volvió como observación.</p>
+<p>Con <code>maxSteps: 2</code> imprime <code>max_steps 2 0</code> y el historial termina en <code>tool</code>: el loop ejecutó la consulta, pero no le quedaba una llamada para que el modelo redactara. <code>r.output</code> es una cadena vacía. Por eso quien llama mira <code>stopReason</code> antes de enviar nada.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m03-a5" value="si"> Acerté</label>
+<label><input type="radio" name="m03-a5" value="parcial"> En parte</label>
+<label><input type="radio" name="m03-a5" value="no"> No</label></fieldset></div>
+</section>
+<section class="parsons" data-parsons="m03-p6"><p class="parsons__titulo">Ordena el cuerpo del <code>while (true)</code> para que el historial quede completo también al terminar</p><ol class="parsons__lista"><li data-linea="if (!res.message.tool_calls?.length) return finish('done', res.message.content);"><code>if (!res.message.tool_calls?.length) return finish('done', res.message.content);</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="messages.push(res.message);"><code>messages.push(res.message);</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="const res = await client.chat({ messages, tools: schemas });"><code>const res = await client.chat({ messages, tools: schemas });</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="for (const call of res.message.tool_calls) messages.push(await executeToolCall(call, tools));"><code>for (const call of res.message.tool_calls) messages.push(await executeToolCall(call, tools));</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li><li data-linea="if (++steps &gt; maxSteps) return finish('max_steps');"><code>if (++steps &gt; maxSteps) return finish('max_steps');</code><span class="parsons__mov"><button type="button" data-mov="-1" aria-label="Subir línea">↑</button><button type="button" data-mov="1" aria-label="Bajar línea">↓</button></span></li></ol><button type="button" class="boton parsons__comprobar">Comprobar orden</button><p class="parsons__nota" aria-live="polite" data-orden="[&quot;if (++steps &gt; maxSteps) return finish('max_steps');&quot;,&quot;const res = await client.chat({ messages, tools: schemas });&quot;,&quot;messages.push(res.message);&quot;,&quot;if (!res.message.tool_calls?.length) return finish('done', res.message.content);&quot;,&quot;for (const call of res.message.tool_calls) messages.push(await executeToolCall(call, tools));&quot;]"></p></section>
+<h2 id="en-closy-bot">En closy-bot</h2>
+<aside class="nota nota--closy"><p class="nota__titulo">No hay loop, pero sí una condición de parada</p><p>closy-bot nunca llama al modelo en un ciclo. La interfaz del proveedor, <code>GenerateResponseParams</code> en <code>apps/api/src/llm/interfaces/llm-provider.interface.ts</code>, no tiene campo <code>tools</code>, y en <code>apps/api/src</code> no aparece <code>tool_calls</code>. Es un workflow de routing.</p>
+<p>Aun así tiene algo parecido a un <code>maxSteps</code> por conversación. En <code>apps/api/src/orchestrator/conversation.orchestrator.ts</code>, si el router clasifica tres mensajes seguidos como <code>UNKNOWN</code>, escala a una persona: un tope con una salida útil. Lo mejorable es dónde vive el contador: un <code>Map</code> en la memoria del proceso (línea 72), que se pierde al reiniciar y no funciona con dos instancias.</p>
+<p>Un loop como el tuyo cabría en esa misma ruta <code>UNKNOWN</code> (líneas 392 a 431), con los servicios de dominio que ya existen como herramientas (<code>CatalogService.searchProducts</code>, <code>CartService.addItem</code>) y el checkout y los pagos fuera del registro.</p>
+</aside>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Responder solo el primer <code>tool_call</code>.</strong> Síntoma: el modelo inventa el dato que faltaba o vuelve a pedir la misma herramienta. Causa: el loop lee <code>tool_calls[0]</code> en vez de recorrerlos todos.</li>
+<li><strong>Tratar el error de una herramienta como excepción.</strong> Síntoma: el agente se cae con el primer pedido que no existe. Causa: un <code>throw</code> que cruza el loop en vez de un mensaje <code>tool</code>. Al revés también falla: un HTTP 400 con <code>failed_generation</code> viene de la llamada al modelo y necesita su propio <code>try/catch</code>.</li>
+<li><strong>Enviar <code>output</code> sin mirar <code>stopReason</code>.</strong> Síntoma: el cliente recibe un mensaje vacío. Causa: el loop terminó por <code>max_steps</code> y quien lo llama lo trató como <code>done</code>.</li>
+<li><strong>Subir <code>maxSteps</code> cuando el agente no converge.</strong> Síntoma: los mismos fallos, más caros. Causa: un error de herramienta poco accionable o un prompt que no dice cuándo parar.</li>
+</ul>
+<h2 id="cierre">Cierre</h2>
+<section class="quiz" data-quiz="m03-q7"><fieldset class="quiz__p" data-p="0"><legend><p><code>buscar_productos</code> devolvió 300 productos y tu agente gastó 40.000 tokens en cuatro pasos. Tenías <code>maxSteps: 10</code>. ¿Qué condición lo habría cortado?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un <code>maxSteps</code> de 5</span><span class="quiz__exp" hidden>Habría terminado igual en el paso 4, con el mismo gasto.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Un <code>AbortSignal</code></span><span class="quiz__exp" hidden>Solo si alguien cancela, y nadie estaba mirando.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Un presupuesto de tokens acumulados</span><span class="quiz__exp" hidden>El tope de pasos no ve el tamaño de cada paso.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="1"><legend><p>El loop devuelve <code>stopReason: &quot;max_steps&quot;</code> y <code>output: &quot;&quot;</code>. ¿Qué hace el servicio que atiende el chat?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Vuelve a ejecutar el loop con el doble de pasos</span><span class="quiz__exp" hidden>Repites el mismo recorrido y pagas dos veces.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Envía un mensaje de respaldo o escala a una persona, y guarda la traza</span><span class="quiz__exp" hidden>No hay respuesta final. La traza dice por qué no convergió.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Envía el <code>output</code> tal cual</span><span class="quiz__exp" hidden>El cliente recibe un mensaje vacío.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="2"><legend><p>El usuario cierra el chat cuando el agente va en el paso 2 de 8. ¿Qué diseño es correcto?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Matar el proceso</span><span class="quiz__exp" hidden>Pierdes el historial y puedes cortar una herramienta a la mitad.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Una señal que el loop revisa antes de cada llamada y pasa al cliente del modelo</span><span class="quiz__exp" hidden>Termina con <code>aborted</code>, sin lanzar y con el historial en pares completos.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Dejar que termine</span><span class="quiz__exp" hidden>Seis llamadas más que nadie va a leer, y quizá herramientas con efectos.</span></button></fieldset>
+<fieldset class="quiz__p" data-p="3"><legend><p>Groq responde HTTP 400 con <code>failed_generation</code>. ¿Dónde lo manejas?</p>
+</legend>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">En el system prompt</span><span class="quiz__exp" hidden>Mejores esquemas reducen la frecuencia, pero el error hay que capturarlo igual.</span></button>
+<button type="button" class="quiz__op" data-ok="0"><span class="quiz__txt">Dentro de <code>executeToolCall</code></span><span class="quiz__exp" hidden>Nunca llega ahí: no hubo <code>tool_call</code> que ejecutar.</span></button>
+<button type="button" class="quiz__op" data-ok="1"><span class="quiz__txt">Alrededor de la llamada al modelo</span><span class="quiz__exp" hidden>El servidor rechazó la llamada inválida antes de responderte.</span></button></fieldset><p class="quiz__nota" aria-live="polite"></p></section>
+<section class="actividad actividad--explica" data-actividad="m03-a8">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">Observación o excepción</p>
+<div class="actividad__cuerpo"><p>Explícale a un colega por qué el error de <code>cancelar_pedido</code> vuelve al modelo como un mensaje y, en cambio, un 503 del proveedor del modelo no.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>El error de la herramienta es un hecho del dominio que cambia el plan: el modelo puede consultar el pedido, proponer otra cosa o explicárselo al cliente. Si lo lanzas como excepción, le quitas esa decisión y el turno muere.</p>
+<p>El 503 no es información para el modelo: no hubo respuesta que anexar ni nada que pueda decidir con él. Lo resuelve tu código con reintentos, un modelo de respaldo o un error hacia quien llamó.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="m03-a8" value="si"> Acerté</label>
+<label><input type="radio" name="m03-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="m03-a8" value="no"> No</label></fieldset></div>
+</section>
+<section class="tarjetas"><p class="tarjetas__nota">Estas 6 tarjetas entran a tu <a href="repaso.html">repaso espaciado</a> cuando marcas la página como completada.</p><details class="tarjeta"><summary>¿Cuáles son las cinco operaciones del loop de un agente?</summary><div class="tarjeta__r">Llamar al modelo, anexar su respuesta, ejecutar las herramientas, devolver un resultado por <code>tool_call</code> y repetir hasta que no pida más.</div></details>
+<details class="tarjeta"><summary>¿Qué es la regla de pares completos?</summary><div class="tarjeta__r">Cada <code>tool_call</code> recibe un mensaje <code>tool</code> con su <code>tool_call_id</code>, en orden, antes de volver al modelo.</div></details>
+<details class="tarjeta"><summary>¿Por qué el error de una herramienta vuelve como mensaje y no como excepción?</summary><div class="tarjeta__r">Porque es información que el modelo usa para decidir el siguiente paso. Una excepción mata el turno.</div></details>
+<details class="tarjeta"><summary>¿Qué cuatro condiciones de parada necesita un loop?</summary><div class="tarjeta__r">Respuesta sin <code>tool_calls</code>, tope de pasos, presupuesto de tokens y cancelación. Cada una con su <code>stopReason</code>.</div></details>
+<details class="tarjeta"><summary>¿Qué cuatro partes lleva el system prompt de un agente?</summary><div class="tarjeta__r">Rol y objetivo, límites, cuándo parar y cuándo preguntar.</div></details>
+<details class="tarjeta"><summary>¿Con qué tres preguntas se lee una traza?</summary><div class="tarjeta__r">Qué vio el modelo, qué decidió y qué le devolvió tu código.</div></details></section>
+<h2 id="siguiente-paso">Siguiente paso</h2>
+<p>Escribe tu propio loop en <a href="lab03-loop.html">el laboratorio 3</a>.</p>
+<section class="fuentes"><h2 id="fuentes">Fuentes</h2><ul>
+<li><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a>, Yao y otros, octubre de 2022.</li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic, 19 de diciembre de 2024.</li>
+<li><a href="https://claude.com/blog/building-agents-with-the-claude-agent-sdk" target="_blank" rel="noopener">Building agents with the Claude Agent SDK</a>, Anthropic, 29 de septiembre de 2025.</li>
+<li><a href="https://simonwillison.net/2025/Sep/30/designing-agentic-loops" target="_blank" rel="noopener">Designing agentic loops</a>, Simon Willison, 30 de septiembre de 2025.</li>
+<li><a href="https://github.com/SWE-agent/mini-swe-agent" target="_blank" rel="noopener">mini-swe-agent</a>, repositorio del proyecto SWE-agent.</li>
+<li><a href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener">How we built Claude Code auto mode</a>, Anthropic.</li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>, Anthropic, 29 de septiembre de 2025.</li>
+<li><a href="https://console.groq.com/docs/tool-use/overview" target="_blank" rel="noopener">Tool use overview</a> y <a href="https://console.groq.com/docs/tool-use/local-tool-calling" target="_blank" rel="noopener">Local tool calling</a>, documentación de Groq, consultada en noviembre de 2026.</li>
+<li><a href="https://github.com/ferbbo/closy-bot" target="_blank" rel="noopener">closy-bot</a>, commit <code>52004f4</code> del 26 de febrero de 2026, leído para este curso.</li>
+</ul>
+</section>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="m03"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="lab02-tools.html"><span>Anterior</span>Lab 2. Herramientas con contrato</a>
+<a class="pie__sig" href="lab03-loop.html"><span>Siguiente</span>Lab 3. Tu propio runAgent</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#calentamiento">Calentamiento</a></li><li class="indice__n2"><a href="#de-react-al-loop-de-tool-calling">De ReAct al loop de tool calling</a></li><li class="indice__n2"><a href="#anatomia-del-loop">Anatomía del loop</a></li><li class="indice__n2"><a href="#condiciones-de-parada">Condiciones de parada</a></li><li class="indice__n2"><a href="#el-system-prompt-de-un-agente">El system prompt de un agente</a></li><li class="indice__n2"><a href="#leer-trazas-para-depurar">Leer trazas para depurar</a></li><li class="indice__n2"><a href="#demostracion">Demostración</a></li><li class="indice__n2"><a href="#en-closy-bot">En closy-bot</a></li><li class="indice__n2"><a href="#errores-frecuentes">Errores frecuentes</a></li><li class="indice__n2"><a href="#cierre">Cierre</a></li><li class="indice__n2"><a href="#siguiente-paso">Siguiente paso</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>

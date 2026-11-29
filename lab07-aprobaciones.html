@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 7. Aprobaciones con pausa y reanudación | Agentes con código</title>
+<meta name="description" content="Un loop de agente que no ejecuta acciones de riesgo sin una decisión, pausa como JSON y reanuda con aprobar, rechazar o editar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4b92334b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('cai:v1')||'{}').tema;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body data-pagina="lab07" data-tipo="lab" class="">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="barra__menu" type="button" aria-controls="ruta" aria-expanded="false">Ruta</button>
+  <a class="barra__marca" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="25.5" cy="10.5" r="3.4" fill="var(--herramienta)"/></svg><span>Agentes con código</span></a>
+  <nav class="barra__enlaces" aria-label="Accesos">
+    <a href="laboratorios.html">Laboratorios</a>
+    <a href="repaso.html">Repaso <span class="barra__pend" data-pendientes hidden></span></a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+  <button class="barra__buscar" type="button" data-abrir-buscador>Buscar <kbd>/</kbd></button>
+  <button class="barra__tema" type="button" data-tema aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+</header>
+<div class="marco">
+  <nav class="ruta" id="ruta" aria-label="Ruta del curso"><section class="ruta__parte"><h2>Antes de empezar</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m00"><a href="m00-preparacion.html"><span class="ruta__num">0</span><span class="ruta__titulo">Preparación y forma de trabajo</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="metodologia"><a href="metodologia.html"><span class="ruta__titulo">Por qué el curso es así</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 1. Fundamentos sin framework</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m01"><a href="m01-que-es-un-agente.html"><span class="ruta__num">1</span><span class="ruta__titulo">Qué es un agente y cuándo no usarlo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab01"><a href="lab01-primer-contacto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Primer contacto con el modelo</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m02"><a href="m02-tools-y-salidas-estructuradas.html"><span class="ruta__num">2</span><span class="ruta__titulo">Herramientas y salidas estructuradas</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab02"><a href="lab02-tools.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Herramientas con contrato</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m03"><a href="m03-loop-del-agente.html"><span class="ruta__num">3</span><span class="ruta__titulo">El loop del agente desde cero</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab03"><a href="lab03-loop.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Tu propio runAgent</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m04"><a href="m04-contexto.html"><span class="ruta__num">4</span><span class="ruta__titulo">Ingeniería de contexto</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab04"><a href="lab04-contexto.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Presupuesto de tokens y compactación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 2. Arquitecturas</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m05"><a href="m05-workflows.html"><span class="ruta__num">5</span><span class="ruta__titulo">Workflows: cadena, router, paralelo y evaluador</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab05"><a href="lab05-workflows.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Cuatro workflows sobre el mismo problema</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m06"><a href="m06-multiagente.html"><span class="ruta__num">6</span><span class="ruta__titulo">Orquestador, subagentes y handoffs</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab06"><a href="lab06-orquestador.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Orquestador con subagentes</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m07"><a href="m07-planes-y-humanos.html"><span class="ruta__num">7</span><span class="ruta__titulo">Planes, verificación y humano en el circuito</span></a></li><li class="ruta__item ruta__item--lab es-actual" data-pagina="lab07"><a href="lab07-aprobaciones.html" aria-current="page"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Aprobaciones con pausa y reanudación</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 3. Conocimiento</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m08"><a href="m08-rag.html"><span class="ruta__num">8</span><span class="ruta__titulo">RAG de punta a punta</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab08"><a href="lab08-rag.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">RAG híbrido en Postgres</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m09"><a href="m09-rag-agentico-y-memoria.html"><span class="ruta__num">9</span><span class="ruta__titulo">RAG agéntico y memoria</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab09"><a href="lab09-memoria.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Búsqueda como herramienta y memoria</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 4. Ecosistema</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m10"><a href="m10-frameworks-y-protocolos.html"><span class="ruta__num">10</span><span class="ruta__titulo">Frameworks, SDK y protocolos</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab10"><a href="lab10-ai-sdk-y-mcp.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">El mismo agente con AI SDK y un servidor MCP</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 5. Producción</h2><ol><li class="ruta__item ruta__item--modulo" data-pagina="m11"><a href="m11-evals.html"><span class="ruta__num">11</span><span class="ruta__titulo">Evals: saber si funciona</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab11"><a href="lab11-evals.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Suite de evals en CI</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m12"><a href="m12-seguridad.html"><span class="ruta__num">12</span><span class="ruta__titulo">Guardas y seguridad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab12"><a href="lab12-guardas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Ataca y defiende tu agente</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m13"><a href="m13-costos-y-routing.html"><span class="ruta__num">13</span><span class="ruta__titulo">Costos, latencia y elección de modelo</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab13"><a href="lab13-routing.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Router de modelos con presupuesto</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m14"><a href="m14-observabilidad-y-confiabilidad.html"><span class="ruta__num">14</span><span class="ruta__titulo">Observabilidad y confiabilidad</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab14"><a href="lab14-trazas.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Trazas, reintentos e idempotencia</span></a></li><li class="ruta__item ruta__item--modulo" data-pagina="m15"><a href="m15-despliegue.html"><span class="ruta__num">15</span><span class="ruta__titulo">Despliegue y operación</span></a></li><li class="ruta__item ruta__item--lab" data-pagina="lab15"><a href="lab15-despliegue.html"><span class="ruta__marca">Lab</span><span class="ruta__titulo">Webhook, cola y worker</span></a></li></ol></section><section class="ruta__parte"><h2>Parte 6. Casos de estudio y proyecto final</h2><ol><li class="ruta__item ruta__item--caso" data-pagina="caso-closy"><a href="caso-closy-bot.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">closy-bot: router y flujos deterministas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-pi"><a href="caso-pi.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Pi: un agente único con herramientas</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-odr"><a href="caso-open-deep-research.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Open Deep Research: orquestador y subagentes</span></a></li><li class="ruta__item ruta__item--caso" data-pagina="caso-ka"><a href="caso-knowledge-agent.html"><span class="ruta__marca">Caso</span><span class="ruta__titulo">Knowledge Agent: búsqueda agéntica y router de complejidad</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="final"><a href="proyecto-final.html"><span class="ruta__titulo">Proyecto final</span></a></li></ol></section><section class="ruta__parte"><h2>Apoyo</h2><ol><li class="ruta__item ruta__item--pagina" data-pagina="repaso"><a href="repaso.html"><span class="ruta__titulo">Repaso espaciado</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="glosario"><a href="glosario.html"><span class="ruta__titulo">Glosario</span></a></li><li class="ruta__item ruta__item--pagina" data-pagina="progreso"><a href="progreso.html"><span class="ruta__titulo">Tu progreso</span></a></li></ol></section></nav>
+  <main id="contenido" tabindex="-1"><article class="pagina pagina--lab"><header class="cabecera cabecera--lab">
+<p class="cabecera__rotulo">Laboratorio 7</p>
+<h1>Aprobaciones con pausa y reanudación</h1>
+<p class="cabecera__resumen">Un loop de agente que no ejecuta acciones de riesgo sin una decisión, pausa como JSON y reanuda con aprobar, rechazar o editar.</p>
+<dl class="ficha"><div><dt>Tiempo</dt><dd>3 h</dd></div><div><dt>Dificultad</dt><dd>Moderada</dd></div><div><dt>Antes</dt><dd><a href="m07-planes-y-humanos.html">Módulo 7</a>, <a href="lab03-loop.html">Lab 3. Tu propio runAgent</a></dd></div><div><dt>Carpeta</dt><dd><code>labs/07-aprobaciones</code></dd></div><div><dt>Entregas</dt><dd>Un loop con política de riesgo, estado pausado serializable y reanudación con tres tipos de decisión, con 20 pruebas en verde.</dd></div><div><dt>Teoría</dt><dd><a href="m07-planes-y-humanos.html">Planes, verificación y humano en el circuito</a></dd></div></dl>
+</header><section class="objetivos"><h2 id="objetivos">Al terminar podrás</h2><ul><li>Implementar una política de riesgo en código que decide qué acciones necesitan a una persona</li><li>Implementar un loop que pausa antes de una acción de riesgo y devuelve un estado que es JSON puro</li><li>Implementar la reanudación con aprobar, rechazar y editar, también con varias llamadas en un turno</li><li>Explicar por qué reclamar la pausa una sola vez evita efectos duplicados y qué no cubre</li></ul></section><div class="prosa"><p>Mostrador cancela pedidos y crea reembolsos cada vez que el modelo lo pide. Vas a poner una compuerta en el loop: las acciones de riesgo se detienen, quedan guardadas como datos y solo corren cuando alguien decide. El resultado observable es <code>store.efectos</code>: vacío antes de la aprobación y con exactamente un efecto después.</p>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
+<p>En <code>labs/07-aprobaciones/src/</code> encuentras:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Estado</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>types.ts</code></td>
+<td>Resuelto</td>
+<td><code>PausedState</code>, <code>RunState</code>, <code>Decision</code>, <code>ApprovalPolicy</code>, <code>Deps</code></td>
+</tr>
+<tr>
+<td><code>inbox.ts</code></td>
+<td>Resuelto</td>
+<td><code>ApprovalInbox</code>: guarda pausas como texto JSON y las entrega una sola vez</td>
+</tr>
+<tr>
+<td><code>policy.ts</code></td>
+<td>Lo escribes</td>
+<td><code>mostradorPolicy</code></td>
+</tr>
+<tr>
+<td><code>loop.ts</code></td>
+<td>Lo escribes</td>
+<td><code>runWithApprovals</code>, <code>resume</code>, <code>decide</code>. Trae resueltas <code>unanswered</code> y <code>readCall</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Las herramientas son las del kit (<code>storeTools</code>); <code>cancelar_pedido</code> y <code>crear_reembolso</code> están marcadas <code>risky</code>.</p>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> labs</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 07-aprobaciones</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">          # tus hitos</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> test:watch</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> 07-aprobaciones</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">    # mientras programas</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>Al empezar, las 20 pruebas fallan con <code>TODO(hito N)</code>. Un error distinto (de tipos o de importación) indica que falta <code>pnpm install</code> en la raíz.</p>
+<section class="hito" data-hito="lab07-h1"><header class="hito__cab"><h3 id="lab07-h1">Hito 1. Política de riesgo</h3><label class="hito__hecho"><input type="checkbox" data-check="lab07-h1"> Hecho</label></header><p>En <code>src/policy.ts</code>, implementa <code>mostradorPolicy(action, tool)</code>: recibe la acción con los argumentos ya validados y devuelve <code>{ requiresApproval, reason }</code>. Las reglas salen de <code>labs/kit/fixtures/politicas/devoluciones.md</code>:</p>
+<ul>
+<li>sin <code>risky</code>: automática;</li>
+<li><code>crear_reembolso</code>: automática hasta 200.000 pesos, incluido; por encima, requiere persona;</li>
+<li><code>cancelar_pedido</code>: siempre requiere persona;</li>
+<li>cualquier otra herramienta <code>risky</code>: requiere persona.</li>
+</ul>
+<p><code>reason</code> es lo que leerá quien aprueba. Pasan a verde las cuatro pruebas <code>hito 1: …</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>La política decide sobre la acción (herramienta más argumentos): dos llamadas a <code>crear_reembolso</code> pueden tener veredictos distintos.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Empieza devolviendo «automática» para lo que no es <code>risky</code> y termina con un <code>return</code> que pide aprobación. Así una herramienta de riesgo que nadie añadió a la política cae en el lado seguro.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab07-h2"><header class="hito__cab"><h3 id="lab07-h2">Hito 2. Pausar en vez de ejecutar</h3><label class="hito__hecho"><input type="checkbox" data-check="lab07-h2"> Hecho</label></header><p>En <code>src/loop.ts</code>, implementa <code>runWithApprovals(opts)</code>. Es el loop del laboratorio 3 con una diferencia: antes de ejecutar cada <code>tool_call</code> consulta la política. Si requiere persona, devuelve <code>{ status: 'paused', pending: { call, reason }, messages, steps, usage }</code> <strong>sin ejecutar</strong> y sin volver al modelo. Si no, ejecuta con <code>executeToolCall</code> y sigue. Termina con <code>done</code> cuando el modelo responde sin herramientas y con <code>max_steps</code> al agotar <code>maxSteps</code> (8 por defecto).</p>
+<p>Una llamada que <code>readCall</code> no puede leer (herramienta inexistente, JSON roto, argumentos inválidos) no se consulta con la política: se pasa a <code>executeToolCall</code>, que devuelve el error al modelo.</p>
+<p>Pasan a verde las seis pruebas <code>hito 2: …</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>El estado pausado tiene que bastar para continuar en otro proceso. Qué llamadas del último turno ya tienen respuesta se puede leer de <code>messages</code>: no hace falta guardar un índice. Para eso está <code>unanswered(messages)</code>.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Escribe una función interna <code>advance(progress, deps)</code> con este ciclo: (1) por cada llamada de <code>unanswered</code>, pausar o ejecutar; (2) si el último mensaje es del asistente, terminar; (3) si se agotaron los pasos, terminar; (4) llamar al modelo y agregar su mensaje. <code>runWithApprovals</code> arma los mensajes iniciales y llama a <code>advance</code>. En el hito 3 la reutilizas.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab07-h3"><header class="hito__cab"><h3 id="lab07-h3">Hito 3. Reanudar: aprobar y rechazar</h3><label class="hito__hecho"><input type="checkbox" data-check="lab07-h3"> Hecho</label></header><p>Implementa <code>resume(state, decision, deps)</code> para <code>approve</code> y <code>reject</code>. Aprobar ejecuta la llamada pendiente; rechazar no ejecuta nada y responde la llamada con un mensaje <code>tool</code> que dice que fue rechazada, por quién y por qué. Después la ejecución continúa hasta el siguiente final o la siguiente pausa. <code>resume</code> no modifica el <code>state</code> que recibe.</p>
+<p>Pasan a verde las cuatro pruebas <code>hito 3: …</code>. Fíjate en la segunda: el estado viaja por <code>JSON.stringify</code> y <code>JSON.parse</code>, y cliente, herramientas y política se construyen de nuevo.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Aprobar y rechazar producen lo mismo: un mensaje <code>tool</code> con el <code>tool_call_id</code> de la llamada pendiente. Con él, la conversación vuelve a estar bien formada y el loop puede seguir.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Separa una función <code>settle(call, decision, tools)</code> que devuelva el <code>ToolMessage</code>. <code>resume</code> copia <code>state.messages</code>, agrega ese mensaje y llama a <code>advance</code> con los <code>steps</code> y el <code>usage</code> del estado. El texto del rechazo es un prompt: dile al modelo que no reintente y que ofrezca una alternativa.</p>
+</div></details>
+</section>
+<section class="hito" data-hito="lab07-h4"><header class="hito__cab"><h3 id="lab07-h4">Hito 4. Editar, varias llamadas y decisión única</h3><label class="hito__hecho"><input type="checkbox" data-check="lab07-h4"> Hecho</label></header><p>Completa tres piezas:</p>
+<ol>
+<li><code>resume</code> con <code>edit</code>: ejecuta la herramienta con <code>decision.args</code> en lugar de los argumentos del modelo, pasando por la misma validación, y le cuenta al modelo en el mensaje <code>tool</code> quién los cambió (<code>decision.by</code>) y cuáles se ejecutaron (como JSON).</li>
+<li>Varias llamadas en un turno: al reanudar, las llamadas restantes del mismo turno se procesan en orden; si otra es de riesgo, hay una segunda pausa.</li>
+<li><code>decide(inbox, id, decision, deps)</code>: reclama la pausa con <code>inbox.claim(id)</code>, la reanuda y, si la ejecución vuelve a pausar, la guarda con <code>inbox.park</code> y devuelve su id en <code>nextId</code>.</li>
+</ol>
+<p>Pasan a verde las seis pruebas <code>hito 4: …</code>.</p>
+<details class="plegable plegable--pista"><summary>Pista: Concepto</summary><div class="plegable__cuerpo"><p>Si derivaste las llamadas pendientes de <code>messages</code>, el punto 2 ya funciona: <code>advance</code> empieza por lo que quedó sin responder. Y <code>claim</code> convierte «dos clics en aprobar» en una ejecución y un error.</p>
+</div></details>
+<details class="plegable plegable--pista"><summary>Pista: Enfoque</summary><div class="plegable__cuerpo"><p>Para editar, construye un <code>tool_call</code> con el mismo <code>id</code> y <code>arguments: JSON.stringify(decision.args)</code> y pásalo a <code>executeToolCall</code>: los argumentos de la persona se validan igual que los del modelo. Antepón al contenido quién editó y los argumentos finales.</p>
+</div></details>
+</section>
+<h2 id="pruebalo-con-el-modelo-real">Pruébalo con el modelo real</h2>
+<p>El script usa dos procesos para que la pausa sea de verdad:</p>
+<figure class="codigo" data-lang="bash"><pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 07</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">                     # el agente corre hasta la pausa y guarda el estado en un archivo temporal</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 07</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> aprobar</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">             # otro proceso lo lee y reanuda</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#F69D50">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> lab</span><span style="--shiki-light:#005CC5;--shiki-dark:#6CB6FF"> 07</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> rechazar</span><span style="--shiki-light:#032F62;--shiki-dark:#96D0FF"> "motivo"</span><span style="--shiki-light:#6A737D;--shiki-dark:#768390">   # o lo rechaza</span></span></code></pre><button class="codigo__copiar" type="button">Copiar</button></figure>
+<p>En la primera ejecución deberías ver <code>consultar_pedido</code>, luego <code>PAUSA antes de cancelar_pedido(...)</code> y <code>Efectos en la tienda: []</code>. En la segunda, la decisión, el resultado, la respuesta final y, si aprobaste, un efecto de cancelación. Con <code>--solution</code> usas la referencia.</p>
+<p>Son dos o tres llamadas cortas a <code>openai/gpt-oss-20b</code> por ejecución: caben en el plan gratuito. El modelo real puede cancelar sin consultar antes; la compuerta debe actuar igual.</p>
+<h2 id="errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</h2>
+<ul>
+<li><strong>La prueba de pausa encuentra un efecto en la tienda.</strong> Hipótesis: ejecutas antes de consultar la política. Compruébalo imprimiendo el veredicto justo antes de <code>executeToolCall</code>.</li>
+<li><strong>Al reanudar falla con <code>ScriptExhaustedError</code>.</strong> Hipótesis: tu loop vuelve a llamar al modelo antes de responder todas las llamadas del turno, o después de pausar. Mira <code>client.turns</code> en el momento de la pausa.</li>
+<li><strong>Tras aprobar, la tercera llamada del turno nunca corre.</strong> Hipótesis: solo miras la llamada pendiente. Imprime <code>unanswered(messages)</code> después de agregar su resultado.</li>
+<li><strong>La prueba «no modifica el estado recibido» falla.</strong> Hipótesis: haces <code>state.messages.push(...)</code>. Trabaja sobre una copia.</li>
+</ul>
+<h2 id="criterios-de-aceptacion">Criterios de aceptación</h2>
+<ul class="checklist"><li><label><input type="checkbox" data-check="lab07-k5-0"> <span><code>pnpm test 07-aprobaciones</code> en verde (20 pruebas)</span></label></li><li><label><input type="checkbox" data-check="lab07-k5-1"> <span><code>pnpm typecheck</code> sin errores en <code>07-aprobaciones</code></span></label></li><li><label><input type="checkbox" data-check="lab07-k5-2"> <span>Ninguna acción <code>risky</code> que la política manda a una persona se ejecuta antes de la decisión</span></label></li><li><label><input type="checkbox" data-check="lab07-k5-3"> <span>El estado pausado sobrevive a <code>JSON.parse(JSON.stringify(state))</code> y se reanuda con dependencias nuevas</span></label></li><li><label><input type="checkbox" data-check="lab07-k5-4"> <span>Rechazar y editar dejan un mensaje <code>tool</code> que el modelo puede entender sin más contexto</span></label></li><li><label><input type="checkbox" data-check="lab07-k5-5"> <span>Ningún secreto en el repositorio: la clave está solo en <code>labs/.env</code></span></label></li></ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<div class="tabla"><table class="rubrica" data-rubrica="lab07-r6"><thead><tr><th>Eje</th><th>Inicial</th><th>Sólido</th><th>Ejemplar</th></tr></thead><tbody><tr><th scope="row">Corrección</th><td><label><input type="radio" name="lab07-r6-0" value="1"> <span>Pasan los hitos 1 y 2</span></label></td><td><label><input type="radio" name="lab07-r6-0" value="2"> <span>Pasan los cuatro hitos</span></label></td><td><label><input type="radio" name="lab07-r6-0" value="3"> <span>Además agregaste pruebas propias para un caso que no estaba cubierto</span></label></td></tr><tr><th scope="row">Robustez</th><td><label><input type="radio" name="lab07-r6-1" value="1"> <span>La pausa funciona con una llamada por turno</span></label></td><td><label><input type="radio" name="lab07-r6-1" value="2"> <span>Varias llamadas por turno, argumentos inválidos y doble decisión resueltos</span></label></td><td><label><input type="radio" name="lab07-r6-1" value="3"> <span>Hay umbral de rechazos y vencimiento de pausas</span></label></td></tr><tr><th scope="row">Diseño del estado</th><td><label><input type="radio" name="lab07-r6-2" value="1"> <span>El estado guarda índices o banderas además de los mensajes</span></label></td><td><label><input type="radio" name="lab07-r6-2" value="2"> <span>Todo se deriva de <code>messages</code> y <code>pending</code></span></label></td><td><label><input type="radio" name="lab07-r6-2" value="3"> <span>Puedes explicar qué migración necesitaría el estado si cambia su forma</span></label></td></tr><tr><th scope="row">Mensajes al modelo y a la persona</th><td><label><input type="radio" name="lab07-r6-3" value="1"> <span>El rechazo dice solo «rechazado»</span></label></td><td><label><input type="radio" name="lab07-r6-3" value="2"> <span>Rechazo y edición dicen quién, por qué y qué hacer ahora</span></label></td><td><label><input type="radio" name="lab07-r6-3" value="3"> <span><code>reason</code> le da a quien aprueba lo necesario para decidir sin abrir otra pantalla</span></label></td></tr></tbody></table></div>
+<h2 id="explica-tu-codigo">Explica tu código</h2>
+<section class="actividad actividad--explica" data-actividad="lab07-a7">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si el proceso muere justo después de <code>inbox.claim</code>?</p>
+<div class="actividad__cuerpo"><p>Tu <code>decide</code> reclama la pausa y luego reanuda. El proceso cae entre las dos líneas.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>La pausa ya no está en la bandeja y la acción no se ejecutó: la aprobación se perdió. Es «como máximo una vez». La alternativa, reanudar primero y borrar después, es «al menos una vez»: una caída entre ejecutar y borrar repite el reembolso al reintentar. Con efectos irreversibles, perder una aprobación es el fallo menos grave, pero hay que detectarlo: marcar la fila como «en proceso» y revisar las que se quedan ahí. Cerrar el hueco exige una herramienta idempotente por <code>tool_call_id</code>: laboratorio 14.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab07-a7" value="si"> Acerté</label>
+<label><input type="radio" name="lab07-a7" value="parcial"> En parte</label>
+<label><input type="radio" name="lab07-a7" value="no"> No</label></fieldset></div>
+</section>
+<section class="actividad actividad--explica" data-actividad="lab07-a8">
+<p class="actividad__tipo">Explícalo con tus palabras</p><p class="actividad__titulo">¿Qué pasa si el modelo parte un reembolso grande en dos pequeños?</p>
+<div class="actividad__cuerpo"><p>El cliente pide 300.000 pesos y el modelo llama dos veces a <code>crear_reembolso</code> con 150.000.</p>
+</div>
+<label class="actividad__campo"><span>Tu explicación</span><textarea rows="4" placeholder="Escribe aquí. Se guarda solo en este navegador."></textarea></label>
+<button type="button" class="boton actividad__revelar">Comparar con la respuesta modelo</button>
+<div class="actividad__respuesta" hidden><p class="actividad__rotulo">Respuesta modelo</p><p>Con la política del laboratorio pasan los dos sin aprobación: cada llamada se evalúa sola. Para cerrarlo, la política necesita estado: sumar lo ya reembolsado sobre el mismo pedido y comparar el acumulado con el tope. Ese dato no viene en los argumentos; hay que consultarlo en la tienda. Por eso la política es código y no una lista de nombres de herramientas.</p>
+
+<fieldset class="actividad__auto"><legend>¿Qué tan cerca estuviste?</legend>
+<label><input type="radio" name="lab07-a8" value="si"> Acerté</label>
+<label><input type="radio" name="lab07-a8" value="parcial"> En parte</label>
+<label><input type="radio" name="lab07-a8" value="no"> No</label></fieldset></div>
+</section>
+<h2 id="solucion-de-referencia">Solución de referencia</h2>
+<p>Está en <code>labs/07-aprobaciones/solution/</code>. Ejecútala con <code>pnpm test:solution 07-aprobaciones</code> y <code>pnpm lab 07 --solution</code>.</p>
+<details class="plegable plegable--solucion"><summary>Solución: Decisiones de diseño</summary><div class="plegable__cuerpo"><ul>
+<li><strong>Las llamadas pendientes se derivan de los mensajes.</strong> No hay índice en el estado. <code>advance</code> siempre empieza por <code>unanswered(messages)</code>, y por eso arrancar, reanudar y pausar dos veces en un turno son el mismo código.</li>
+<li><strong>Las tres decisiones producen un mensaje <code>tool</code>.</strong> <code>settle</code> es la única función que distingue aprobar, rechazar y editar. Editar no reescribe el mensaje del asistente: deja visible lo que el modelo propuso y dice en el resultado qué se ejecutó de verdad.</li>
+<li><strong>La política solo ve llamadas ejecutables.</strong> Una llamada inválida vuelve al modelo como error sin interrumpir a nadie.</li>
+</ul>
+</div></details>
+<h2 id="extensiones">Extensiones</h2>
+<ul>
+<li>Umbral de escalamiento: tras tres rechazos en una ejecución, termina con un estado nuevo <code>escalated</code> en lugar de volver al modelo.</li>
+<li>Vencimiento: agrega <code>expiresAt</code> como string ISO al guardar y haz que <code>claim</code> rechace lo vencido.</li>
+<li>Política con memoria: cierra el caso de los dos reembolsos de 150.000.</li>
+</ul>
+<aside class="nota nota--proyecto"><p class="nota__titulo">Llévalo a tu proyecto</p><p>Lista las acciones de tu agente que cambian algo fuera de él. Clasifícalas por reversibilidad y daño, escribe la política como función pura con pruebas y decide dónde vivirá el estado pausado y por qué canal decide la persona. En closy-bot, el candidato es la confirmación de pago por transferencia.</p>
+</aside>
+</div><footer class="pie"><div class="completar"><label><input type="checkbox" data-completar="lab07"> <span>Marcar esta página como completada</span></label></div><nav class="pie__nav" aria-label="Página anterior y siguiente">
+<a class="pie__ant" href="m07-planes-y-humanos.html"><span>Anterior</span>Planes, verificación y humano en el circuito</a>
+<a class="pie__sig" href="m08-rag.html"><span>Siguiente</span>RAG de punta a punta</a>
+</nav></footer></article></main>
+  <aside class="indice" aria-label="En esta página"><p class="indice__titulo">En esta página</p><ol><li class="indice__n2"><a href="#objetivos">Al terminar podrás</a></li><li class="indice__n2"><a href="#antes-de-empezar">Antes de empezar</a></li><li class="indice__n2"><a href="#pruebalo-con-el-modelo-real">Pruébalo con el modelo real</a></li><li class="indice__n2"><a href="#errores-frecuentes-y-como-diagnosticarlos">Errores frecuentes y cómo diagnosticarlos</a></li><li class="indice__n2"><a href="#criterios-de-aceptacion">Criterios de aceptación</a></li><li class="indice__n2"><a href="#autoevaluacion">Autoevaluación</a></li><li class="indice__n2"><a href="#explica-tu-codigo">Explica tu código</a></li><li class="indice__n2"><a href="#solucion-de-referencia">Solución de referencia</a></li><li class="indice__n2"><a href="#extensiones">Extensiones</a></li></ol></aside>
+</div>
+<dialog class="buscador" id="buscador" aria-label="Buscar en el curso">
+  <form method="dialog"><label for="q">Buscar en el curso</label><input id="q" type="search" autocomplete="off" placeholder="compactación, tool calling, pgvector…"><button type="submit">Cerrar</button></form>
+  <ol class="buscador__res" aria-live="polite"></ol>
+</dialog>
+<script src="assets/datos.js?v=4b92334b" defer></script>
+<script src="assets/app.js?v=4b92334b" defer></script>
+<script src="assets/widgets.js?v=4b92334b" defer></script>
+</body>
+</html>
