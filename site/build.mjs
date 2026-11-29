@@ -475,6 +475,7 @@ function plantilla({ id, tipo, titulo, descripcion, cuerpo, toc = [], mermaid = 
 `;
 }
 
+const horasTxt = (h) => String(h).replace('.', ',');
 const DIFICULTAD = { facil: 'Fácil', fácil: 'Fácil', moderada: 'Moderada', dificil: 'Difícil', difícil: 'Difícil' };
 
 function cabecera(c) {
@@ -482,7 +483,7 @@ function cabecera(c) {
   const rotulo =
     c.tipo === 'modulo' ? `Módulo ${c.num}` : c.tipo === 'lab' ? `Laboratorio ${c.num}` : c.tipo === 'caso' ? 'Caso de estudio' : '';
   const datos = [];
-  if (m.horas) datos.push(`<div><dt>Tiempo</dt><dd>${esc(m.horas)} h</dd></div>`);
+  if (m.horas) datos.push(`<div><dt>Tiempo</dt><dd>${esc(horasTxt(m.horas))} h</dd></div>`);
   if (m.dificultad) datos.push(`<div><dt>Dificultad</dt><dd>${esc(DIFICULTAD[String(m.dificultad).toLowerCase()] || m.dificultad)}</dd></div>`);
   if (m.prereqs?.length)
     datos.push(
@@ -552,7 +553,7 @@ for (const c of listas) {
   const labs = listas.filter((c) => c.tipo === 'lab');
   const filas = labs
     .map(
-      (c) => `<li class="lablista__item" data-pagina="${c.id}"><a href="${c.archivo}.html"><span class="lablista__num">${c.num}</span><span class="lablista__txt"><strong>${esc(c.titulo.replace(/^Lab \d+\.\s*/, ''))}</strong><span>${md.renderInline(String(c.meta.resumen || ''))}</span></span><span class="lablista__meta">${c.meta.horas ? esc(c.meta.horas) + ' h' : ''}${c.meta.dificultad ? `<br>${esc(DIFICULTAD[String(c.meta.dificultad).toLowerCase()] || c.meta.dificultad)}` : ''}</span></a></li>`,
+      (c) => `<li class="lablista__item" data-pagina="${c.id}"><a href="${c.archivo}.html"><span class="lablista__num">${c.num}</span><span class="lablista__txt"><strong>${esc(c.titulo.replace(/^Lab \d+\.\s*/, ''))}</strong><span>${md.renderInline(String(c.meta.resumen || ''))}</span></span><span class="lablista__meta">${c.meta.horas ? esc(horasTxt(c.meta.horas)) + ' h' : ''}${c.meta.dificultad ? `<br>${esc(DIFICULTAD[String(c.meta.dificultad).toLowerCase()] || c.meta.dificultad)}` : ''}</span></a></li>`,
     )
     .join('');
   const cuerpo = `<article class="pagina"><header class="cabecera"><h1>Laboratorios</h1><p class="cabecera__resumen">Cada laboratorio vive en una carpeta de <code>labs/</code> con código de partida, pruebas que definen cuándo terminaste y una solución de referencia. Dos tercios del curso ocurren aquí.</p></header><div class="prosa"><ol class="lablista">${filas}</ol></div></article>`;

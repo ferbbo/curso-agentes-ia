@@ -10,7 +10,7 @@ Curso práctico para construir agentes de IA en TypeScript, del primer loop a pr
 |---|---|
 | `labs/` | Un laboratorio por carpeta, con código de partida (`src/`), pruebas (`test/`) y solución de referencia (`solution/`). `labs/kit/` tiene las piezas comunes. |
 | `site/` | El contenido del curso en Markdown (`site/content/`), el tema y el generador estático. |
-| `docs/` | El sitio generado. Es lo que publica GitHub Pages. |
+| `docs/` | El sitio generado (no se versiona en `main`; se publica en la rama `gh-pages`). |
 
 ## Empezar
 
@@ -40,13 +40,14 @@ pnpm typecheck
 ```bash
 pnpm build      # site/content/*.md → docs/
 pnpm preview    # http://localhost:4173
+pnpm publicar   # genera y sube docs/ a la rama gh-pages
 ```
 
 Las reglas para escribir contenido están en `site/AUTORIA.md` y el temario en `site/TEMARIO.md`.
 
 ## Publicar en GitHub Pages
 
-En el repositorio: Settings → Pages → «Deploy from a branch» → rama `main`, carpeta `/docs`.
+El sitio se sirve desde la rama `gh-pages`. Si Pages no está activo en el repositorio: Settings → Pages → «Deploy from a branch» → rama `gh-pages`, carpeta `/ (root)`.
 
 ## Estado de verificación
 

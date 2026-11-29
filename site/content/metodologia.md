@@ -81,7 +81,7 @@ Además, este campo envejece rápido. Precios, nombres de modelos, versiones de 
 ## Cómo mantenerlo
 
 - El temario está en `site/TEMARIO.md` y las reglas de escritura en `site/AUTORIA.md`.
-- El contenido es Markdown en `site/content/`. Se regenera con `pnpm build` desde la raíz y el resultado queda en `docs/`.
+- El contenido es Markdown en `site/content/`. Se regenera con `pnpm build` desde la raíz y se publica con `pnpm publicar`.
 - Los modelos por defecto están en `labs/kit/models.ts` y los precios en `labs/kit/pricing.ts` y `site/theme/datos.js`.
 
 :::fuentes

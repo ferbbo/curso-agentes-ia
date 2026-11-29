@@ -1,4 +1,6 @@
 node_modules/
+# El sitio generado se publica en la rama gh-pages (pnpm publicar)
+docs/
 .env
 .env.local
 *.log

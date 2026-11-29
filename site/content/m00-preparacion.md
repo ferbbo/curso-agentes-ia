@@ -52,7 +52,7 @@ El último comando ejecuta las pruebas del kit compartido. Debes ver siete prueb
 :::nota Qué hay en el repositorio
 - `labs/`: un laboratorio por carpeta, más `labs/kit/` con las piezas comunes (cliente del modelo, modelo simulado para pruebas, datos de la tienda).
 - `site/`: el contenido de este sitio en Markdown y el generador que lo convierte en HTML.
-- `docs/`: el sitio ya generado, que es lo que publica GitHub Pages.
+- `docs/`: aparece cuando generas el sitio con `pnpm build`. La versión publicada vive en la rama `gh-pages`.
 :::
 
 ## Configura tu clave de Groq
