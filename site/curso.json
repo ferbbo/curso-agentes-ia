@@ -1,0 +1,101 @@
+{
+  "titulo": "Agentes con código",
+  "subtitulo": "Curso práctico para construir agentes de IA en TypeScript, del primer loop a producción",
+  "repo": "https://github.com/ferbbo/curso-agentes-ia",
+  "partes": [
+    {
+      "id": "inicio",
+      "titulo": "Antes de empezar",
+      "paginas": [
+        { "id": "m00", "archivo": "m00-preparacion", "tipo": "modulo", "num": 0, "titulo": "Preparación y forma de trabajo" },
+        { "id": "metodologia", "archivo": "metodologia", "tipo": "pagina", "titulo": "Por qué el curso es así" }
+      ]
+    },
+    {
+      "id": "fundamentos",
+      "titulo": "Parte 1. Fundamentos sin framework",
+      "salida": "Al terminar tienes un agente propio con herramientas, loop y manejo de contexto, sin ninguna librería de agentes.",
+      "paginas": [
+        { "id": "m01", "archivo": "m01-que-es-un-agente", "tipo": "modulo", "num": 1, "titulo": "Qué es un agente y cuándo no usarlo" },
+        { "id": "lab01", "archivo": "lab01-primer-contacto", "tipo": "lab", "num": 1, "titulo": "Lab 1. Primer contacto con el modelo", "carpeta": "labs/01-primer-contacto" },
+        { "id": "m02", "archivo": "m02-tools-y-salidas-estructuradas", "tipo": "modulo", "num": 2, "titulo": "Herramientas y salidas estructuradas" },
+        { "id": "lab02", "archivo": "lab02-tools", "tipo": "lab", "num": 2, "titulo": "Lab 2. Herramientas con contrato", "carpeta": "labs/02-tools" },
+        { "id": "m03", "archivo": "m03-loop-del-agente", "tipo": "modulo", "num": 3, "titulo": "El loop del agente desde cero" },
+        { "id": "lab03", "archivo": "lab03-loop", "tipo": "lab", "num": 3, "titulo": "Lab 3. Tu propio runAgent", "carpeta": "labs/03-loop" },
+        { "id": "m04", "archivo": "m04-contexto", "tipo": "modulo", "num": 4, "titulo": "Ingeniería de contexto" },
+        { "id": "lab04", "archivo": "lab04-contexto", "tipo": "lab", "num": 4, "titulo": "Lab 4. Presupuesto de tokens y compactación", "carpeta": "labs/04-contexto" }
+      ]
+    },
+    {
+      "id": "arquitecturas",
+      "titulo": "Parte 2. Arquitecturas",
+      "salida": "Al terminar sabes implementar y elegir entre workflows, un agente único, orquestador con subagentes y verificación con humano en el circuito.",
+      "paginas": [
+        { "id": "m05", "archivo": "m05-workflows", "tipo": "modulo", "num": 5, "titulo": "Workflows: cadena, router, paralelo y evaluador" },
+        { "id": "lab05", "archivo": "lab05-workflows", "tipo": "lab", "num": 5, "titulo": "Lab 5. Cuatro workflows sobre el mismo problema", "carpeta": "labs/05-workflows" },
+        { "id": "m06", "archivo": "m06-multiagente", "tipo": "modulo", "num": 6, "titulo": "Orquestador, subagentes y handoffs" },
+        { "id": "lab06", "archivo": "lab06-orquestador", "tipo": "lab", "num": 6, "titulo": "Lab 6. Orquestador con subagentes", "carpeta": "labs/06-orquestador" },
+        { "id": "m07", "archivo": "m07-planes-y-humanos", "tipo": "modulo", "num": 7, "titulo": "Planes, verificación y humano en el circuito" },
+        { "id": "lab07", "archivo": "lab07-aprobaciones", "tipo": "lab", "num": 7, "titulo": "Lab 7. Aprobaciones con pausa y reanudación", "carpeta": "labs/07-aprobaciones" }
+      ]
+    },
+    {
+      "id": "conocimiento",
+      "titulo": "Parte 3. Conocimiento",
+      "salida": "Al terminar tu agente responde con documentos propios, cita sus fuentes y recuerda entre conversaciones.",
+      "paginas": [
+        { "id": "m08", "archivo": "m08-rag", "tipo": "modulo", "num": 8, "titulo": "RAG de punta a punta" },
+        { "id": "lab08", "archivo": "lab08-rag", "tipo": "lab", "num": 8, "titulo": "Lab 8. RAG híbrido en Postgres", "carpeta": "labs/08-rag" },
+        { "id": "m09", "archivo": "m09-rag-agentico-y-memoria", "tipo": "modulo", "num": 9, "titulo": "RAG agéntico y memoria" },
+        { "id": "lab09", "archivo": "lab09-memoria", "tipo": "lab", "num": 9, "titulo": "Lab 9. Búsqueda como herramienta y memoria", "carpeta": "labs/09-memoria" }
+      ]
+    },
+    {
+      "id": "ecosistema",
+      "titulo": "Parte 4. Ecosistema",
+      "salida": "Al terminar sabes qué te ahorra un framework, cuál elegir y cómo exponer herramientas por MCP.",
+      "paginas": [
+        { "id": "m10", "archivo": "m10-frameworks-y-protocolos", "tipo": "modulo", "num": 10, "titulo": "Frameworks, SDK y protocolos" },
+        { "id": "lab10", "archivo": "lab10-ai-sdk-y-mcp", "tipo": "lab", "num": 10, "titulo": "Lab 10. El mismo agente con AI SDK y un servidor MCP", "carpeta": "labs/10-ai-sdk-y-mcp" }
+      ]
+    },
+    {
+      "id": "produccion",
+      "titulo": "Parte 5. Producción",
+      "salida": "Al terminar tu agente tiene evals, guardas, presupuesto de costo, trazas y un despliegue que tolera fallos.",
+      "paginas": [
+        { "id": "m11", "archivo": "m11-evals", "tipo": "modulo", "num": 11, "titulo": "Evals: saber si funciona" },
+        { "id": "lab11", "archivo": "lab11-evals", "tipo": "lab", "num": 11, "titulo": "Lab 11. Suite de evals en CI", "carpeta": "labs/11-evals" },
+        { "id": "m12", "archivo": "m12-seguridad", "tipo": "modulo", "num": 12, "titulo": "Guardas y seguridad" },
+        { "id": "lab12", "archivo": "lab12-guardas", "tipo": "lab", "num": 12, "titulo": "Lab 12. Ataca y defiende tu agente", "carpeta": "labs/12-guardas" },
+        { "id": "m13", "archivo": "m13-costos-y-routing", "tipo": "modulo", "num": 13, "titulo": "Costos, latencia y elección de modelo" },
+        { "id": "lab13", "archivo": "lab13-routing", "tipo": "lab", "num": 13, "titulo": "Lab 13. Router de modelos con presupuesto", "carpeta": "labs/13-routing" },
+        { "id": "m14", "archivo": "m14-observabilidad-y-confiabilidad", "tipo": "modulo", "num": 14, "titulo": "Observabilidad y confiabilidad" },
+        { "id": "lab14", "archivo": "lab14-trazas", "tipo": "lab", "num": 14, "titulo": "Lab 14. Trazas, reintentos e idempotencia", "carpeta": "labs/14-trazas" },
+        { "id": "m15", "archivo": "m15-despliegue", "tipo": "modulo", "num": 15, "titulo": "Despliegue y operación" },
+        { "id": "lab15", "archivo": "lab15-despliegue", "tipo": "lab", "num": 15, "titulo": "Lab 15. Webhook, cola y worker", "carpeta": "labs/15-despliegue" }
+      ]
+    },
+    {
+      "id": "casos",
+      "titulo": "Parte 6. Casos de estudio y proyecto final",
+      "salida": "Al terminar has leído cuatro arquitecturas reales y has llevado un agente tuyo a producción.",
+      "paginas": [
+        { "id": "caso-closy", "archivo": "caso-closy-bot", "tipo": "caso", "titulo": "closy-bot: router y flujos deterministas" },
+        { "id": "caso-pi", "archivo": "caso-pi", "tipo": "caso", "titulo": "Pi: un agente único con herramientas" },
+        { "id": "caso-odr", "archivo": "caso-open-deep-research", "tipo": "caso", "titulo": "Open Deep Research: orquestador y subagentes" },
+        { "id": "caso-ka", "archivo": "caso-knowledge-agent", "tipo": "caso", "titulo": "Knowledge Agent: búsqueda agéntica y router de complejidad" },
+        { "id": "final", "archivo": "proyecto-final", "tipo": "pagina", "titulo": "Proyecto final" }
+      ]
+    },
+    {
+      "id": "apoyo",
+      "titulo": "Apoyo",
+      "paginas": [
+        { "id": "repaso", "archivo": "repaso", "tipo": "pagina", "titulo": "Repaso espaciado" },
+        { "id": "glosario", "archivo": "glosario", "tipo": "pagina", "titulo": "Glosario" },
+        { "id": "progreso", "archivo": "progreso", "tipo": "pagina", "titulo": "Tu progreso" }
+      ]
+    }
+  ]
+}

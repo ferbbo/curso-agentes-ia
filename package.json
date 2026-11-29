@@ -1,0 +1,14 @@
+{
+  "name": "curso-agentes-ia",
+  "private": true,
+  "description": "Curso práctico para construir agentes de IA con código (TypeScript)",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm --filter curso-agentes-site build",
+    "preview": "node site/serve.mjs",
+    "test": "pnpm --filter curso-agentes-labs test",
+    "typecheck": "pnpm --filter curso-agentes-labs typecheck"
+  },
+  "pnpm": { "onlyBuiltDependencies": ["esbuild"] }
+}

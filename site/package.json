@@ -1,0 +1,15 @@
+{
+  "name": "curso-agentes-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "mermaid": "^12.4.0",
+    "shiki": "^4.6.0"
+  }
+}

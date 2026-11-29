@@ -1,0 +1,56 @@
+<section class="portada">
+  <div class="portada__dentro">
+    <div>
+      <h1>Aprende a construir agentes escribiéndolos</h1>
+      <p class="portada__sub">Curso práctico en TypeScript. Empiezas con una llamada al modelo y terminas con un agente desplegado que tiene evals, guardas, trazas y presupuesto de costo. Sin constructores visuales: todo es código que puedes leer, probar y versionar.</p>
+      <div class="portada__acciones">
+        <a class="boton" href="m00-preparacion.html">Empezar por la preparación</a>
+        <a class="boton boton--suave" href="#ruta-del-curso">Ver la ruta completa</a>
+      </div>
+      <ul class="portada__cifras">
+        <li><strong>{{N_MODULOS}}</strong>módulos</li>
+        <li><strong>{{N_LABS}}</strong>laboratorios con pruebas</li>
+        <li><strong>{{N_CASOS}}</strong>casos de estudio</li>
+        <li><strong>{{HORAS}}</strong>horas estimadas</li>
+      </ul>
+    </div>
+    <section class="traza" data-traza data-auto aria-label="Ejemplo de una ejecución de agente, paso a paso">
+      <p class="traza__titulo">Así se ve un agente por dentro</p>
+      <ol class="traza__pasos">
+        <li class="paso paso--usuario"><span class="paso__actor">Usuario</span><p>¿Mi pedido 4821 llega antes del viernes? Si no, quiero cancelarlo.</p></li>
+        <li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>Necesito el estado del pedido antes de responder.</p></li>
+        <li class="paso paso--llamada"><span class="paso__actor">Llamada a herramienta</span><pre><code>consultar_pedido({ "id": "4821" })</code></pre></li>
+        <li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>{ "estado": "en_transito", "entrega": "2026-12-03", "cancelable": false }</code></pre></li>
+        <li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>Llega el jueves, pero ya no es cancelable. Reviso qué opción le queda.</p></li>
+        <li class="paso paso--llamada"><span class="paso__actor">Llamada a herramienta</span><pre><code>buscar_politica({ "tema": "devoluciones" })</code></pre></li>
+        <li class="paso paso--resultado"><span class="paso__actor">Resultado</span><pre><code>"Devolución sin costo hasta 10 días después de la entrega."</code></pre></li>
+        <li class="paso paso--modelo"><span class="paso__actor">Modelo</span><p>Tu pedido llega el jueves 3 de diciembre, antes del viernes. Ya está en camino y no se puede cancelar, pero puedes devolverlo sin costo hasta 10 días después de recibirlo.</p></li>
+      </ol>
+    </section>
+  </div>
+</section>
+
+<section class="franja" aria-label="Tu avance">
+  <div data-widget="hoy"></div>
+</section>
+
+<section class="franja franja--tinte">
+  <div>
+    <h2>Cinco actores, cinco colores</h2>
+    <p class="franja__intro">Todo sistema con agentes se puede leer preguntando quién hizo cada cosa. En las trazas, los diagramas y los ejercicios del curso, cada color es siempre el mismo actor.</p>
+    <ul class="actores">
+      <li style="--c:var(--modelo);--s:var(--modelo-suave)"><strong>Modelo</strong><span>Decide el siguiente paso y redacta. No ejecuta nada por sí mismo.</span></li>
+      <li style="--c:var(--herramienta);--s:var(--herramienta-suave)"><strong>Herramienta</strong><span>Una función tuya que el modelo pide llamar con argumentos.</span></li>
+      <li style="--c:var(--resultado);--s:var(--resultado-suave)"><strong>Resultado</strong><span>Lo que tu código le devuelve al modelo. Trátalo como entrada no confiable.</span></li>
+      <li style="--c:var(--humano);--s:var(--humano-suave)"><strong>Humano</strong><span>Aprueba lo irreversible, corrige el rumbo o toma el control.</span></li>
+      <li style="--c:var(--codigo);--s:var(--superficie)"><strong>Código</strong><span>Lo determinista: validaciones, límites, reintentos y rutas fijas.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="franja" id="ruta-del-curso">
+  <h2>La ruta</h2>
+  <p class="franja__intro">Cada módulo tiene una parte de teoría corta y un laboratorio largo. Los laboratorios construyen el mismo proyecto, un asistente de tienda llamado Mostrador, y sus pruebas te dicen cuándo terminaste. Puedes salir al final de cualquier parte con algo que funciona.</p>
+  <div class="mapa">{{MAPA}}</div>
+</section>
+<p class="cierre">Curso de uso personal. Los precios, versiones y nombres de modelos se verificaron en noviembre de 2026 y cada página enlaza sus fuentes.</p>
