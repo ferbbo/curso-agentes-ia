@@ -159,7 +159,8 @@ En paralelo, cada módulo mira cómo resuelve el mismo tema **closy-bot**, un bo
 ## Un ritmo que funciona
 
 - Sesiones de 60 a 90 minutos, repartidas en varios días. Un laboratorio sale mejor en dos sesiones que en una maratón.
-- Con cinco o seis horas a la semana, el curso completo toma alrededor de tres meses.
+- El curso completo son unas 100 horas: 27 de teoría, 48 de laboratorio, 10 de casos de estudio y 14 de proyecto final. Con cinco o seis horas a la semana, entre cuatro y cinco meses.
+- Si necesitas una ruta corta, haz la parte 1, los módulos 5, 11 y 12 y el caso de closy-bot.
 - Puedes detenerte al final de cualquier parte: cada una deja algo que funciona.
 - Tu avance se guarda solo en este navegador. Expórtalo de vez en cuando desde [Tu progreso](progreso.md).
 
